@@ -1,0 +1,33 @@
+# Changelog
+
+Todos los cambios relevantes del proyecto serán documentados en este archivo.
+
+El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto adopta [Semantic Versioning](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+### Added
+
+- Fundación del proyecto mediante Astro y TypeScript.
+- Configuración de generación estática.
+- Configuración estricta de TypeScript.
+- Gestión reproducible de dependencias mediante npm y su lockfile.
+- Convenciones de edición, normalización y exclusión de archivos.
+- Página inicial para validación del entorno de desarrollo.
+- Comandos de desarrollo, comprobación de tipos, compilación y previsualización.
+- Repositorio Git sincronizado con GitHub.
+- Convenciones de ingeniería y colaboración con agentes de IA mediante `AGENTS.md`.
+- Registro de evolución del proyecto mediante `CHANGELOG.md`.
+
+### Security
+
+- Identificadas vulnerabilidades transitivas de severidad moderada relacionadas con `css-what`, `css-select` y `svgo`.
+- Aceptado temporalmente el riesgo asociado, considerando la arquitectura estática y el procesamiento exclusivo de contenido confiable.
+- Pendiente revisar las actualizaciones compatibles antes de la primera publicación.
+
+### Known Issues
+
+- npm identifica `@img/sharp-wasm32@0.35.6` como dependencia `extraneous`.
+- La anomalía persiste después de una reinstalación mediante `npm ci`.
+- La carga de Sharp ha sido validada correctamente en macOS ARM64.
+- Pendiente determinar el origen de la anomalía y validar el procesamiento efectivo de imágenes.
