@@ -18,6 +18,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Repositorio Git sincronizado con GitHub.
 - Convenciones de ingeniería y colaboración con agentes de IA mediante `AGENTS.md`.
 - Registro de evolución del proyecto mediante `CHANGELOG.md`.
+- Incorporación de Zod 4.6.7 como dependencia directa para la definición y validación de contratos de información.
 
 ### Security
 
