@@ -23,6 +23,11 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de contratos auxiliares para enlaces externos, información de contacto, contribuciones y resultados de proyectos.
 - Incorporación del contrato de aplicación de capacidades técnicas, con validación condicional del contexto profesional.
 - Incorporación de los contratos de información para el perfil profesional, el catálogo de tecnologías y las capacidades técnicas, mediante composición de esquemas Zod.
+- Incorporación de los contratos de experiencia profesional y formación, con validación de estados y coherencia cronológica.
+
+### Changed
+
+- Simplificación del modelo temporal a precisión anual y mensual, eliminando la precisión diaria y sus validaciones asociadas.
 
 ### Security
 

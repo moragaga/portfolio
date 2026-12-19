@@ -1,30 +1,22 @@
 import { z } from 'zod';
 
-const daysByMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+export const YearMonthSchema = z.string().regex(
+  /^(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])(?![\s\S])/,
+  { error: 'Expected a valid date in YYYY-MM format.', abort: true },
+);
 
-export const PartialDateSchema = z.string().refine((value) => {
-  if (!/^[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?(?![\s\S])/.test(value)) {
-    return false;
-  }
+export type YearMonth = z.infer<typeof YearMonthSchema>;
 
-  const year = Number(value.slice(0, 4));
-
-  if (year === 0 || value.length === 4) {
-    return year !== 0;
-  }
-
-  const month = Number(value.slice(5, 7));
-  const daysInMonth = daysByMonth[month - 1];
-
-  if (daysInMonth === undefined || value.length === 7) {
-    return daysInMonth !== undefined;
-  }
-
-  const day = Number(value.slice(8, 10));
-  const isLeapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  const lastDay = month === 2 && isLeapYear ? 29 : daysInMonth;
-
-  return day >= 1 && day <= lastDay;
-}, 'Expected a valid Gregorian date in YYYY, YYYY-MM, or YYYY-MM-DD format.');
+export const PartialDateSchema = z.union([
+  z.string().regex(/^(?!0000)[0-9]{4}(?![\s\S])/, { abort: true }),
+  YearMonthSchema,
+], 'Expected a valid date in YYYY or YYYY-MM format.');
 
 export type PartialDate = z.infer<typeof PartialDateSchema>;
+
+export function isChronologicalRange(startDate: PartialDate, endDate: PartialDate): boolean {
+  const startLimit = startDate.length === 4 ? `${startDate}-01` : startDate;
+  const endLimit = endDate.length === 4 ? `${endDate}-12` : endDate;
+
+  return startLimit <= endLimit;
+}
