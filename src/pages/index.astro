@@ -1,5 +1,34 @@
 ---
-const title = 'Gerardo Moraga | Portfolio';
+import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
+import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
+import { getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
+import { getProjectsByExperience } from '../domain/professional-queries.ts';
+import { getProfessionalData } from '../services/professional-data-service.ts';
+
+const data = getProfessionalData();
+const selection = resolveEditorialSelection(data, 'portfolio');
+const referenceMonth = YearMonthSchema.parse(new Date().toISOString().slice(0, 7));
+const totalMonths = getProfessionalExperienceMonths(data, referenceMonth);
+const years = Math.floor(totalMonths / 12);
+const months = totalMonths % 12;
+const duration = `${years} ${years === 1 ? 'año' : 'años'} y ${months} ${months === 1 ? 'mes' : 'meses'}`;
+
+const { profile, sections } = selection;
+const showProfile = sections.includes('profile');
+const showExperience = sections.includes('experience');
+const showProjects = sections.includes('projects');
+const title = showProfile ? `${profile.fullName} | Portfolio` : 'Portfolio';
+
+const currentEmployments = selection.experiences
+  .filter(({ type, status }) => type === 'employment' && status === 'current')
+  .map(({ id, position, company }) => {
+    const relatedProjectIds = new Set(
+      showProjects ? getProjectsByExperience(data, id).map(({ id }) => id) : [],
+    );
+    const projects = selection.projects.filter(({ id }) => relatedProjectIds.has(id));
+
+    return { position, company, projects };
+  });
 ---
 
 <!doctype html>
@@ -11,8 +40,36 @@ const title = 'Gerardo Moraga | Portfolio';
 </head>
 <body>
 <main>
-  <h1>Gerardo Moraga</h1>
-  <p>Portfolio profesional en desarrollo.</p>
+  {showProfile && (
+    <header>
+      <h1>{profile.fullName}</h1>
+      <p>{profile.headline}</p>
+    </header>
+  )}
+  {showExperience && (
+    <section>
+      <h2>Experiencia profesional</h2>
+      <p>Experiencia acumulada: {duration}</p>
+      {currentEmployments.length > 0 && (
+        <section>
+          <h3>Experiencias laborales vigentes</h3>
+          {currentEmployments.map(({ position, company, projects }) => (
+            <article>
+              <h4>{position} en {company}</h4>
+              {projects.length > 0 && (
+                <section>
+                  <h5>Proyectos seleccionados</h5>
+                  <ul>
+                    {projects.map(({ name }) => <li>{name}</li>)}
+                  </ul>
+                </section>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
+    </section>
+  )}
 </main>
 </body>
 </html>

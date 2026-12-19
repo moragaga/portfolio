@@ -36,6 +36,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de consultas de relaciones profesionales entre experiencias, proyectos, capacidades y tecnologías mediante funciones puras e independientes del origen de los datos.
 - Incorporación del cálculo de duración individual de experiencias y experiencia profesional acumulada con precisión mensual, considerando periodos superpuestos, fechas de referencia y exclusión de prácticas profesionales del acumulado.
 - Incorporación de la resolución de selecciones editoriales para los distintos productos profesionales, preservando el orden de las secciones y entidades seleccionadas a partir de una fuente de información compartida.
+- Incorporación de la integración del núcleo de información profesional con Astro, mediante la resolución editorial, el cálculo de experiencia acumulada y las consultas de relaciones profesionales durante la generación estática.
 
 ### Changed
 
