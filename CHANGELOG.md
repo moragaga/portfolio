@@ -28,6 +28,8 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación del contrato de selección editorial para definir el contenido y orden de los productos profesionales.
 - Incorporación del contrato raíz ProfessionalData mediante composición de los siete contratos principales.
 - Incorporación de la validación de integridad de la información profesional, incluyendo unicidad de identificadores, referencias entre entidades, coherencia de aplicaciones de capacidades y contenido editorial requerido.
+- Incorporación de las fuentes JSON independientes para las siete entidades del modelo de información profesional.
+- Incorporación del servicio de información profesional con inicialización única por instancia del módulo, validación estructural y referencial, y recuperación mediante copias independientes.
 
 ### Changed
 
