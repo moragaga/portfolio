@@ -22,6 +22,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de contratos primitivos compartidos y fechas parciales del calendario gregoriano mediante Zod.
 - Incorporación de contratos auxiliares para enlaces externos, información de contacto, contribuciones y resultados de proyectos.
 - Incorporación del contrato de aplicación de capacidades técnicas, con validación condicional del contexto profesional.
+- Incorporación de los contratos de información para el perfil profesional, el catálogo de tecnologías y las capacidades técnicas, mediante composición de esquemas Zod.
 
 ### Security
 
