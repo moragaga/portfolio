@@ -24,11 +24,11 @@ Tecnologías establecidas:
 - TypeScript como lenguaje principal.
 - HTML semántico y CSS nativo.
 - Git y GitHub para control de versiones.
+- Zod para definición y validación de contratos.
 
 Tecnologías previstas, pendientes de incorporación:
 
 - JSON como fuente inicial de información profesional.
-- Zod para definición y validación de contratos.
 - Vitest para pruebas automatizadas.
 - Playwright para validación de navegador y generación de documentos PDF.
 - GitHub Actions para automatización.
@@ -53,7 +53,7 @@ La estructura objetivo contempla las siguientes responsabilidades:
 | Directorio | Responsabilidad |
 |---|---|
 | `src/pages/` | Rutas y páginas Astro. |
-| `src/schemas/` | Esquemas de validación y tipos derivados. |
+| `src/contracts/` | Esquemas de validación y tipos derivados. |
 | `src/data/` | Fuente local de información profesional. |
 | `src/services/` | Acceso y preparación de información. |
 | `src/components/` | Componentes visuales reutilizables. |
@@ -131,6 +131,8 @@ No se declarará una implementación validada cuando las comprobaciones no hayan
 - Mantener las funciones y componentes enfocados en responsabilidades concretas.
 - Evitar código muerto, importaciones innecesarias y configuraciones redundantes.
 - No modificar nombres, contratos o comportamientos fuera del alcance aprobado.
+- Utilizar extensiones explícitas en las importaciones relativas de archivos locales (`.ts`, `.astro`, `.json`, `.css`, según corresponda).
+- Mantener los especificadores de paquete en las importaciones de dependencias externas.
 
 ### 5.2. Comentarios y explicaciones
 
@@ -168,7 +170,7 @@ Los archivos de configuración y documentación podrán contener comentarios cua
 
 Los esquemas de validación constituirán la fuente principal de los contratos de información profesional.
 
-Cuando se incorpore Zod:
+Los contratos definidos mediante Zod deberán respetar las siguientes reglas:
 
 - Los tipos TypeScript se derivarán de los esquemas correspondientes.
 - No se mantendrán definiciones manuales duplicadas.
