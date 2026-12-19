@@ -33,6 +33,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Materialización del inventario profesional mediante archivos JSON, incluyendo perfil, experiencias, proyectos, tecnologías, formación y capacidades técnicas.
 - Incorporación de aplicaciones de capacidades vinculadas a contextos profesionales, académicos y experimentales.
 - Incorporación de selecciones editoriales declarativas para el CV profesional, el CV técnico y el portfolio.
+- Incorporación de consultas de relaciones profesionales entre experiencias, proyectos, capacidades y tecnologías mediante funciones puras e independientes del origen de los datos.
 
 ### Changed
 
