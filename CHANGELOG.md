@@ -27,6 +27,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación del contrato de proyectos, con validación de contribuciones profesionales, estados independientes de desarrollo y operación, y relaciones entre proyectos.
 - Incorporación del contrato de selección editorial para definir el contenido y orden de los productos profesionales.
 - Incorporación del contrato raíz ProfessionalData mediante composición de los siete contratos principales.
+- Incorporación de la validación de integridad de la información profesional, incluyendo unicidad de identificadores, referencias entre entidades, coherencia de aplicaciones de capacidades y contenido editorial requerido.
 
 ### Changed
 
