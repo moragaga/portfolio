@@ -1,1 +1,800 @@
-[]
+[
+  {
+    "id": "atlanticus",
+    "name": "Atlanticus",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Diseño y construcción de una plataforma modular de ingeniería de software orientada a proporcionar componentes reutilizables, contratos explícitos y capacidades compartidas de adquisición, procesamiento y presentación de información para aplicaciones industriales.",
+    "problem": "La evolución independiente de aplicaciones con necesidades técnicas comunes generaba duplicación de componentes, divergencias en las implementaciones y dificultades para mantener soluciones consistentes. Era necesario establecer una base tecnológica reutilizable que permitiera compartir capacidades sin imponer una arquitectura uniforme sobre toda la lógica de negocio, considerando las restricciones de infraestructura, recursos y tiempo disponibles.",
+    "solution": "Construcción de un ecosistema modular de librerías Python y recursos web compartidos, organizado por responsabilidades y contratos de información. La solución incorpora mecanismos de composición, configuración y empaquetado independiente de componentes, permitiendo su integración en aplicaciones y procesos especializados sobre la infraestructura corporativa existente.",
+    "decisions": [
+      "Organizar los componentes según responsabilidades técnicas diferenciadas, evitando duplicar funcionalidades comunes entre aplicaciones.",
+      "Definir contratos explícitos para favorecer la interoperabilidad, la composición y la evolución independiente de los componentes.",
+      "Centralizar el desarrollo de componentes relacionados mediante un monorepositorio organizado con uv Workspaces.",
+      "Distribuir componentes Python mediante paquetes wheel y versiones explícitas, permitiendo seleccionar las dependencias requeridas por cada proceso.",
+      "Mantener Flask y Dash como base tecnológica de las aplicaciones web, considerando los costos y la complejidad adicional de introducir una arquitectura frontend y backend completamente separada.",
+      "Incorporar prácticas de ingeniería asistida por IA mediante debate técnico, definición de contratos, implementación incremental, revisión humana y validación de resultados."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Iniciativa, diseño arquitectónico y desarrollo individual del núcleo inicial de Atlanticus, definiendo responsabilidades, contratos, mecanismos de composición y criterios de reutilización. Construcción e integración directa de componentes con apoyo de herramientas de inteligencia artificial y revisión técnica de las implementaciones. Enseñanza y transferencia de conocimiento a otros desarrolladores para orientar la incorporación de los componentes y acompañar sus aportes posteriores."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad de la arquitectura y desarrollo directo de capacidades compartidas de Atlanticus, con revisión de decisiones tecnológicas y coordinación con equipos de plataforma y soporte para adaptar las soluciones a las restricciones operacionales y de infraestructura existentes. Continuidad de la mentoría y del acompañamiento de la adopción: otros desarrolladores utilizan los componentes y contribuyen a su evolución, con orientación técnica durante la implementación e integración de sus aportes."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "javascript",
+      "css",
+      "flask",
+      "dash",
+      "uv",
+      "setuptools",
+      "docker",
+      "git",
+      "chatgpt",
+      "codex",
+      "claude",
+      "ruff",
+      "azure-devops",
+      "pytest"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de un núcleo modular de software que proporciona una base técnica común para la construcción y evolución de aplicaciones y procesos especializados."
+      },
+      {
+        "description": "Incorporación de mecanismos de empaquetado, composición y distribución de componentes reutilizables.",
+        "context": "La adopción, el ahorro de recursos y las mejoras de mantenibilidad no han sido cuantificados."
+      }
+    ]
+  },
+  {
+    "id": "ada",
+    "name": "Ecosistema ADA",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "operationalStatus": "operational",
+    "summary": "Desarrollo y evolución de un ecosistema de aplicaciones industriales orientadas a la visualización, análisis y seguimiento de información operacional, integrando fuentes de datos heterogéneas, indicadores, tendencias y alarmas mediante componentes especializados y capacidades reutilizables.",
+    "problem": "Las operaciones industriales requieren integrar información procedente de distintas fuentes y presentar datos relevantes para diferentes necesidades operacionales. La evolución de estas aplicaciones debe considerar la continuidad de las soluciones existentes, la disponibilidad de información, el consumo de recursos y la incorporación progresiva de nuevas funcionalidades.",
+    "solution": "Evolución de aplicaciones web operacionales mediante una arquitectura que diferencia las responsabilidades de adquisición, procesamiento, persistencia y presentación de información. La incorporación de componentes reutilizables de Atlanticus permite compartir capacidades técnicas entre herramientas especializadas, manteniendo la lógica funcional correspondiente a cada contexto operacional.",
+    "decisions": [
+      "Separar las responsabilidades de adquisición, procesamiento, persistencia y presentación para facilitar la evolución de las soluciones.",
+      "Integrar fuentes de información industriales mediante mecanismos de acceso y procesamiento adaptados a las características de cada origen.",
+      "Favorecer la reutilización de componentes técnicos sin eliminar las particularidades funcionales de cada aplicación operacional.",
+      "Utilizar estrategias de distribución selectiva de información y actualización controlada de datos para atender las necesidades de las interfaces web.",
+      "Evolucionar las aplicaciones considerando la continuidad operacional y las restricciones de la infraestructura tecnológica existente."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-fullstack",
+        "description": "Desarrollo y evolución de aplicaciones web operacionales, dashboards, tendencias, indicadores y alarmas. Integración de fuentes de datos industriales, implementación de funcionalidades backend y frontend, optimización del procesamiento de información y participación en validaciones funcionales."
+      },
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Liderazgo técnico en la evolución arquitectónica del ecosistema ADA, impulsando la separación de responsabilidades, la modularización de componentes y la incorporación de capacidades reutilizables mediante Atlanticus. Diseño y desarrollo de soluciones de procesamiento configurable y visualización operacional."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad técnica y evolución de la nueva generación del ecosistema ADA, participando directamente en decisiones arquitectónicas, desarrollo de componentes compartidos, integración de soluciones y coordinación con equipos de plataforma y soporte."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "javascript",
+      "html",
+      "css",
+      "flask",
+      "dash",
+      "plotly",
+      "sql-server",
+      "cosmos-db",
+      "azure-blob-storage",
+      "azure-data-lake",
+      "parquet",
+      "apache-spark",
+      "databricks",
+      "docker",
+      "gunicorn",
+      "pi-web-api",
+      "azure",
+      "azure-devops",
+      "azure-key-vault",
+      "json",
+      "microsoft-entra-id",
+      "pytest",
+      "pandas",
+      "numpy",
+      "pyarrow",
+      "pyspark"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo y evolución de aplicaciones industriales para la visualización, análisis y seguimiento de información operacional."
+      },
+      {
+        "description": "Desarrollo de una nueva generación de soluciones operacionales basada en componentes modulares y capacidades técnicas reutilizables.",
+        "context": "El estado operacional corresponde al ecosistema ADA existente. Su tercera generación, ADA 3.0, está en marcha blanca y sigue recibiendo datos. El desarrollo continúa con la incorporación progresiva de componentes y mejoras de Atlanticus, la integración de nuevas funcionalidades y el perfeccionamiento de las capacidades existentes. La aceptación productiva definitiva sigue pendiente de confirmación."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus"
+    ]
+  },
+  {
+    "id": "kpi-engine",
+    "name": "KPI Engine",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Diseño y construcción de un motor configurable de indicadores operacionales, orientado a consolidar solicitudes de información, ejecutar funciones de cálculo parametrizables y proporcionar resultados tipados con estados explícitos de disponibilidad y error.",
+    "problem": "La evaluación de múltiples indicadores operacionales requiere combinar fuentes de información comunes con reglas de cálculo específicas. La implementación independiente de cada indicador dificulta la reutilización de datos, la consistencia de los resultados y el tratamiento diferenciado de información ausente o errores de procesamiento.",
+    "solution": "Construcción de un motor que consolida las necesidades de información de los indicadores, distribuye los datos requeridos hacia funciones de evaluación parametrizables y genera resultados mediante contratos comunes. La solución contempla valores numéricos, textuales, booleanos y estructuras JSON, junto con estados explícitos de evaluación, mecanismos de persistencia histórica y distribución selectiva de resultados hacia las aplicaciones consumidoras.",
+    "decisions": [
+      "Separar la adquisición de información de la lógica específica de evaluación de cada indicador.",
+      "Consolidar las solicitudes de datos comunes antes de distribuir las entradas requeridas por las funciones de cálculo.",
+      "Favorecer funciones de evaluación reutilizables y parametrizables mediante composición y configuración.",
+      "Definir contratos de resultados capaces de representar valores de distintos tipos sin restringir todos los indicadores a resultados numéricos.",
+      "Diferenciar los estados de evaluación satisfactoria, información ausente y error de procesamiento, evitando interpretar la ausencia de datos como un valor cero.",
+      "Separar la evaluación de indicadores de su persistencia, distribución y representación en las interfaces web."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico y construcción del núcleo configurable del motor de indicadores, incluyendo la planificación de entradas, los contratos de evaluación y resultados, la composición de funciones de cálculo y los mecanismos de distribución de información. Implementación asistida por IA, revisión técnica e integración de componentes, en colaboración con el equipo responsable de los cálculos operacionales específicos."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "json"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de un núcleo configurable que permite integrar funciones de cálculo mediante contratos comunes y mecanismos compartidos de adquisición y distribución de información."
+      },
+      {
+        "description": "Incorporación de resultados tipados y estados explícitos de disponibilidad y error para diferenciar las condiciones de evaluación de los indicadores.",
+        "context": "La cobertura funcional, el rendimiento y el estado de adopción operacional no han sido verificados de manera independiente."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus",
+      "ada"
+    ]
+  },
+  {
+    "id": "alarm-engine",
+    "name": "Alarm Engine",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Diseño y construcción de un motor configurable de alarmas industriales que integra evaluación de condiciones, gestión de episodios, persistencia histórica, priorización, escalamiento y tratamiento explícito de fallos en la información requerida para su evaluación.",
+    "problem": "La gestión de alarmas operacionales requiere representar condiciones que evolucionan en el tiempo, considerando su criticidad, las intervenciones realizadas y la disponibilidad de información. Una representación exclusivamente binaria resulta insuficiente para distinguir la detección de una condición, su gestión operacional, su resolución y los errores técnicos que impiden evaluarla correctamente.",
+    "solution": "Construcción de un motor basado en evaluadores parametrizables que operan sobre datos de entrada y consolidan los resultados de evaluación en episodios de alarma. La solución contempla mecanismos de persistencia histórica, registro de intervenciones, priorización, escalamiento y distribución selectiva hacia aplicaciones consumidoras.\n\nEl tratamiento de errores incorpora mecanismos de retención técnica temporal que permiten mantener una alarma activa mientras se recupera la información necesaria para evaluarla. Cuando esta condición excede los límites establecidos, el cierre técnico se diferencia de la resolución efectiva de la condición operacional.",
+    "decisions": [
+      "Separar la adquisición de información de los evaluadores responsables de determinar las condiciones de alarma.",
+      "Utilizar evaluadores parametrizables que permitan incorporar diferentes reglas operacionales sin modificar el núcleo del motor.",
+      "Representar las alarmas mediante episodios e información histórica, en lugar de limitar su comportamiento a un estado binario.",
+      "Diferenciar la gestión e intervención sobre una alarma de la resolución efectiva de la condición operacional.",
+      "Incorporar criterios configurables de priorización, escalamiento y distribución de alarmas según las necesidades de las aplicaciones consumidoras.",
+      "Contemplar mecanismos de retención técnica temporal ante fallos de información, diferenciando el cierre por causas técnicas de la resolución operacional.",
+      "Separar la evaluación, la persistencia histórica y la presentación de alarmas para facilitar la evolución de sus responsabilidades."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico y construcción del núcleo configurable del motor de alarmas, incluyendo los contratos de evaluación, la gestión de episodios, los mecanismos de persistencia y los criterios de tratamiento de errores. Participación directa en la implementación asistida por IA, revisión técnica e integración de componentes, en colaboración con el equipo responsable de las reglas operacionales específicas."
+      }
+    ],
+    "technologyIds": [
+      "python"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de un núcleo configurable para evaluar condiciones operacionales y representar su evolución mediante episodios, intervenciones e información histórica."
+      },
+      {
+        "description": "Incorporación de mecanismos diferenciados para el tratamiento de errores de evaluación, la retención técnica temporal y el cierre por causas técnicas.",
+        "context": "Las garantías de recuperación, la cobertura funcional y el comportamiento en producción no han sido verificados de manera independiente."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus",
+      "ada"
+    ]
+  },
+  {
+    "id": "configuration-manager",
+    "name": "Configuration Manager",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y desarrollo de un sistema de gestión versionada de configuraciones, orientado a conservar el historial de cambios, detectar divergencias entre ambientes y recuperar versiones anteriores mediante mecanismos explícitos de publicación.",
+    "problem": "La evolución de configuraciones utilizadas por diferentes aplicaciones y ambientes requiere conservar versiones, identificar modificaciones y recuperar estados anteriores sin perder el historial de publicaciones ni sobrescribir cambios concurrentes inadvertidamente.",
+    "solution": "Implementación de un mecanismo de gestión de configuraciones basado en snapshots JSON completos, identificación de contenido mediante hashes SHA-256 y almacenamiento versionado. La solución utiliza un manifiesto autoritativo en almacenamiento de objetos y una proyección operacional en Azure Cosmos DB, diferenciando la publicación de configuraciones de la actualización de sus representaciones consumidoras.",
+    "decisions": [
+      "Representar cada versión mediante un snapshot completo de la configuración.",
+      "Identificar el contenido mediante hashes SHA-256 para facilitar su identificación y comparación.",
+      "Mantener una fuente autoritativa de versiones separada de las proyecciones operacionales.",
+      "Utilizar ETags para implementar mecanismos de concurrencia optimista.",
+      "Recuperar configuraciones históricas mediante nuevas publicaciones, conservando el historial existente.",
+      "Incorporar borradores locales y validaciones previas a la publicación."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico e implementación del núcleo de gestión versionada de configuraciones, incluyendo los contratos de información, mecanismos de identificación de contenido, publicación, recuperación histórica y actualización de proyecciones operacionales."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "json",
+      "azure-blob-storage",
+      "cosmos-db"
+    ],
+    "outcomes": [
+      {
+        "description": "Implementación de mecanismos de gestión versionada de configuraciones con historial recuperable y proyecciones operacionales reconstruibles."
+      },
+      {
+        "description": "Incorporación de mecanismos de concurrencia optimista y validación de configuraciones antes de su publicación.",
+        "context": "La comparación visual de diferencias no forma parte de las funcionalidades implementadas. No se atribuyen garantías de transacción distribuida ni inmutabilidad física del almacenamiento."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus"
+    ]
+  },
+  {
+    "id": "operational-data",
+    "name": "Adquisición y materialización de datos",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y evolución de mecanismos de adquisición, transformación y materialización de información industrial, orientados a facilitar el consumo reutilizable de datos procedentes de fuentes heterogéneas.",
+    "problem": "Las aplicaciones y procesos industriales requieren información procedente de sistemas con diferentes formatos, frecuencias de actualización y mecanismos de acceso. La repetición de consultas y transformaciones en múltiples consumidores dificulta la reutilización de información y aumenta las necesidades de procesamiento.",
+    "solution": "Evolución de flujos de adquisición mediante solicitudes agrupadas y concurrentes, ventanas de recuperación de información, consolidación temporal y materialización columnar. La solución incorpora mecanismos de proyección explícita de datos SQL, procesamiento mediante ventanas móviles, reemplazo de particiones y actualización controlada de cursores de procesamiento.",
+    "decisions": [
+      "Agrupar solicitudes de información industrial para reducir la repetición de operaciones de adquisición.",
+      "Utilizar concurrencia controlada en las solicitudes a fuentes de información.",
+      "Materializar información mediante formatos columnares que faciliten lecturas selectivas.",
+      "Consolidar y deduplicar información temporal procedente de distintas adquisiciones.",
+      "Definir explícitamente las tablas y columnas requeridas para la adquisición de información SQL.",
+      "Utilizar ventanas de recuperación y reemplazo de particiones para actualizar información previamente materializada.",
+      "Condicionar el avance de los cursores de procesamiento a la finalización satisfactoria de las escrituras correspondientes.",
+      "Preservar la ausencia de información sin generar valores artificiales."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño y evolución de mecanismos de adquisición y materialización de información industrial, incluyendo planificación de solicitudes, procesamiento concurrente, consolidación temporal, selección de información SQL y recuperación controlada de datos. Evolución de mecanismos de almacenamiento y materialización previamente utilizados por el equipo."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "sql",
+      "tsql",
+      "pi-web-api",
+      "sql-server",
+      "parquet",
+      "azure-data-lake",
+      "databricks",
+      "apache-spark",
+      "pandas",
+      "numpy",
+      "pyarrow",
+      "pyspark"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo y evolución de flujos de adquisición reutilizables que permiten consolidar y materializar información industrial para diferentes consumidores."
+      },
+      {
+        "description": "Incorporación de mecanismos de selección, recuperación y actualización controlada de información previamente materializada.",
+        "context": "Las mejoras de rendimiento no han sido cuantificadas. No se atribuyen garantías de completitud, atomicidad entre archivos ni procesamiento exactamente una vez."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus",
+      "ada"
+    ]
+  },
+  {
+    "id": "operational-calendar",
+    "name": "Calendario operacional",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y desarrollo de una librería reutilizable de calendario operacional para normalizar fechas, turnos y conversiones temporales entre aplicaciones y procesos industriales.",
+    "problem": "La interpretación de fechas y períodos operacionales puede diferir del calendario civil. Las conversiones entre zonas horarias, los cambios de hora y las reglas específicas de los turnos pueden generar inconsistencias cuando cada consumidor implementa independientemente su lógica temporal.",
+    "solution": "Construcción de una librería Python compartida que encapsula las reglas de calendario operacional mediante contratos de información, estructuras de datos y enumeraciones. La solución incorpora conversiones entre tiempo local y UTC, representación de períodos operacionales y normalización de información temporal procedente de diferentes fuentes.",
+    "decisions": [
+      "Centralizar las reglas temporales compartidas en una librería reutilizable.",
+      "Diferenciar explícitamente las fechas civiles de las fechas operacionales.",
+      "Representar conceptos temporales mediante estructuras de datos y enumeraciones.",
+      "Utilizar zoneinfo para las conversiones entre zonas horarias.",
+      "Normalizar la interpretación de timestamps incorrectamente etiquetados antes de realizar conversiones.",
+      "Incorporar transformaciones bidireccionales de identificadores temporales cuando corresponda."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño y desarrollo de una librería compartida de calendario operacional, incluyendo la definición de contratos temporales, representación de períodos y turnos, conversiones entre zonas horarias y normalización de información utilizada por aplicaciones y procesos industriales."
+      }
+    ],
+    "technologyIds": [
+      "python"
+    ],
+    "outcomes": [
+      {
+        "description": "Implementación de una librería reutilizable para representar y transformar información temporal según reglas operacionales compartidas."
+      },
+      {
+        "description": "Centralización de mecanismos de interpretación temporal utilizados por diferentes procesos y aplicaciones.",
+        "context": "La cobertura de pruebas frente a ambigüedades temporales y cambios de hora requiere corroboración adicional."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus",
+      "ada"
+    ]
+  },
+  {
+    "id": "coordinated-job-runtime",
+    "name": "Ejecución coordinada de procesos",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño de mecanismos de ejecución coordinada de procesos programados, orientados a mantener la continuidad del procesamiento, controlar la concurrencia y recuperar trabajo pendiente dentro de restricciones de infraestructura y duración.",
+    "problem": "Los procesos programados sujetos a límites de duración pueden presentar períodos sin procesamiento, interrupciones y dificultades para coordinar la transferencia de responsabilidades entre instancias sucesivas.",
+    "solution": "Diseño e implementación de mecanismos de ejecución iterativa que diferencian el ciclo lógico de procesamiento de la duración del proceso que lo ejecuta. La solución incorpora mecanismos de coordinación mediante leases, recuperación de trabajo pendiente y transferencia controlada de responsabilidades entre instancias.",
+    "decisions": [
+      "Separar el ciclo lógico de procesamiento del ciclo de vida de las instancias ejecutoras.",
+      "Utilizar mecanismos de coordinación mediante leases.",
+      "Coordinar la transferencia de responsabilidades considerando la disponibilidad de una instancia sucesora.",
+      "Incorporar checkpoints y mecanismos de recuperación de trabajo pendiente.",
+      "Evaluar el comportamiento mediante simulaciones locales con Docker y restricciones de recursos y duración."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño y adaptación de mecanismos de ejecución coordinada de procesos programados, incluyendo estrategias de continuidad, coordinación entre instancias, recuperación de procesamiento y simulación local de restricciones operacionales."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "docker",
+      "linux"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de mecanismos de coordinación y continuidad para procesos programados sujetos a restricciones de duración."
+      },
+      {
+        "description": "Construcción de mecanismos de simulación local para evaluar escenarios de ejecución y transferencia de responsabilidades.",
+        "context": "Las garantías de concurrencia y recuperación frente a fallos no han sido auditadas de manera independiente. La simulación local no representa una emulación completa de la infraestructura Azure."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus"
+    ]
+  },
+  {
+    "id": "wsl-development-environment",
+    "name": "Entorno de desarrollo y empaquetado",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y construcción de mecanismos de estandarización de entornos de desarrollo, gestión de dependencias y empaquetado de componentes Python, adaptados a la infraestructura tecnológica existente.",
+    "problem": "Las diferencias entre sistemas operativos, dependencias nativas y configuraciones de proyectos dificultan la preparación consistente de entornos de desarrollo y la distribución de componentes reutilizables.",
+    "solution": "Construcción de un entorno de desarrollo basado en Debian y WSL 2, con mecanismos de registro de proyectos, aislamiento de dependencias, sincronización y ejecución. La solución incorpora empaquetado mediante wheels, selección explícita de dependencias por proceso y construcción de imágenes Docker mediante etapas diferenciadas.",
+    "decisions": [
+      "Utilizar un entorno Linux sobre WSL 2 para reducir diferencias entre desarrollo y ejecución.",
+      "Mantener entornos de dependencias aislados según las necesidades de cada proyecto.",
+      "Incorporar mecanismos de sincronización y ejecución de proyectos.",
+      "Distribuir componentes reutilizables mediante paquetes wheel.",
+      "Seleccionar explícitamente las dependencias requeridas por cada proceso.",
+      "Utilizar Dockerfiles multietapa y validaciones de estructura.",
+      "Adaptar los mecanismos de construcción a los procesos de integración y despliegue corporativos existentes."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño, construcción y experimentación de mecanismos de estandarización de entornos de desarrollo, gestión de dependencias, empaquetado de componentes Python y construcción de imágenes Docker, considerando las restricciones de la infraestructura corporativa existente."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad y evolución del entorno de desarrollo establecido en Global Conexus, utilizando WSL 2 y Debian y ajustando la gestión de dependencias Python a las necesidades de los componentes en evolución."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "windows",
+      "linux",
+      "debian",
+      "wsl2",
+      "uv",
+      "setuptools",
+      "docker",
+      "git"
+    ],
+    "outcomes": [
+      {
+        "description": "Construcción de mecanismos reutilizables para preparar entornos de desarrollo y gestionar dependencias de proyectos Python."
+      },
+      {
+        "description": "Incorporación de mecanismos de empaquetado y construcción de imágenes adaptados a las necesidades de diferentes procesos.",
+        "context": "La adopción por parte del equipo y la cobertura de validaciones multiplataforma no han sido cuantificadas."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus"
+    ]
+  },
+  {
+    "id": "ada-nexus",
+    "name": "ADA Nexus",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Diseño y desarrollo de componentes web reutilizables para organizar herramientas operacionales, gestionar configuraciones y proporcionar mecanismos configurables de navegación y presentación de información.",
+    "problem": "La evolución de un ecosistema de aplicaciones especializadas requiere organizar herramientas, mantener criterios consistentes de navegación y adaptar la distribución de información a las necesidades particulares de cada interfaz.",
+    "solution": "Construcción de componentes web reutilizables basados en un catálogo de herramientas, perfiles de navegación, contratos de configuración y mecanismos de validación backend. La solución contempla la organización de recursos web compartidos y estrategias de actualización selectiva de información.",
+    "decisions": [
+      "Organizar las herramientas mediante un catálogo configurable.",
+      "Separar las responsabilidades de navegación, configuración y presentación.",
+      "Favorecer componentes web reutilizables entre aplicaciones.",
+      "Incorporar validaciones backend para las operaciones que lo requieran.",
+      "Organizar los recursos CSS y JavaScript compartidos mediante criterios explícitos.",
+      "Distribuir y actualizar información según las necesidades de cada interfaz."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico y desarrollo de componentes centrales para la organización de herramientas, navegación configurable, contratos de información y presentación web reutilizable dentro del ecosistema ADA."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "flask",
+      "dash",
+      "javascript",
+      "html",
+      "css",
+      "json"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de componentes reutilizables para organizar herramientas y configurar mecanismos de navegación dentro del ecosistema ADA."
+      },
+      {
+        "description": "Incorporación de mecanismos compartidos de presentación, validación y actualización selectiva de información.",
+        "context": "El estado productivo de los componentes y el alcance efectivo de sus controles de acceso requieren corroboración adicional."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus",
+      "ada"
+    ]
+  },
+  {
+    "id": "notpii-consumer",
+    "name": "Integración de mensajería y archivos",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño e implementación de mecanismos de integración entre mensajería y almacenamiento, orientados a recuperar archivos externos y confirmar su procesamiento mediante un flujo controlado de consumo.",
+    "problem": "La adquisición de archivos externos notificados mediante mensajería requiere coordinar la recepción de mensajes, la recuperación de información y la confirmación del procesamiento, evitando confirmar mensajes antes de completar satisfactoriamente las operaciones correspondientes.",
+    "solution": "Implementación de un consumidor Python de Azure Service Bus que recibe mensajes mediante lotes configurables, recupera archivos utilizando referencias de acceso delegado y mantiene los bloqueos de mensajes durante su procesamiento cuando corresponde. La confirmación se realiza después de finalizar satisfactoriamente las operaciones requeridas.",
+    "decisions": [
+      "Separar la notificación de disponibilidad de archivos de la transferencia de su contenido.",
+      "Utilizar lotes de mensajes de tamaño configurable.",
+      "Recuperar archivos mediante referencias de acceso delegado.",
+      "Incorporar mecanismos de renovación de bloqueo durante el procesamiento.",
+      "Confirmar los mensajes después de completar satisfactoriamente las operaciones correspondientes.",
+      "Evaluar alternativas de transporte AMQP y AMQP sobre WebSockets durante el diagnóstico de conectividad."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño e implementación del consumidor de mensajes y archivos, incluyendo mecanismos de recepción por lotes, recuperación de información, renovación de bloqueos y confirmación controlada del procesamiento. Diagnóstico de alternativas de conectividad y transporte dentro de las restricciones de la red corporativa."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "azure-service-bus",
+      "azure-blob-storage"
+    ],
+    "outcomes": [
+      {
+        "description": "Implementación de un consumidor que integra la recepción de mensajes con la recuperación y procesamiento de archivos externos."
+      },
+      {
+        "description": "Incorporación de mecanismos de renovación de bloqueos y confirmación condicionada al procesamiento satisfactorio.",
+        "context": "No se atribuye el diseño del sistema productor ni garantías de deduplicación o procesamiento exactamente una vez."
+      }
+    ],
+    "relatedProjectIds": [
+      "operational-data"
+    ]
+  },
+  {
+    "id": "dga-integration-platform",
+    "name": "Plataforma de integración institucional",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Participación en la modernización de una plataforma institucional orientada a centralizar el acceso a herramientas y servicios externos, mediante la evolución de servicios backend, interfaces web y mecanismos de integración.",
+    "problem": "La evolución de una plataforma institucional existente requería modernizar sus servicios de integración, mantener la compatibilidad con proveedores externos y facilitar la incorporación de funcionalidades dentro de la arquitectura tecnológica disponible.",
+    "solution": "Migración de servicios REST desde Express hacia NestJS, incorporando contratos de información, mecanismos de validación y organización modular de servicios. Desarrollo de interfaces mediante Angular e integración de mecanismos de autenticación, autorización y persistencia de información sobre los componentes existentes.",
+    "decisions": [
+      "Adaptar los servicios REST existentes a la estructura modular de NestJS.",
+      "Incorporar contratos de información y mecanismos de validación backend.",
+      "Utilizar mecanismos de autenticación y autorización basados en JWT dentro de la arquitectura existente.",
+      "Integrar servicios externos mediante interfaces de comunicación definidas.",
+      "Mantener la compatibilidad con los componentes de infraestructura institucional existentes."
+    ],
+    "contributions": [
+      {
+        "experienceId": "dga-it-advisor",
+        "description": "Participación directa en la migración de servicios desde Express hacia NestJS, desarrollo de interfaces Angular, implementación de contratos de información, validaciones e integración de servicios externos. Adaptación de funcionalidades a los mecanismos de autenticación, persistencia e infraestructura institucional existentes."
+      }
+    ],
+    "technologyIds": [
+      "typescript",
+      "javascript",
+      "nodejs",
+      "express",
+      "nestjs",
+      "angular",
+      "mongodb",
+      "mongoose",
+      "html",
+      "css",
+      "json",
+      "rxjs",
+      "bootstrap"
+    ],
+    "outcomes": [
+      {
+        "description": "Modernización de servicios de integración institucional mediante componentes backend organizados modularmente y mecanismos explícitos de validación."
+      },
+      {
+        "description": "Desarrollo y adaptación de interfaces web para el acceso a herramientas y servicios institucionales.",
+        "context": "No se atribuye la selección original de NestJS ni la administración de la infraestructura de orquestación. El estado operacional actual de la plataforma no se encuentra confirmado."
+      }
+    ]
+  },
+  {
+    "id": "financial-reconciliation",
+    "name": "Conciliación financiera",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Desarrollo y evolución de procesos de conciliación y cuadratura financiera, orientados a integrar información transaccional, transformar archivos de diferentes formatos y facilitar el diagnóstico y reprocesamiento de etapas de procesamiento.",
+    "problem": "Los procesos de conciliación financiera requieren interpretar información procedente de diferentes proveedores, aplicar reglas de transformación y verificar la consistencia de los datos procesados. Las diferencias de formato y los errores durante la ejecución dificultan la continuidad y recuperación de los procesos.",
+    "solution": "Desarrollo de procesos ETL mediante SQL Server, T-SQL, SSIS y C#, complementados con herramientas Python y mecanismos de ejecución sobre entornos Windows. La solución incorpora transformación de archivos, procedimientos almacenados, tablas de trabajo, trazas de procesamiento y generación de información de apoyo a las actividades de cuadratura.",
+    "decisions": [
+      "Adaptar los mecanismos de lectura y transformación a los formatos de información recibidos.",
+      "Considerar diferencias de codificación y terminación de líneas durante el procesamiento de archivos.",
+      "Utilizar procedimientos almacenados y procesos ETL para organizar las transformaciones de información.",
+      "Incorporar tablas de trabajo y trazas para facilitar el diagnóstico y reprocesamiento.",
+      "Coordinar etapas de procesamiento mediante mecanismos compatibles con los entornos Windows existentes.",
+      "Generar información y documentos de apoyo a los procesos de cuadratura financiera."
+    ],
+    "contributions": [
+      {
+        "experienceId": "innovapay-software-engineer",
+        "description": "Desarrollo y optimización de procesos de conciliación financiera relacionados con operaciones de tarjetas de crédito. Interpretación y transformación de archivos provenientes de Visa y Mastercard, implementación de procesos ETL, procedimientos almacenados, mecanismos de diagnóstico y herramientas de automatización complementarias."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "csharp",
+      "sql",
+      "tsql",
+      "sql-server",
+      "ssis",
+      "windows",
+      "windows-cmd"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo y evolución de procesos de transformación e integración de información utilizados en actividades de conciliación financiera."
+      },
+      {
+        "description": "Incorporación de mecanismos de diagnóstico, recuperación lógica y reprocesamiento de etapas de procesamiento.",
+        "context": "No se dispone de métricas verificadas de rendimiento o reducción de tiempos. La recuperación lógica no implica garantías de rollback transaccional ni administración de respaldos de bases de datos."
+      }
+    ]
+  },
+  {
+    "id": "financial-data-pseudonymization",
+    "name": "Seudonimización de datos financieros",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y desarrollo de una herramienta de seudonimización de identificadores financieros, orientada a facilitar pruebas de procesamiento y conciliación sin utilizar directamente los identificadores originales.",
+    "problem": "La ejecución de pruebas sobre procesos financieros requiere información representativa y consistente. La utilización directa de identificadores originales introduce riesgos de exposición innecesaria de información durante las actividades de desarrollo y validación.",
+    "solution": "Construcción de una herramienta Python que utiliza persistencia temporal mediante SQLite para gestionar sustituciones consistentes de identificadores financieros. La herramienta permite preparar información de prueba preservando las relaciones necesarias para los procesos de validación.",
+    "decisions": [
+      "Sustituir identificadores financieros originales por representaciones alternativas durante la preparación de información de prueba.",
+      "Mantener consistencia entre las sustituciones realizadas.",
+      "Utilizar persistencia temporal local para gestionar las asociaciones requeridas durante el procesamiento.",
+      "Separar la preparación de información de prueba de los procesos financieros que consumen dicha información."
+    ],
+    "contributions": [
+      {
+        "experienceId": "innovapay-software-engineer",
+        "description": "Diseño, desarrollo y preparación de una herramienta Python para la seudonimización consistente de identificadores financieros, incluyendo mecanismos de persistencia temporal y procesamiento de información destinada a pruebas de conciliación."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "sqlite"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de una herramienta de seudonimización que permite preparar información financiera consistente para actividades de prueba."
+      },
+      {
+        "description": "Incorporación de la herramienta al entorno bancario para apoyar actividades de desarrollo y validación.",
+        "context": "No se atribuyen garantías de anonimización irreversible, certificaciones de seguridad ni cumplimiento de estándares regulatorios específicos."
+      }
+    ],
+    "relatedProjectIds": [
+      "financial-reconciliation"
+    ]
+  },
+  {
+    "id": "banking-automation",
+    "name": "Automatización de procesos bancarios",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Desarrollo de herramientas y procesos de automatización para la extracción, transformación e integración de información bancaria procedente de archivos, bases de datos y aplicaciones existentes.",
+    "problem": "Diversas actividades de procesamiento financiero dependían de operaciones repetitivas sobre planillas, archivos, bases de datos y aplicaciones legacy. La intervención manual dificultaba la repetibilidad de los procesos y la evolución de sus reglas de transformación.",
+    "solution": "Construcción de herramientas Python, procesos ETL y mecanismos de automatización para integrar información procedente de Excel, CSV, Microsoft Access y SQL Server. La solución contempla la migración de lógica de procesamiento desde planillas hacia consultas y procedimientos T-SQL, junto con automatización de descargas mediante Selenium.",
+    "decisions": [
+      "Automatizar operaciones repetitivas de extracción y transformación de información.",
+      "Integrar fuentes de datos heterogéneas mediante herramientas adaptadas a sus formatos.",
+      "Trasladar lógica de procesamiento desde planillas hacia consultas y procedimientos almacenados cuando corresponda.",
+      "Utilizar procesos ETL y extensiones C# para integrar transformaciones específicas.",
+      "Automatizar la obtención de información desde aplicaciones web mediante Selenium."
+    ],
+    "contributions": [
+      {
+        "experienceId": "innovapay-systems-analyst",
+        "description": "Desarrollo de herramientas Python para automatizar procesos financieros, integración de archivos y bases de datos, migración de lógica desde planillas Excel hacia SQL Server y mantenimiento de procesos ETL. Automatización de descargas web y tareas repetitivas sobre aplicaciones existentes."
+      }
+    ],
+    "technologyIds": [
+      "python",
+      "csharp",
+      "sql",
+      "tsql",
+      "sql-server",
+      "microsoft-access",
+      "ssis",
+      "selenium",
+      "csv",
+      "microsoft-excel",
+      "windows"
+    ],
+    "outcomes": [
+      {
+        "description": "Automatización de actividades de extracción, transformación e integración de información bancaria previamente dependientes de operaciones repetitivas."
+      },
+      {
+        "description": "Traslado de lógica de procesamiento desde planillas hacia mecanismos de transformación mediante bases de datos y procesos ETL.",
+        "context": "No se dispone de mediciones verificadas sobre reducción de tiempos, volumen procesado o ahorro de recursos."
+      }
+    ],
+    "relatedProjectIds": [
+      "financial-reconciliation"
+    ]
+  },
+  {
+    "id": "insurance-portal",
+    "name": "Modernización de portal de seguros",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Desarrollo y modernización de funcionalidades de un portal de gestión de seguros, orientados a evolucionar componentes web y mecanismos de persistencia preservando las reglas de negocio existentes.",
+    "problem": "La evolución de una aplicación legacy requiere comprender su comportamiento funcional, identificar reglas de negocio existentes y modificar componentes sin introducir cambios innecesarios en las operaciones que dependen de ellos.",
+    "solution": "Desarrollo de funcionalidades sobre una aplicación basada en .NET Framework y ASP.NET MVC, utilizando Razor, JavaScript y Bootstrap para la presentación, junto con Entity Framework, LINQ y SQL Server para el acceso y persistencia de información.",
+    "decisions": [
+      "Analizar el comportamiento existente antes de modificar funcionalidades.",
+      "Preservar las reglas de negocio durante la modernización de componentes.",
+      "Mantener la compatibilidad con la arquitectura ASP.NET MVC existente.",
+      "Utilizar Entity Framework y LINQ para desarrollar operaciones de acceso a información.",
+      "Adaptar los mecanismos de validación y protección de formularios previamente disponibles."
+    ],
+    "contributions": [
+      {
+        "experienceId": "pad-systems-systems-analyst",
+        "description": "Desarrollo y modernización de funcionalidades de un portal de seguros mediante C#, ASP.NET MVC, Razor y JavaScript. Implementación de interfaces web, operaciones de persistencia y adaptación de funcionalidades existentes, considerando la continuidad de las reglas de negocio y los mecanismos de validación disponibles."
+      }
+    ],
+    "technologyIds": [
+      "csharp",
+      "dotnet-framework",
+      "aspnet-mvc",
+      "entity-framework",
+      "razor",
+      "javascript",
+      "html",
+      "css",
+      "bootstrap",
+      "sql-server"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo y modernización de funcionalidades web y de persistencia dentro de una aplicación de gestión de seguros existente."
+      },
+      {
+        "description": "Evolución de componentes funcionales considerando la preservación de reglas de negocio y mecanismos de validación existentes.",
+        "context": "No se atribuye la autoría de los mecanismos de seguridad previamente disponibles ni una sustitución completa de la arquitectura original."
+      }
+    ]
+  },
+  {
+    "id": "document-migration",
+    "name": "Migración y consolidación documental",
+    "type": "professional",
+    "developmentStatus": "implemented",
+    "summary": "Diseño y desarrollo de una herramienta de procesamiento documental masivo, orientada a automatizar la agrupación, combinación y compresión de documentos durante actividades de migración de información.",
+    "problem": "La migración de documentos distribuidos en diferentes ubicaciones requiere aplicar criterios de clasificación, consolidar archivos relacionados y preparar los resultados para su incorporación a un nuevo contexto de almacenamiento.",
+    "solution": "Construcción de una aplicación de consola en C# para automatizar operaciones de agrupación, combinación y compresión de documentos PDF. La ejecución del proceso de migración fue realizada de manera supervisada en coordinación con el equipo responsable.",
+    "decisions": [
+      "Automatizar el procesamiento documental mediante una herramienta de consola.",
+      "Aplicar criterios de agrupación y clasificación durante la consolidación de archivos.",
+      "Incorporar operaciones de combinación y compresión de documentos PDF.",
+      "Realizar la ejecución de la migración de manera supervisada y coordinada con el equipo."
+    ],
+    "contributions": [
+      {
+        "experienceId": "pad-systems-systems-analyst",
+        "description": "Diseño y desarrollo de una herramienta de consola en C# para la agrupación, combinación y compresión masiva de documentos. Participación en la preparación y ejecución supervisada del proceso de migración documental."
+      }
+    ],
+    "technologyIds": [
+      "csharp",
+      "windows"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de una herramienta automatizada para la consolidación y preparación de documentos durante actividades de migración."
+      },
+      {
+        "description": "Ejecución supervisada del proceso de migración y consolidación documental.",
+        "context": "No se dispone de cifras verificadas sobre cantidad de documentos, reducción de tamaño o tiempos de procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "financial-tokenization-prototype",
+    "name": "Prototipo de tokenización financiera",
+    "type": "research",
+    "developmentStatus": "paused",
+    "operationalStatus": "not-deployed",
+    "summary": "Experimentación independiente sobre mecanismos de tokenización persistente y procesamiento de identificadores financieros, orientada a explorar alternativas de protección de información y gestión de claves.",
+    "problem": "El procesamiento de identificadores financieros protegidos requiere considerar mecanismos de representación alternativa, persistencia de asociaciones y protección de la información utilizada durante su procesamiento.",
+    "solution": "Desarrollo parcial de un prototipo basado en C# y SQL Server, con experimentación sobre mecanismos criptográficos y alternativas de gestión de claves mediante Azure Key Vault.",
+    "decisions": [
+      "Explorar mecanismos de tokenización con persistencia de asociaciones.",
+      "Evaluar alternativas de protección criptográfica de información.",
+      "Experimentar con mecanismos de gestión de claves separados de la lógica de procesamiento.",
+      "Considerar el procesamiento de conjuntos de información dentro del diseño experimental."
+    ],
+    "contributions": [
+      {
+        "description": "Diseño y desarrollo parcial de un prototipo experimental de tokenización financiera, incluyendo exploración de mecanismos de persistencia, protección criptográfica y gestión de claves. Iniciativa independiente sin atribución a una experiencia laboral o cliente específico."
+      }
+    ],
+    "technologyIds": [
+      "csharp",
+      "sql",
+      "sql-server",
+      "azure-key-vault"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo parcial de un prototipo para explorar mecanismos de tokenización persistente y protección de identificadores financieros.",
+        "context": "El prototipo permanece inconcluso y no fue desplegado en producción. No se atribuyen garantías de seguridad, cumplimiento regulatorio ni resultados de adopción operacional."
+      }
+    ],
+    "relatedProjectIds": [
+      "financial-data-pseudonymization"
+    ]
+  }
+]

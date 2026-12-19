@@ -30,10 +30,14 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de la validación de integridad de la información profesional, incluyendo unicidad de identificadores, referencias entre entidades, coherencia de aplicaciones de capacidades y contenido editorial requerido.
 - Incorporación de las fuentes JSON independientes para las siete entidades del modelo de información profesional.
 - Incorporación del servicio de información profesional con inicialización única por instancia del módulo, validación estructural y referencial, y recuperación mediante copias independientes.
+- Materialización del inventario profesional mediante archivos JSON, incluyendo perfil, experiencias, proyectos, tecnologías, formación y capacidades técnicas.
+- Incorporación de aplicaciones de capacidades vinculadas a contextos profesionales, académicos y experimentales.
+- Incorporación de selecciones editoriales declarativas para el CV profesional, el CV técnico y el portfolio.
 
 ### Changed
 
 - Simplificación del modelo temporal a precisión anual y mensual, eliminando la precisión diaria y sus validaciones asociadas.
+- Simplificación de las relaciones entre capacidades, experiencias y proyectos, utilizando las aplicaciones de capacidades como fuente única de dichas asociaciones.
 
 ### Security
 

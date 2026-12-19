@@ -1,8 +1,34 @@
 {
-  "id": "placeholder-profile",
-  "fullName": "Perfil de prueba",
-  "headline": "Titular profesional de prueba",
-  "professionalTitle": "Título profesional de prueba",
-  "summary": "Resumen profesional de prueba.",
-  "about": "Descripción profesional de prueba."
+  "id": "gerardo-moraga",
+  "fullName": "Gerardo Moraga Gajardo",
+  "headline": "Senior Tech Lead · Software Architecture & Engineering",
+  "professionalTitle": "Ingeniero en Informática",
+  "summary": "Ingeniero en Informática y Senior Tech Lead, orientado al diseño, construcción y evolución de arquitecturas de software, plataformas reutilizables e integración de sistemas. Combino la toma de decisiones arquitectónicas con el desarrollo directo de soluciones y el liderazgo técnico colaborativo.",
+  "about": "Soy Ingeniero en Informática y Senior Tech Lead, con experiencia en el diseño, desarrollo, modernización e integración de soluciones de software, adaptable a distintos contextos organizacionales y tecnológicos.\n\nMi trabajo se centra en la arquitectura aplicada y la ingeniería de software, abordando el diseño y construcción de soluciones modulares, plataformas reutilizables, integración de sistemas y procesamiento de datos, desde la definición de contratos hasta su implementación y evolución.\n\nBusco comprender los problemas desde una perspectiva integral, considerando las necesidades de cada contexto, las capacidades tecnológicas, los recursos disponibles, la eficiencia y la sostenibilidad de las soluciones. Concibo la arquitectura como una herramienta para generar valor, facilitar la evolución tecnológica y contribuir al desarrollo de soluciones mantenibles, sin introducir complejidad innecesaria.\n\nEntiendo el liderazgo técnico como una responsabilidad colaborativa, donde compartir conocimiento, debatir decisiones y fomentar la autonomía permite fortalecer las capacidades individuales y colectivas, generando un impacto positivo tanto en las soluciones desarrolladas como en los equipos que las construyen.",
+  "location": "Ñuñoa, Región Metropolitana, Chile",
+  "contact": {
+    "email": "moraga.ga@gmail.com",
+    "phone": "+56931791016"
+  },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/gerardo-moraga-gajardo-081aa41b5/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/moragaga"
+    }
+  ],
+  "principles": [
+    "Priorizar soluciones simples, legibles y mantenibles.",
+    "Diseñar para evolucionar sin anticipar complejidad innecesaria.",
+    "Favorecer la composición, la modularidad justificada y la reutilización.",
+    "Seleccionar tecnologías según el problema, el equipo y las restricciones reales.",
+    "Equilibrar calidad, eficiencia, recursos y costo total de las soluciones.",
+    "Validar las decisiones mediante evidencia, pruebas y revisión técnica.",
+    "Favorecer la interoperabilidad y la continuidad operacional cuando aporten valor.",
+    "Compartir conocimiento y fomentar la autonomía y responsabilidad técnica colectiva."
+  ],
+  "careerGoals": "Continuar evolucionando profesionalmente en arquitectura e ingeniería de software, participando directamente en el diseño y construcción de soluciones, plataformas e integraciones tecnológicas. Contribuir al desarrollo de equipos técnicamente autónomos mediante el liderazgo colaborativo, la transferencia de conocimiento y la responsabilidad compartida sobre las decisiones de ingeniería."
 }

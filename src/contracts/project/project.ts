@@ -40,7 +40,6 @@ export const ProjectSchema = z.strictObject({
   solution: NonEmptyStringSchema.optional(),
   decisions: z.array(NonEmptyStringSchema).optional(),
   technologyIds: UniqueIdListSchema.optional(),
-  capabilityIds: UniqueIdListSchema.optional(),
   outcomes: z.array(ProjectOutcomeSchema).optional(),
   operationalStatus: ProjectOperationalStatusSchema.optional(),
   relatedProjectIds: UniqueIdListSchema.optional(),

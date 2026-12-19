@@ -1,1 +1,1965 @@
-[]
+[
+  {
+    "id": "modular-software-design",
+    "name": "Diseño modular de software",
+    "description": "Diseño y construcción de componentes de software con responsabilidades diferenciadas, contratos explícitos y mecanismos de composición orientados a favorecer la reutilización, mantenibilidad y evolución de soluciones.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño y construcción del núcleo modular de Atlanticus, mediante la separación de responsabilidades, definición de contratos y composición de componentes reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Evolución y consolidación de componentes compartidos, manteniendo criterios de modularidad, integración y reutilización dentro de la plataforma existente."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs"
+        ],
+        "description": "Adaptación y organización de servicios backend dentro de una arquitectura modular existente mediante los mecanismos proporcionados por NestJS."
+      }
+    ]
+  },
+  {
+    "id": "configurable-processing",
+    "name": "Diseño de componentes y procesos configurables",
+    "description": "Diseño de componentes que permiten adaptar su comportamiento mediante configuraciones, contratos y funciones parametrizables, evitando modificaciones innecesarias del núcleo de procesamiento.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Diseño de mecanismos configurables de evaluación de indicadores, composición de funciones de cálculo y representación de resultados mediante contratos compartidos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño de mecanismos parametrizables de evaluación de condiciones, gestión de episodios y tratamiento diferenciado de estados operacionales y errores."
+      }
+    ]
+  },
+  {
+    "id": "configuration-versioning",
+    "name": "Diseño de sistemas de configuración versionada",
+    "description": "Diseño de mecanismos de gestión de configuraciones que permiten conservar versiones, identificar cambios, controlar modificaciones concurrentes y recuperar estados históricos.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json",
+          "azure-blob-storage",
+          "cosmos-db"
+        ],
+        "description": "Diseño de mecanismos de versionamiento mediante snapshots completos, identificación de contenido, concurrencia optimista y separación entre información autoritativa y proyecciones operacionales."
+      }
+    ]
+  },
+  {
+    "id": "architecture-tradeoffs",
+    "name": "Evaluación de alternativas arquitectónicas",
+    "description": "Evaluación de alternativas de diseño considerando restricciones funcionales, infraestructura disponible, complejidad de implementación, mantenibilidad y consecuencias operacionales.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash",
+          "docker"
+        ],
+        "description": "Evaluación de alternativas para la evolución de una plataforma modular, considerando reutilización de componentes, continuidad tecnológica, infraestructura existente y costes de integración."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Evaluación de decisiones técnicas relacionadas con la evolución del ecosistema de aplicaciones operacionales, considerando las necesidades de sus consumidores y las restricciones de la arquitectura existente."
+      }
+    ]
+  },
+  {
+    "id": "software-evolution",
+    "name": "Evolución y modernización de sistemas",
+    "description": "Evolución progresiva de aplicaciones y sistemas existentes mediante la adaptación de componentes, reorganización de responsabilidades y preservación del comportamiento funcional requerido.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Evolución de aplicaciones operacionales hacia mecanismos compartidos de adquisición, procesamiento y presentación de información."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "express",
+          "nestjs",
+          "angular"
+        ],
+        "description": "Participación en la modernización de servicios backend e interfaces web dentro de una plataforma institucional existente."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework",
+          "aspnet-mvc",
+          "entity-framework"
+        ],
+        "description": "Modernización de funcionalidades de una aplicación de seguros considerando la continuidad de las reglas de negocio y la compatibilidad con su arquitectura existente."
+      }
+    ]
+  },
+  {
+    "id": "typed-python-development",
+    "name": "Desarrollo estructurado y tipado con Python",
+    "description": "Desarrollo de software Python mediante estructuras de datos, anotaciones de tipos, contratos de información y organización explícita de responsabilidades.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Construcción de componentes reutilizables mediante contratos tipados, estructuras de información y mecanismos explícitos de composición."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-calendar",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Desarrollo de estructuras de datos y enumeraciones para representar conceptos temporales y encapsular reglas de calendario operacional."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Formación especializada en desarrollo de software mediante Python."
+      }
+    ]
+  },
+  {
+    "id": "concurrent-processing",
+    "name": "Programación concurrente y paralela",
+    "description": "Diseño y desarrollo de mecanismos de ejecución concurrente y evaluación de estrategias de paralelización según las características del procesamiento y las restricciones de recursos.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Implementación de mecanismos de adquisición concurrente de información, considerando agrupación de solicitudes y control de operaciones simultáneas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño de mecanismos de coordinación entre instancias ejecutoras y control de responsabilidades durante ciclos de procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "dotnet-development",
+    "name": "Desarrollo de software con C# y .NET",
+    "description": "Desarrollo de aplicaciones, herramientas de procesamiento y componentes de software mediante C# y tecnologías del ecosistema .NET.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "csharp",
+          "ssis"
+        ],
+        "description": "Desarrollo de componentes C# para transformación e integración de información dentro de procesos de conciliación financiera."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework",
+          "aspnet-mvc"
+        ],
+        "description": "Desarrollo y modernización de funcionalidades de aplicaciones web mediante C# y .NET Framework."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "document-migration",
+        "technologyIds": [
+          "csharp"
+        ],
+        "description": "Desarrollo de una aplicación de consola para automatizar operaciones de procesamiento y consolidación documental."
+      },
+      {
+        "context": "experimental",
+        "projectId": "financial-tokenization-prototype",
+        "technologyIds": [
+          "csharp"
+        ],
+        "description": "Desarrollo parcial de un prototipo independiente orientado a explorar mecanismos de tokenización financiera."
+      }
+    ]
+  },
+  {
+    "id": "javascript-development",
+    "name": "Desarrollo de aplicaciones con JavaScript",
+    "description": "Desarrollo de funcionalidades web mediante JavaScript, incluyendo comportamiento de interfaces, interacción con componentes y actualización de información.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "javascript"
+        ],
+        "description": "Desarrollo y adaptación de funcionalidades interactivas para aplicaciones de visualización operacional."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "javascript"
+        ],
+        "description": "Desarrollo de funcionalidades de interacción y comportamiento de interfaces web mediante JavaScript dentro de una aplicación ASP.NET MVC."
+      }
+    ]
+  },
+  {
+    "id": "typescript-development",
+    "name": "Desarrollo de aplicaciones con TypeScript",
+    "description": "Desarrollo de aplicaciones mediante TypeScript, utilizando mecanismos de tipado, contratos de información y organización modular de componentes.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs",
+          "angular"
+        ],
+        "description": "Desarrollo y adaptación de componentes backend y frontend mediante TypeScript durante la modernización de una plataforma institucional."
+      },
+      {
+        "context": "academic",
+        "educationId": "coderhouse-angular",
+        "technologyIds": [
+          "typescript",
+          "angular"
+        ],
+        "description": "Formación en desarrollo de aplicaciones Angular mediante TypeScript."
+      }
+    ]
+  },
+  {
+    "id": "relational-programming",
+    "name": "Programación SQL y transformación relacional",
+    "description": "Desarrollo de consultas, procedimientos y transformaciones de información mediante lenguajes SQL, considerando estructuras relacionales y reglas de procesamiento.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-systems-analyst",
+        "projectId": "banking-automation",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server"
+        ],
+        "description": "Traslado de lógica de procesamiento desde planillas hacia consultas y procedimientos almacenados."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server"
+        ],
+        "description": "Desarrollo de consultas y procedimientos almacenados para transformación, conciliación y diagnóstico de información financiera."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server"
+        ],
+        "description": "Definición de mecanismos de selección y adquisición de información relacional requerida por procesos industriales."
+      }
+    ]
+  },
+  {
+    "id": "object-oriented-programming",
+    "name": "Programación orientada a objetos",
+    "description": "Aplicación de mecanismos de programación orientada a objetos para encapsular comportamiento, organizar responsabilidades y componer componentes de software.",
+    "domain": "languages",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Aplicación de estructuras orientadas a objetos y mecanismos de composición durante el desarrollo de componentes reutilizables."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework"
+        ],
+        "description": "Desarrollo de componentes y funcionalidades mediante las estructuras orientadas a objetos disponibles en C# y .NET Framework."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs"
+        ],
+        "description": "Organización de servicios y componentes backend mediante clases y mecanismos de composición proporcionados por NestJS."
+      }
+    ]
+  },
+  {
+    "id": "rest-service-development",
+    "name": "Desarrollo e integración de servicios REST",
+    "description": "Desarrollo, adaptación e integración de servicios HTTP mediante interfaces REST, contratos de información y mecanismos de comunicación entre aplicaciones.",
+    "domain": "backend",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nodejs",
+          "express",
+          "nestjs"
+        ],
+        "description": "Migración y adaptación de servicios REST e integración de servicios externos dentro de una plataforma institucional existente."
+      }
+    ]
+  },
+  {
+    "id": "backend-contract-validation",
+    "name": "Definición y validación de contratos backend",
+    "description": "Definición de estructuras y reglas de validación para establecer interfaces explícitas entre servicios, componentes y consumidores de información.",
+    "domain": "backend",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs"
+        ],
+        "description": "Implementación de contratos de información y mecanismos de validación para servicios backend."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Definición de contratos compartidos para facilitar la composición e integración de componentes de software."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Desarrollo de contratos de configuración y mecanismos de validación backend asociados a componentes web reutilizables."
+      }
+    ]
+  },
+  {
+    "id": "dotnet-web-development",
+    "name": "Desarrollo backend sobre ASP.NET MVC",
+    "description": "Desarrollo y mantenimiento de funcionalidades backend mediante ASP.NET MVC, integrando reglas de negocio, acceso a información y mecanismos de validación.",
+    "domain": "backend",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework",
+          "aspnet-mvc",
+          "entity-framework",
+          "sql-server"
+        ],
+        "description": "Desarrollo y adaptación de funcionalidades backend, operaciones de persistencia y reglas de procesamiento dentro de una aplicación de gestión de seguros."
+      }
+    ]
+  },
+  {
+    "id": "python-web-backend",
+    "name": "Desarrollo de aplicaciones y servicios web con Python",
+    "description": "Desarrollo de componentes backend para aplicaciones web Python, incluyendo procesamiento de información, integración con interfaces y distribución de resultados hacia consumidores.",
+    "domain": "backend",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Desarrollo de componentes backend para adquisición, procesamiento y presentación de información operacional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Desarrollo de mecanismos backend para configuración, organización de herramientas y presentación de información mediante componentes web reutilizables."
+      }
+    ]
+  },
+  {
+    "id": "component-based-ui",
+    "name": "Desarrollo de interfaces basadas en componentes",
+    "description": "Desarrollo de interfaces web mediante componentes con responsabilidades diferenciadas, mecanismos de composición y reutilización de elementos visuales y funcionales.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "angular",
+          "html",
+          "css"
+        ],
+        "description": "Desarrollo y adaptación de interfaces institucionales mediante componentes Angular."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript",
+          "css"
+        ],
+        "description": "Desarrollo de componentes web reutilizables para navegación, configuración y presentación de información operacional."
+      },
+      {
+        "context": "academic",
+        "educationId": "coderhouse-angular",
+        "technologyIds": [
+          "angular",
+          "typescript"
+        ],
+        "description": "Formación en desarrollo de aplicaciones web mediante la arquitectura de componentes de Angular."
+      }
+    ]
+  },
+  {
+    "id": "reactive-state-management",
+    "name": "Gestión reactiva del estado de interfaces",
+    "description": "Organización del estado y comportamiento de interfaces mediante mecanismos reactivos que permiten actualizar componentes en respuesta a cambios de información y eventos.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "angular",
+          "rxjs"
+        ],
+        "description": "Aplicación de mecanismos reactivos durante el desarrollo y adaptación de interfaces Angular."
+      }
+    ]
+  },
+  {
+    "id": "operational-dashboards",
+    "name": "Desarrollo de visualizaciones operacionales",
+    "description": "Desarrollo de interfaces de visualización de información operacional mediante indicadores, gráficos, tendencias y mecanismos interactivos de exploración de datos.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "dash",
+          "plotly",
+          "javascript",
+          "css"
+        ],
+        "description": "Desarrollo y evolución de visualizaciones de indicadores, tendencias y alarmas utilizadas en aplicaciones de información operacional."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-power-bi-basic",
+        "technologyIds": [
+          "power-bi"
+        ],
+        "description": "Formación básica en herramientas de visualización y análisis de información mediante Power BI."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-power-bi-intermediate",
+        "technologyIds": [
+          "power-bi"
+        ],
+        "description": "Formación intermedia en herramientas de visualización y análisis de información mediante Power BI."
+      }
+    ]
+  },
+  {
+    "id": "responsive-web-development",
+    "name": "Desarrollo de interfaces web adaptables",
+    "description": "Desarrollo y adaptación de interfaces web mediante estructuras HTML, estilos CSS y mecanismos de presentación orientados a diferentes necesidades de visualización e interacción.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "html",
+          "css",
+          "javascript",
+          "dash"
+        ],
+        "description": "Adaptación de componentes visuales y funcionalidades de interfaces operacionales según las necesidades de presentación de información."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "html",
+          "css",
+          "angular",
+          "bootstrap"
+        ],
+        "description": "Desarrollo y adaptación de interfaces web dentro de una plataforma institucional."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "html",
+          "css",
+          "bootstrap",
+          "razor"
+        ],
+        "description": "Desarrollo y adaptación de componentes de presentación dentro de una aplicación web de gestión de seguros."
+      }
+    ]
+  },
+  {
+    "id": "selective-ui-updates",
+    "name": "Actualización selectiva de información en interfaces",
+    "description": "Diseño de mecanismos de actualización de interfaces que permiten distribuir y representar información según las necesidades particulares de cada consumidor, evitando actualizaciones innecesarias.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript"
+        ],
+        "description": "Diseño y evolución de mecanismos de distribución y actualización selectiva de información dentro de aplicaciones operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript"
+        ],
+        "description": "Desarrollo de mecanismos de presentación y actualización de información según las necesidades de los componentes web consumidores."
+      }
+    ]
+  },
+  {
+    "id": "relational-persistence",
+    "name": "Acceso y persistencia relacional",
+    "description": "Diseño y desarrollo de mecanismos de acceso, almacenamiento y recuperación de información sobre bases de datos relacionales, considerando estructuras de información, reglas de negocio y necesidades de procesamiento.",
+    "domain": "persistence",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "entity-framework",
+          "sql-server"
+        ],
+        "description": "Desarrollo de operaciones de acceso y persistencia mediante Entity Framework y SQL Server dentro de una aplicación de gestión de seguros."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server"
+        ],
+        "description": "Utilización de estructuras relacionales, procedimientos almacenados y tablas de trabajo para organizar información requerida por procesos de conciliación financiera."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-data-pseudonymization",
+        "technologyIds": [
+          "python",
+          "sqlite"
+        ],
+        "description": "Implementación de persistencia temporal local para gestionar asociaciones consistentes de identificadores durante el procesamiento de información destinada a pruebas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "sql",
+          "sql-server"
+        ],
+        "description": "Integración de fuentes relacionales dentro de mecanismos configurables de adquisición y procesamiento de información industrial."
+      }
+    ]
+  },
+  {
+    "id": "document-persistence",
+    "name": "Persistencia documental y NoSQL",
+    "description": "Desarrollo de mecanismos de almacenamiento, consulta y actualización de información mediante bases de datos documentales, considerando las estructuras requeridas por las aplicaciones consumidoras.",
+    "domain": "persistence",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "mongodb",
+          "mongoose"
+        ],
+        "description": "Integración de mecanismos de persistencia documental mediante MongoDB y Mongoose dentro de servicios backend institucionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "cosmos-db"
+        ],
+        "description": "Integración de información almacenada en Azure Cosmos DB dentro de aplicaciones de visualización y procesamiento operacional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "cosmos-db",
+          "json"
+        ],
+        "description": "Utilización de persistencia documental para representar proyecciones operacionales de configuraciones, diferenciándolas de la información autoritativa almacenada externamente."
+      }
+    ]
+  },
+  {
+    "id": "object-storage",
+    "name": "Almacenamiento de objetos y archivos",
+    "description": "Diseño e integración de mecanismos de almacenamiento y recuperación de archivos y objetos, considerando organización de contenido, formatos de información y necesidades de los procesos consumidores.",
+    "domain": "persistence",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "azure-blob-storage",
+          "json"
+        ],
+        "description": "Utilización de almacenamiento de objetos para conservar snapshots completos de configuraciones y manifiestos asociados a sus publicaciones."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "azure-data-lake",
+          "parquet"
+        ],
+        "description": "Integración de mecanismos de almacenamiento y recuperación de conjuntos de datos industriales materializados en formatos columnares."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "notpii-consumer",
+        "technologyIds": [
+          "python",
+          "azure-blob-storage"
+        ],
+        "description": "Integración de mecanismos de recuperación de archivos referenciados externamente por mensajes recibidos durante procesos de intercambio de información."
+      }
+    ]
+  },
+  {
+    "id": "etl-development",
+    "name": "Diseño y desarrollo de procesos ETL",
+    "description": "Diseño y desarrollo de procesos de extracción, transformación y carga de información procedente de diferentes fuentes, considerando formatos de entrada, reglas de transformación y necesidades de procesamiento.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-systems-analyst",
+        "projectId": "banking-automation",
+        "technologyIds": [
+          "python",
+          "csharp",
+          "ssis",
+          "sql-server",
+          "microsoft-access",
+          "csv"
+        ],
+        "description": "Desarrollo y automatización de procesos de extracción, transformación e integración de información procedente de archivos, planillas y bases de datos."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "python",
+          "csharp",
+          "ssis",
+          "tsql",
+          "sql-server"
+        ],
+        "description": "Desarrollo y evolución de procesos ETL para interpretar, transformar y consolidar información utilizada en actividades de conciliación financiera."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "sql-server",
+          "databricks",
+          "apache-spark",
+          "parquet"
+        ],
+        "description": "Diseño de mecanismos configurables de adquisición, transformación y materialización de información industrial procedente de diferentes fuentes."
+      }
+    ]
+  },
+  {
+    "id": "industrial-data-acquisition",
+    "name": "Adquisición y consolidación de datos industriales",
+    "description": "Diseño y desarrollo de mecanismos de adquisición y consolidación de información industrial, considerando fuentes heterogéneas, configuraciones de acceso y necesidades particulares de procesamiento.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "pi-web-api",
+          "sql-server",
+          "databricks",
+          "apache-spark"
+        ],
+        "description": "Integración de fuentes de información industrial para alimentar aplicaciones de visualización, indicadores y tendencias operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "pi-web-api",
+          "sql-server",
+          "databricks",
+          "apache-spark"
+        ],
+        "description": "Diseño de mecanismos configurables de adquisición y consolidación de datos industriales, considerando agrupación de solicitudes y necesidades diferenciadas de los procesos consumidores."
+      }
+    ]
+  },
+  {
+    "id": "columnar-data-processing",
+    "name": "Procesamiento y materialización columnar",
+    "description": "Desarrollo de mecanismos de procesamiento y materialización de conjuntos de datos mediante formatos columnares, considerando organización de información, persistencia y necesidades de consumo posterior.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "parquet",
+          "databricks",
+          "apache-spark",
+          "azure-data-lake"
+        ],
+        "description": "Integración y consumo de conjuntos de datos procesados y almacenados en formatos columnares para aplicaciones de información operacional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "parquet",
+          "azure-data-lake"
+        ],
+        "description": "Diseño de mecanismos de materialización y persistencia de conjuntos de datos industriales, considerando sus estructuras y las necesidades de los procesos consumidores."
+      }
+    ]
+  },
+  {
+    "id": "operational-time-processing",
+    "name": "Procesamiento temporal y calendarios operacionales",
+    "description": "Diseño y desarrollo de mecanismos para representar, interpretar y procesar información temporal según reglas de negocio y calendarios operacionales.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-calendar",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño y desarrollo de estructuras reutilizables para representar periodos operacionales, turnos y reglas de calendario utilizadas por procesos consumidores."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Consideración de intervalos temporales y necesidades de procesamiento durante la adquisición y materialización de información industrial."
+      }
+    ]
+  },
+  {
+    "id": "data-reprocessing",
+    "name": "Recuperación y reprocesamiento de información",
+    "description": "Diseño y desarrollo de mecanismos que facilitan el diagnóstico, recuperación lógica y repetición controlada de etapas de procesamiento de información.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "python",
+          "sql-server",
+          "tsql",
+          "ssis"
+        ],
+        "description": "Incorporación de tablas de trabajo, trazas y mecanismos de reprocesamiento para facilitar la recuperación lógica de etapas de conciliación financiera."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "parquet"
+        ],
+        "description": "Separación de etapas de adquisición y materialización de información para facilitar la repetición de operaciones de procesamiento cuando resulte necesario."
+      }
+    ]
+  },
+  {
+    "id": "data-processing-optimization",
+    "name": "Optimización del procesamiento de datos",
+    "description": "Evaluación y mejora de mecanismos de procesamiento de información considerando costes de adquisición, operaciones redundantes, utilización de recursos y necesidades de los consumidores.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server",
+          "ssis"
+        ],
+        "description": "Revisión y optimización de consultas, transformaciones y etapas de procesamiento utilizadas en actividades de conciliación financiera."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-fullstack",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "sql-server",
+          "databricks"
+        ],
+        "description": "Optimización de consultas, mecanismos de procesamiento y carga de información requerida por aplicaciones operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "parquet"
+        ],
+        "description": "Diseño de mecanismos de agrupación de solicitudes y materialización reutilizable orientados a reducir operaciones redundantes de adquisición y procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "heterogeneous-system-integration",
+    "name": "Integración de sistemas y fuentes heterogéneas",
+    "description": "Diseño y desarrollo de mecanismos de integración entre aplicaciones, servicios y fuentes de información con diferentes interfaces, formatos y características de acceso.",
+    "domain": "integration",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs",
+          "json"
+        ],
+        "description": "Integración y adaptación de servicios externos dentro de una plataforma institucional mediante interfaces de comunicación definidas."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-systems-analyst",
+        "projectId": "banking-automation",
+        "technologyIds": [
+          "python",
+          "microsoft-access",
+          "microsoft-excel",
+          "sql-server",
+          "csv"
+        ],
+        "description": "Integración de información procedente de planillas, archivos y bases de datos dentro de procesos automatizados de información bancaria."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "pi-web-api",
+          "sql-server",
+          "databricks"
+        ],
+        "description": "Diseño de mecanismos de integración de fuentes industriales heterogéneas mediante responsabilidades diferenciadas de adquisición y procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "message-file-integration",
+    "name": "Integración mediante mensajería y archivos",
+    "description": "Desarrollo de mecanismos de intercambio de información mediante mensajería y referencias a archivos almacenados externamente, considerando coordinación del procesamiento y confirmación de operaciones.",
+    "domain": "integration",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "notpii-consumer",
+        "technologyIds": [
+          "python",
+          "azure-service-bus",
+          "azure-blob-storage"
+        ],
+        "description": "Desarrollo de un consumidor de mensajes con procesamiento por lotes configurables, recuperación de archivos referenciados externamente, renovación de bloqueos y confirmación de mensajes después del procesamiento satisfactorio."
+      }
+    ]
+  },
+  {
+    "id": "process-automation",
+    "name": "Automatización de procesos y aplicaciones",
+    "description": "Diseño y desarrollo de herramientas orientadas a automatizar operaciones repetitivas de procesamiento, intercambio de información y coordinación de actividades entre aplicaciones.",
+    "domain": "integration",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-systems-analyst",
+        "projectId": "banking-automation",
+        "technologyIds": [
+          "python",
+          "selenium",
+          "microsoft-excel",
+          "csv",
+          "sql-server"
+        ],
+        "description": "Automatización de descargas web, procesamiento de archivos e integración de información procedente de aplicaciones y fuentes bancarias existentes."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "python",
+          "windows-cmd",
+          "ssis"
+        ],
+        "description": "Desarrollo de herramientas y mecanismos de coordinación para automatizar etapas de procesamiento de información financiera."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "document-migration",
+        "technologyIds": [
+          "csharp",
+          "windows"
+        ],
+        "description": "Desarrollo de una herramienta de consola para automatizar la agrupación, combinación y compresión de documentos durante actividades de migración."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python",
+          "docker",
+          "linux"
+        ],
+        "description": "Diseño de mecanismos de coordinación de instancias ejecutoras y distribución de responsabilidades durante ciclos automatizados de procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "reproducible-development-environments",
+    "name": "Diseño de entornos de desarrollo reproducibles",
+    "description": "Diseño, configuración y uso profesional de entornos de desarrollo orientados a reducir diferencias entre estaciones de trabajo, facilitar la incorporación de desarrolladores y mantener condiciones consistentes de ejecución. La experiencia práctica incluye el uso de Fedora, macOS y Windows como estaciones de desarrollo, así como entornos Linux basados en Debian y WSL 2.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "wsl-development-environment",
+        "technologyIds": [
+          "windows",
+          "wsl2",
+          "debian",
+          "linux",
+          "python",
+          "uv"
+        ],
+        "description": "Diseño y configuración de entornos de desarrollo basados en WSL2 y Debian, incorporando mecanismos de distribución de configuraciones y gestión consistente de dependencias Python."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "wsl2",
+          "debian",
+          "python",
+          "uv"
+        ],
+        "description": "Continuidad y evolución del entorno de desarrollo basado en WSL 2 y Debian, manteniendo una gestión consistente de dependencias Python durante la evolución de componentes de software.",
+        "projectId": "wsl-development-environment"
+      }
+    ]
+  },
+  {
+    "id": "container-builds",
+    "name": "Construcción y configuración de contenedores",
+    "description": "Diseño y construcción de imágenes de contenedores para aplicaciones y componentes de software, considerando dependencias, configuración de ejecución y separación entre etapas de construcción y ejecución.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "docker",
+          "python",
+          "gunicorn"
+        ],
+        "description": "Construcción y configuración de imágenes de contenedores para aplicaciones Python, considerando dependencias, mecanismos de arranque y condiciones de ejecución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "docker",
+          "python",
+          "uv",
+          "setuptools"
+        ],
+        "description": "Integración de mecanismos de construcción de imágenes con la gestión de dependencias y distribución de componentes reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "docker",
+          "python",
+          "linux"
+        ],
+        "description": "Configuración de condiciones de ejecución de procesos mediante contenedores, considerando necesidades de coordinación y restricciones de recursos."
+      }
+    ]
+  },
+  {
+    "id": "package-management",
+    "name": "Gestión de dependencias, empaquetado y distribución",
+    "description": "Organización de dependencias y mecanismos de empaquetado, versionamiento y distribución de componentes de software para facilitar su reutilización y mantener condiciones consistentes de instalación.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "setuptools"
+        ],
+        "description": "Organización de componentes Python mediante espacios de trabajo compartidos, dependencias versionadas y mecanismos de construcción de paquetes distribuibles."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "wsl-development-environment",
+        "technologyIds": [
+          "python",
+          "uv",
+          "setuptools"
+        ],
+        "description": "Integración de mecanismos de gestión de dependencias y empaquetado dentro de entornos de desarrollo compartidos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "setuptools"
+        ],
+        "description": "Continuidad y evolución de mecanismos de gestión de dependencias, versionamiento y distribución de componentes reutilizables."
+      }
+    ]
+  },
+  {
+    "id": "corporate-platform-integration",
+    "name": "Integración con plataformas corporativas de despliegue",
+    "description": "Adaptación de aplicaciones y componentes de software a condiciones de construcción, configuración y ejecución establecidas por plataformas corporativas existentes.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "docker",
+          "azure",
+          "azure-devops",
+          "azure-key-vault"
+        ],
+        "description": "Adaptación de aplicaciones y sus configuraciones a mecanismos corporativos existentes de construcción y despliegue, considerando imágenes de contenedores y consumo de configuraciones externas."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "description": "Formación en fundamentos de DevOps y prácticas relacionadas con la integración entre desarrollo y operaciones."
+      }
+    ]
+  },
+  {
+    "id": "automated-testing",
+    "name": "Diseño y desarrollo de pruebas automatizadas",
+    "description": "Diseño y desarrollo de pruebas automatizadas orientadas a verificar contratos, comportamientos y condiciones de error de componentes de software.",
+    "domain": "quality",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "technologyIds": [
+          "python",
+          "pytest"
+        ],
+        "description": "Desarrollo de pruebas automatizadas mediante parametrización, simulación de dependencias y comprobación de comportamientos esperados y excepciones."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "python",
+          "pytest"
+        ],
+        "description": "Aplicación de pruebas unitarias y de integración durante la evolución de componentes de software Python."
+      }
+    ]
+  },
+  {
+    "id": "integration-validation",
+    "name": "Validación funcional y de integración",
+    "description": "Diseño y ejecución de comprobaciones orientadas a verificar el comportamiento funcional de aplicaciones y la interacción entre componentes, servicios y fuentes de información.",
+    "domain": "quality",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs",
+          "angular"
+        ],
+        "description": "Validación funcional de servicios backend y componentes de interfaz durante la adaptación de una plataforma institucional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "technologyIds": [
+          "python",
+          "docker",
+          "pytest",
+          "bruno",
+          "postman"
+        ],
+        "description": "Validación de componentes e integraciones mediante servicios temporales, comprobaciones de contratos y herramientas de inspección de solicitudes y respuestas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "python",
+          "pytest",
+          "bruno",
+          "postman"
+        ],
+        "description": "Ejecución de comprobaciones funcionales y de integración durante la evolución de componentes y servicios de software."
+      }
+    ]
+  },
+  {
+    "id": "code-quality",
+    "name": "Calidad de código y convenciones de ingeniería",
+    "description": "Definición y aplicación de convenciones de desarrollo orientadas a mejorar la legibilidad, consistencia, mantenibilidad y revisión de componentes de software.",
+    "domain": "quality",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "ruff",
+          "git"
+        ],
+        "description": "Aplicación de convenciones de organización del código, configuración compartida y herramientas de análisis estático durante el desarrollo de componentes reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "python",
+          "ruff",
+          "git"
+        ],
+        "description": "Aplicación de convenciones de ingeniería y mecanismos de revisión orientados a mantener la consistencia y calidad del código."
+      }
+    ]
+  },
+  {
+    "id": "local-security-quality-review",
+    "name": "Evaluación local de calidad y seguridad",
+    "description": "Utilización exploratoria de herramientas de análisis de código y evaluación de aplicaciones web para identificar posibles problemas de calidad y seguridad.",
+    "domain": "quality",
+    "applications": [
+      {
+        "context": "experimental",
+        "technologyIds": [
+          "sonarqube"
+        ],
+        "description": "Experimentación local con herramientas de análisis estático para explorar mecanismos de identificación de problemas de calidad del código."
+      },
+      {
+        "context": "experimental",
+        "technologyIds": [
+          "owasp-zap"
+        ],
+        "description": "Experimentación local con herramientas de evaluación de aplicaciones web para explorar mecanismos de identificación de posibles problemas de seguridad."
+      }
+    ]
+  },
+  {
+    "id": "application-debugging",
+    "name": "Depuración y diagnóstico de aplicaciones",
+    "description": "Investigación de problemas de software mediante inspección del código, análisis del estado de ejecución, reproducción de comportamientos y evaluación de posibles causas.",
+    "domain": "diagnostics",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "projectId": "insurance-portal",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework",
+          "aspnet-mvc"
+        ],
+        "description": "Investigación de comportamientos y problemas funcionales mediante inspección del código y análisis de reglas de negocio existentes."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "python",
+          "csharp",
+          "sql-server",
+          "ssis"
+        ],
+        "description": "Diagnóstico de problemas de procesamiento mediante inspección de datos, etapas de transformación y mecanismos de ejecución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash",
+          "javascript"
+        ],
+        "description": "Investigación de problemas funcionales y de integración mediante reproducción de comportamientos, inspección de componentes y análisis del estado de ejecución."
+      }
+    ]
+  },
+  {
+    "id": "performance-diagnosis",
+    "name": "Diagnóstico de rendimiento y consumo de recursos",
+    "description": "Investigación de problemas de rendimiento mediante análisis de consultas, operaciones de procesamiento, utilización de recursos y comportamiento de aplicaciones.",
+    "domain": "diagnostics",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-reconciliation",
+        "technologyIds": [
+          "sql",
+          "tsql",
+          "sql-server",
+          "ssis"
+        ],
+        "description": "Investigación de problemas de rendimiento relacionados con consultas, procedimientos almacenados y etapas de transformación de información financiera."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "dash",
+          "gunicorn",
+          "docker"
+        ],
+        "description": "Análisis del comportamiento de aplicaciones operacionales, considerando consumo de recursos, mecanismos de ejecución y posibles regresiones asociadas a componentes o dependencias."
+      }
+    ]
+  },
+  {
+    "id": "application-observability",
+    "name": "Registro y diagnóstico operacional de aplicaciones",
+    "description": "Diseño y utilización de mecanismos de registro de eventos y diagnóstico orientados a facilitar la investigación de incidencias y comprender el comportamiento operacional de aplicaciones.",
+    "domain": "diagnostics",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "json",
+          "azure"
+        ],
+        "description": "Utilización de mecanismos de logging y registro estructurado de eventos para investigar incidencias y facilitar el diagnóstico de aplicaciones operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python",
+          "docker"
+        ],
+        "description": "Utilización de registros de ejecución para investigar comportamientos e incidencias durante ciclos coordinados de procesamiento."
+      }
+    ]
+  },
+  {
+    "id": "source-control",
+    "name": "Gestión del código fuente y control de versiones",
+    "description": "Utilización de sistemas de control de versiones para organizar cambios de código, mantener su historial y gestionar ramas de desarrollo.",
+    "domain": "version-control",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "pad-systems-systems-analyst",
+        "technologyIds": [
+          "git",
+          "gitlab"
+        ],
+        "description": "Utilización de control de versiones para organizar y mantener cambios de código durante el desarrollo de aplicaciones."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "technologyIds": [
+          "git",
+          "azure-devops"
+        ],
+        "description": "Utilización de repositorios de código fuente y mecanismos de versionamiento durante el desarrollo de soluciones de procesamiento financiero."
+      },
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "technologyIds": [
+          "git",
+          "gitlab"
+        ],
+        "description": "Utilización de control de versiones durante la adaptación y mantenimiento de componentes de una plataforma institucional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "git",
+          "azure-devops"
+        ],
+        "description": "Organización de cambios, ramas e historial de desarrollo durante la construcción y evolución de componentes reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "git",
+          "azure-devops"
+        ],
+        "description": "Gestión de cambios y ramas de desarrollo, incluyendo mecanismos de trabajo paralelo mediante Git Worktrees cuando resulta necesario."
+      }
+    ]
+  },
+  {
+    "id": "collaborative-review",
+    "name": "Flujos colaborativos y revisión de código",
+    "description": "Organización y revisión de cambios de software mediante mecanismos colaborativos de control de versiones, comparación de modificaciones e integración de contribuciones.",
+    "domain": "version-control",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "technologyIds": [
+          "git",
+          "azure-devops"
+        ],
+        "description": "Revisión de cambios de código y utilización de mecanismos colaborativos para evaluar e integrar contribuciones de desarrollo."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "git",
+          "azure-devops"
+        ],
+        "description": "Revisión de modificaciones, ramas y pull requests como parte de las actividades de coordinación y evolución del software."
+      }
+    ]
+  },
+  {
+    "id": "connectivity-diagnostics",
+    "name": "Diagnóstico de conectividad y comunicaciones",
+    "description": "Investigación de problemas de comunicación entre aplicaciones y servicios, considerando protocolos de red, resolución de nombres, puertos, certificados y restricciones de conectividad.",
+    "domain": "networking",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "nodejs",
+          "nestjs"
+        ],
+        "description": "Investigación de problemas de comunicación HTTP y restricciones de interacción entre servicios backend e interfaces web."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "technologyIds": [
+          "docker",
+          "linux",
+          "wsl2",
+          "azure"
+        ],
+        "description": "Diagnóstico de problemas de conectividad entre aplicaciones, servicios externos y entornos de ejecución, considerando resolución de nombres, puertos y restricciones de acceso."
+      }
+    ]
+  },
+  {
+    "id": "messaging-transport-diagnostics",
+    "name": "Diagnóstico de protocolos de transporte y mensajería",
+    "description": "Investigación de problemas de comunicación en mecanismos de mensajería, considerando diferencias entre protocolos de transporte y condiciones de conectividad de los entornos de ejecución.",
+    "domain": "networking",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "notpii-consumer",
+        "technologyIds": [
+          "python",
+          "azure-service-bus"
+        ],
+        "description": "Investigación de diferencias de comportamiento entre AMQP y AMQP sobre WebSockets durante la integración de un consumidor de mensajes en diferentes entornos."
+      }
+    ]
+  },
+  {
+    "id": "application-access-security",
+    "name": "Integración de autenticación y autorización",
+    "description": "Integración de mecanismos de autenticación y autorización en aplicaciones, considerando validación de identidad, permisos y restricciones de acceso a funcionalidades e información.",
+    "domain": "security",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs"
+        ],
+        "description": "Integración de mecanismos de autenticación mediante JWT, validación de solicitudes y controles de acceso dentro de servicios backend institucionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "azure",
+          "microsoft-entra-id"
+        ],
+        "description": "Integración de aplicaciones con mecanismos de autenticación proporcionados por la plataforma corporativa y aplicación de restricciones de acceso a funcionalidades."
+      }
+    ]
+  },
+  {
+    "id": "secure-data-access",
+    "name": "Acceso seguro a información y gestión de secretos",
+    "description": "Aplicación de mecanismos de acceso controlado a información y consumo de credenciales externas, considerando validación de entradas, selección de datos y separación de secretos respecto del código fuente.",
+    "domain": "security",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "dga-it-advisor",
+        "projectId": "dga-integration-platform",
+        "technologyIds": [
+          "typescript",
+          "nestjs",
+          "mongodb",
+          "mongoose"
+        ],
+        "description": "Aplicación de mecanismos de validación y selección de información durante la implementación de contratos de acceso y respuesta de servicios backend."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "technologyIds": [
+          "python",
+          "azure-key-vault",
+          "databricks",
+          "azure-blob-storage"
+        ],
+        "description": "Consumo de secretos y credenciales proporcionados por mecanismos externos para integrar aplicaciones con servicios y fuentes de información."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "python",
+          "azure-key-vault"
+        ],
+        "description": "Utilización de mecanismos externos de gestión de secretos durante la integración y evolución de componentes de software."
+      }
+    ]
+  },
+  {
+    "id": "sensitive-data-protection",
+    "name": "Protección de información sensible",
+    "description": "Desarrollo y exploración de mecanismos orientados a reducir la exposición de información sensible durante actividades de procesamiento, pruebas e integración de aplicaciones.",
+    "domain": "security",
+    "applications": [
+      {
+        "context": "professional-historical",
+        "experienceId": "innovapay-software-engineer",
+        "projectId": "financial-data-pseudonymization",
+        "technologyIds": [
+          "python",
+          "sqlite"
+        ],
+        "description": "Desarrollo de una herramienta de seudonimización consistente de identificadores financieros para reducir la exposición de información sensible durante actividades de pruebas."
+      },
+      {
+        "context": "experimental",
+        "projectId": "financial-tokenization-prototype",
+        "technologyIds": [
+          "csharp",
+          "sql-server",
+          "azure-key-vault"
+        ],
+        "description": "Desarrollo parcial de un prototipo independiente para explorar mecanismos de tokenización, persistencia y gestión de claves asociados a información financiera."
+      }
+    ]
+  },
+  {
+    "id": "hands-on-technical-leadership",
+    "name": "Liderazgo técnico activo",
+    "description": "Dirección técnica de iniciativas de software mediante la toma de decisiones arquitectónicas y de ingeniería, la participación directa en el desarrollo y la orientación de otros desarrolladores durante la construcción y evolución de soluciones.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "description": "Impulso y dirección técnica de una iniciativa de arquitectura y desarrollo de componentes reutilizables, participando directamente en su diseño, implementación y definición de criterios técnicos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada",
+        "description": "Dirección técnica y participación activa en la evolución de aplicaciones operacionales, combinando decisiones arquitectónicas, actividades de ingeniería y orientación de desarrolladores."
+      }
+    ]
+  },
+  {
+    "id": "technical-decision-making",
+    "name": "Evaluación y toma de decisiones técnicas",
+    "description": "Evaluación de alternativas, definición de criterios y toma de decisiones tecnológicas dentro del ámbito de responsabilidad técnica, considerando requisitos, riesgos, costes, mantenibilidad y restricciones organizacionales.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "description": "Evaluación y selección de alternativas de arquitectura, organización de componentes y mecanismos de implementación, considerando las necesidades técnicas y condiciones existentes del entorno profesional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada",
+        "description": "Toma de decisiones técnicas relacionadas con la evolución de aplicaciones y componentes de software, considerando necesidades operacionales, mantenibilidad, recursos disponibles y restricciones organizacionales."
+      }
+    ]
+  },
+  {
+    "id": "technical-debt-management",
+    "name": "Evaluación y gestión de deuda técnica",
+    "description": "Identificación, análisis y priorización técnica de problemas de mantenibilidad y evolución de sistemas, definiendo alternativas de resolución dentro de las restricciones existentes.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "description": "Identificación de limitaciones arquitectónicas y problemas de mantenibilidad en aplicaciones existentes, evaluando alternativas de refactorización, evolución y reconstrucción de componentes."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Evaluación de problemas técnicos acumulados y definición de orientaciones para mejorar la mantenibilidad y evolución del software, considerando las prioridades y condiciones organizacionales."
+      }
+    ]
+  },
+  {
+    "id": "technical-mentoring",
+    "name": "Mentoría y transferencia de conocimiento",
+    "description": "Acompañamiento técnico de desarrolladores mediante la explicación de conceptos, decisiones arquitectónicas, mecanismos de implementación y prácticas de ingeniería, facilitando la comprensión y utilización autónoma de soluciones tecnológicas.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "description": "Mentoría y acompañamiento de desarrolladores mediante la explicación de los fundamentos, componentes y mecanismos de utilización de Atlanticus, facilitando su comprensión, incorporación y evolución colaborativa."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Orientación técnica de desarrolladores mediante la explicación de decisiones, resolución de dudas y acompañamiento de actividades de implementación."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "description": "Enseñanza de los fundamentos y mecanismos de uso de Atlanticus, con transferencia de conocimiento para que otros desarrolladores pudieran incorporar y utilizar sus componentes."
+      }
+    ]
+  },
+  {
+    "id": "technical-coordination",
+    "name": "Coordinación y orientación técnica",
+    "description": "Coordinación de actividades de desarrollo mediante la definición de directrices técnicas, orientación de implementaciones, revisión de resultados y seguimiento de la evolución de soluciones de software.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "description": "Orientación y seguimiento técnico de la utilización y evolución de componentes de Atlanticus, proporcionando indicaciones a desarrolladores que incorporan y contribuyen a la solución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Coordinación de actividades técnicas mediante la definición de criterios, orientación de desarrollos y revisión de implementaciones dentro del ámbito de responsabilidad profesional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Coordinación técnica de actividades de desarrollo durante la etapa de Tech Lead, mediante la definición de criterios de implementación y la orientación del trabajo de otros desarrolladores."
+      }
+    ]
+  },
+  {
+    "id": "technology-adoption",
+    "name": "Impulso y acompañamiento de la adopción tecnológica",
+    "description": "Diseño, introducción y acompañamiento de soluciones tecnológicas reutilizables, facilitando su incorporación por otros desarrolladores y promoviendo su evolución mediante contribuciones colaborativas.",
+    "domain": "technical-leadership",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "description": "Desarrollo inicial de Atlanticus y acompañamiento de su incorporación por otros desarrolladores, orientando el uso de componentes reutilizables y las contribuciones a su evolución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "description": "Acompañamiento de la incorporación de componentes de Atlanticus por otros desarrolladores, facilitando su utilización y orientando las contribuciones que permiten continuar su evolución."
+      }
+    ]
+  },
+  {
+    "id": "collaborative-design",
+    "name": "Diseño técnico asistido por IA",
+    "description": "Utilización de asistentes de inteligencia artificial como apoyo al análisis de requerimientos, evaluación de alternativas, definición de contratos y diseño de soluciones, manteniendo la responsabilidad humana sobre las decisiones técnicas.",
+    "domain": "ai-assisted-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "chatgpt"
+        ],
+        "description": "Utilización de asistentes de IA como apoyo al análisis y debate de alternativas arquitectónicas y mecanismos de implementación durante el desarrollo de componentes reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "chatgpt"
+        ],
+        "description": "Apoyo al diseño y evolución de componentes mediante análisis colaborativo de requerimientos, evaluación de alternativas y definición de decisiones técnicas previamente a su implementación."
+      }
+    ]
+  },
+  {
+    "id": "agent-task-coordination",
+    "name": "Coordinación de tareas con agentes de IA",
+    "description": "Organización y asignación de tareas de ingeniería a asistentes y agentes de IA mediante instrucciones delimitadas, restricciones explícitas y criterios de aceptación, considerando la complejidad y necesidades de revisión de cada actividad.",
+    "domain": "ai-assisted-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "chatgpt",
+          "codex"
+        ],
+        "description": "Asignación de tareas específicas de implementación y revisión de componentes de software mediante instrucciones acotadas y criterios técnicos previamente definidos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "chatgpt",
+          "codex",
+          "claude"
+        ],
+        "description": "Distribución de actividades de análisis, implementación y revisión entre asistentes de IA según las características de cada tarea, manteniendo el control humano sobre el alcance y la integración de resultados."
+      }
+    ]
+  },
+  {
+    "id": "context-management",
+    "name": "Gestión de contexto y continuidad técnica",
+    "description": "Organización y conservación del contexto necesario para actividades de ingeniería asistida por IA, incluyendo decisiones técnicas, restricciones, documentación, contratos y estado de implementación.",
+    "domain": "ai-assisted-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "chatgpt",
+          "git"
+        ],
+        "description": "Conservación y utilización del contexto técnico de componentes y decisiones arquitectónicas para mantener la continuidad durante actividades de diseño e implementación asistidas por IA."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "chatgpt",
+          "codex",
+          "claude",
+          "git"
+        ],
+        "description": "Organización del contexto de trabajo mediante documentación, decisiones técnicas y estado de los cambios, facilitando la continuidad y revisión de actividades realizadas con diferentes asistentes."
+      }
+    ]
+  },
+  {
+    "id": "human-validation",
+    "name": "Validación humana de implementaciones asistidas por IA",
+    "description": "Revisión técnica y validación humana de resultados generados con asistencia de IA mediante inspección de código, comprobaciones funcionales, evaluación de desviaciones y aprobación de cambios antes de su integración.",
+    "domain": "ai-assisted-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "chatgpt",
+          "codex",
+          "git"
+        ],
+        "description": "Revisión de implementaciones asistidas por IA para comprobar su correspondencia con los contratos, decisiones arquitectónicas y alcance técnico establecido."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "technologyIds": [
+          "chatgpt",
+          "codex",
+          "claude",
+          "git"
+        ],
+        "description": "Validación de resultados mediante revisión técnica, contraste de alternativas y comprobaciones funcionales, manteniendo la responsabilidad humana sobre la aceptación e integración de cambios."
+      }
+    ]
+  }
+]

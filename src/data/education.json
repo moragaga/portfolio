@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "duoc-computer-engineering",
+    "institution": "Duoc UC, San Joaquín",
+    "program": "Ingeniería en Informática",
+    "type": "degree",
+    "status": "completed",
+    "startDate": "2016-03",
+    "endDate": "2019-12"
+  },
+  {
+    "id": "puc-python-diploma",
+    "institution": "Pontificia Universidad Católica de Chile",
+    "program": "Diplomado Python Profesional",
+    "type": "diploma",
+    "status": "completed",
+    "startDate": "2021-11",
+    "endDate": "2022-09",
+    "technologyIds": [
+      "python"
+    ]
+  },
+  {
+    "id": "uchile-power-bi-basic",
+    "institution": "Universidad de Chile",
+    "program": "Power BI básico",
+    "type": "course",
+    "status": "completed",
+    "endDate": "2021-12",
+    "technologyIds": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "uchile-power-bi-intermediate",
+    "institution": "Universidad de Chile",
+    "program": "Power BI intermedio",
+    "type": "course",
+    "status": "completed",
+    "endDate": "2022-01",
+    "technologyIds": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "coderhouse-angular",
+    "institution": "CoderHouse",
+    "program": "Angular",
+    "type": "course",
+    "status": "completed",
+    "startDate": "2023-09",
+    "endDate": "2023-11",
+    "technologyIds": [
+      "angular",
+      "typescript"
+    ]
+  },
+  {
+    "id": "uchile-devops-fundamentals",
+    "institution": "Universidad de Chile",
+    "program": "Fundamentos de DevOps",
+    "type": "course",
+    "status": "completed",
+    "startDate": "2025-10",
+    "endDate": "2025-11"
+  }
+]

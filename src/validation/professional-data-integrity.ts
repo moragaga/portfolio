@@ -66,13 +66,11 @@ export function validateProfessionalDataIntegrity(data: ProfessionalData): Integ
 
   data.experiences.forEach((experience, index) => {
     checkReferenceList(experience.technologyIds, 'technologies', ['experiences', index, 'technologyIds']);
-    checkReferenceList(experience.capabilityIds, 'capabilities', ['experiences', index, 'capabilityIds']);
   });
 
   data.projects.forEach((project, index) => {
     const path = ['projects', index];
     checkReferenceList(project.technologyIds, 'technologies', [...path, 'technologyIds']);
-    checkReferenceList(project.capabilityIds, 'capabilities', [...path, 'capabilityIds']);
     checkReferenceList(project.relatedProjectIds, 'projects', [...path, 'relatedProjectIds']);
 
     project.contributions.forEach(({ experienceId }, contributionIndex) => {

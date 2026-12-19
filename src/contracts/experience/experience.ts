@@ -23,7 +23,6 @@ export const ExperienceSchema = z.strictObject({
   contributions: z.array(NonEmptyStringSchema).min(1),
   clients: z.array(NonEmptyStringSchema).optional(),
   technologyIds: UniqueIdListSchema.optional(),
-  capabilityIds: UniqueIdListSchema.optional(),
 }).refine(
   ({ status, endDate }) => status !== 'current' || endDate === undefined,
   { path: ['endDate'], error: 'Current experience cannot have an end date.' },

@@ -1,1 +1,477 @@
-[]
+[
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "language"
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "category": "language"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "language"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "language"
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "category": "language"
+  },
+  {
+    "id": "tsql",
+    "name": "T-SQL",
+    "category": "language"
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "category": "language"
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "category": "language"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "category": "language"
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "category": "language"
+  },
+  {
+    "id": "markdown",
+    "name": "Markdown",
+    "category": "language"
+  },
+  {
+    "id": "flask",
+    "name": "Flask",
+    "category": "framework"
+  },
+  {
+    "id": "dash",
+    "name": "Dash",
+    "category": "framework"
+  },
+  {
+    "id": "nestjs",
+    "name": "NestJS",
+    "category": "framework"
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "category": "framework"
+  },
+  {
+    "id": "dotnet-framework",
+    "name": ".NET Framework",
+    "category": "framework"
+  },
+  {
+    "id": "dotnet",
+    "name": ".NET",
+    "category": "framework"
+  },
+  {
+    "id": "aspnet-mvc",
+    "name": "ASP.NET MVC",
+    "category": "framework"
+  },
+  {
+    "id": "entity-framework",
+    "name": "Entity Framework",
+    "category": "framework"
+  },
+  {
+    "id": "angular",
+    "name": "Angular",
+    "category": "framework"
+  },
+  {
+    "id": "bootstrap",
+    "name": "Bootstrap",
+    "category": "framework"
+  },
+  {
+    "id": "razor",
+    "name": "Razor",
+    "category": "framework"
+  },
+  {
+    "id": "plotly",
+    "name": "Plotly",
+    "category": "library"
+  },
+  {
+    "id": "selenium",
+    "name": "Selenium",
+    "category": "library"
+  },
+  {
+    "id": "pandas",
+    "name": "pandas",
+    "category": "library"
+  },
+  {
+    "id": "numpy",
+    "name": "NumPy",
+    "category": "library"
+  },
+  {
+    "id": "pyarrow",
+    "name": "PyArrow",
+    "category": "library"
+  },
+  {
+    "id": "pyspark",
+    "name": "PySpark",
+    "category": "library"
+  },
+  {
+    "id": "sqlalchemy",
+    "name": "SQLAlchemy",
+    "category": "library"
+  },
+  {
+    "id": "pyodbc",
+    "name": "pyodbc",
+    "category": "library"
+  },
+  {
+    "id": "mongoose",
+    "name": "Mongoose",
+    "category": "library"
+  },
+  {
+    "id": "rxjs",
+    "name": "RxJS",
+    "category": "library"
+  },
+  {
+    "id": "angular-material",
+    "name": "Angular Material",
+    "category": "library"
+  },
+  {
+    "id": "sql-server",
+    "name": "Microsoft SQL Server",
+    "category": "database"
+  },
+  {
+    "id": "cosmos-db",
+    "name": "Azure Cosmos DB",
+    "category": "database"
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "category": "database"
+  },
+  {
+    "id": "oracle-database",
+    "name": "Oracle Database",
+    "category": "database"
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "category": "database"
+  },
+  {
+    "id": "microsoft-access",
+    "name": "Microsoft Access",
+    "category": "database"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "database"
+  },
+  {
+    "id": "azure-blob-storage",
+    "name": "Azure Blob Storage",
+    "category": "storage"
+  },
+  {
+    "id": "azure-data-lake",
+    "name": "Azure Data Lake Storage",
+    "category": "storage"
+  },
+  {
+    "id": "parquet",
+    "name": "Apache Parquet",
+    "category": "data-format"
+  },
+  {
+    "id": "csv",
+    "name": "CSV",
+    "category": "data-format"
+  },
+  {
+    "id": "json",
+    "name": "JSON",
+    "category": "data-format"
+  },
+  {
+    "id": "xml",
+    "name": "XML",
+    "category": "data-format"
+  },
+  {
+    "id": "yaml",
+    "name": "YAML",
+    "category": "data-format"
+  },
+  {
+    "id": "toml",
+    "name": "TOML",
+    "category": "data-format"
+  },
+  {
+    "id": "apache-spark",
+    "name": "Apache Spark",
+    "category": "data-platform"
+  },
+  {
+    "id": "databricks",
+    "name": "Databricks",
+    "category": "data-platform"
+  },
+  {
+    "id": "ssis",
+    "name": "SQL Server Integration Services",
+    "category": "data-platform"
+  },
+  {
+    "id": "power-bi",
+    "name": "Microsoft Power BI",
+    "category": "data-platform"
+  },
+  {
+    "id": "azure",
+    "name": "Microsoft Azure",
+    "category": "cloud"
+  },
+  {
+    "id": "azure-service-bus",
+    "name": "Azure Service Bus",
+    "category": "cloud"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "runtime"
+  },
+  {
+    "id": "gunicorn",
+    "name": "Gunicorn",
+    "category": "runtime"
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "infrastructure"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "category": "infrastructure"
+  },
+  {
+    "id": "debian",
+    "name": "Debian",
+    "category": "infrastructure"
+  },
+  {
+    "id": "fedora",
+    "name": "Fedora",
+    "category": "infrastructure"
+  },
+  {
+    "id": "wsl2",
+    "name": "WSL 2",
+    "category": "infrastructure"
+  },
+  {
+    "id": "windows",
+    "name": "Microsoft Windows",
+    "category": "infrastructure"
+  },
+  {
+    "id": "macos",
+    "name": "macOS",
+    "category": "infrastructure"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "tooling"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "tooling"
+  },
+  {
+    "id": "azure-devops",
+    "name": "Azure DevOps",
+    "category": "tooling"
+  },
+  {
+    "id": "uv",
+    "name": "uv",
+    "category": "tooling"
+  },
+  {
+    "id": "setuptools",
+    "name": "setuptools",
+    "category": "tooling"
+  },
+  {
+    "id": "pip",
+    "name": "pip",
+    "category": "tooling"
+  },
+  {
+    "id": "npm",
+    "name": "npm",
+    "category": "tooling"
+  },
+  {
+    "id": "ruff",
+    "name": "Ruff",
+    "category": "tooling"
+  },
+  {
+    "id": "bruno",
+    "name": "Bruno",
+    "category": "tooling"
+  },
+  {
+    "id": "postman",
+    "name": "Postman",
+    "category": "tooling"
+  },
+  {
+    "id": "windows-cmd",
+    "name": "Windows CMD",
+    "category": "tooling"
+  },
+  {
+    "id": "sh",
+    "name": "POSIX Shell (sh)",
+    "category": "tooling"
+  },
+  {
+    "id": "bash",
+    "name": "Bash",
+    "category": "tooling"
+  },
+  {
+    "id": "zsh",
+    "name": "Zsh",
+    "category": "tooling"
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "category": "tooling"
+  },
+  {
+    "id": "docker-compose",
+    "name": "Docker Compose",
+    "category": "tooling"
+  },
+  {
+    "id": "microsoft-excel",
+    "name": "Microsoft Excel",
+    "category": "tooling"
+  },
+  {
+    "id": "microsoft-intune",
+    "name": "Microsoft Intune",
+    "category": "tooling"
+  },
+  {
+    "id": "pi-web-api",
+    "name": "PI Web API",
+    "category": "tooling"
+  },
+  {
+    "id": "openapi",
+    "name": "OpenAPI",
+    "category": "tooling"
+  },
+  {
+    "id": "swagger",
+    "name": "Swagger",
+    "category": "tooling"
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "category": "tooling"
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "category": "tooling"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "category": "tooling"
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "category": "tooling"
+  },
+  {
+    "id": "sharepoint",
+    "name": "Microsoft SharePoint",
+    "category": "tooling"
+  },
+  {
+    "id": "pytest",
+    "name": "pytest",
+    "category": "testing"
+  },
+  {
+    "id": "sonarqube",
+    "name": "SonarQube",
+    "category": "testing"
+  },
+  {
+    "id": "azure-key-vault",
+    "name": "Azure Key Vault",
+    "category": "security"
+  },
+  {
+    "id": "owasp-zap",
+    "name": "OWASP ZAP",
+    "category": "security"
+  },
+  {
+    "id": "ssh",
+    "name": "SSH",
+    "category": "security"
+  },
+  {
+    "id": "microsoft-entra-id",
+    "name": "Microsoft Entra ID",
+    "category": "security"
+  }
+]
