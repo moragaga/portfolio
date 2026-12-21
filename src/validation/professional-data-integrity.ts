@@ -68,10 +68,52 @@ export function validateProfessionalDataIntegrity(data: ProfessionalData): Integ
     checkReferenceList(experience.technologyIds, 'technologies', ['experiences', index, 'technologyIds']);
   });
 
+  const visitedProjectIds = new Set<string>();
+  const projectCycleMessages = new Map<string, string>();
+
+  for (const projectId of projects.keys()) {
+    if (visitedProjectIds.has(projectId)) continue;
+
+    const chain = new Set<string>();
+    let currentId: string | undefined = projectId;
+    let previousId: string | undefined;
+
+    while (currentId !== undefined && !visitedProjectIds.has(currentId)) {
+      const project = projects.get(currentId);
+      if (!project) break;
+
+      chain.add(currentId);
+      visitedProjectIds.add(currentId);
+      previousId = currentId;
+      currentId = project.parentProjectId;
+    }
+
+    if (currentId !== undefined && previousId !== undefined && chain.has(currentId)) {
+      const chainIds = [...chain];
+      const cycleIds = chainIds.slice(chainIds.indexOf(currentId));
+      cycleIds.push(currentId);
+      projectCycleMessages.set(previousId, `Project parent cycle detected: ${cycleIds.join(' -> ')}.`);
+    }
+  }
+
   data.projects.forEach((project, index) => {
     const path = ['projects', index];
     checkReferenceList(project.technologyIds, 'technologies', [...path, 'technologyIds']);
     checkReferenceList(project.relatedProjectIds, 'projects', [...path, 'relatedProjectIds']);
+
+    const parentPath = [...path, 'parentProjectId'];
+    const { id, parentProjectId } = project;
+    if (parentProjectId !== undefined && !projects.has(parentProjectId)) {
+      issues.push({
+        path: parentPath,
+        message: `Parent project '${parentProjectId}' was not found for project '${id}'.`,
+      });
+    }
+
+    const cycleMessage = projectCycleMessages.get(id);
+    if (cycleMessage !== undefined) {
+      issues.push({ path: parentPath, message: cycleMessage });
+    }
 
     project.contributions.forEach(({ experienceId }, contributionIndex) => {
       checkReference(experienceId, 'experiences', [...path, 'contributions', contributionIndex, 'experienceId']);

@@ -42,9 +42,18 @@ export const ProjectSchema = z.strictObject({
   technologyIds: UniqueIdListSchema.optional(),
   outcomes: z.array(ProjectOutcomeSchema).optional(),
   operationalStatus: ProjectOperationalStatusSchema.optional(),
+  parentProjectId: IdSchema.optional(),
   relatedProjectIds: UniqueIdListSchema.optional(),
   links: z.array(ExternalLinkSchema).optional(),
-}).superRefine(({ type, contributions }, context) => {
+}).superRefine(({ id, parentProjectId, type, contributions }, context) => {
+  if (parentProjectId === id) {
+    context.addIssue({
+      code: 'custom',
+      path: ['parentProjectId'],
+      message: `Project '${id}' cannot reference itself as its parent.`,
+    });
+  }
+
   if (type !== 'professional') return;
 
   contributions.forEach(({ experienceId }, index) => {
