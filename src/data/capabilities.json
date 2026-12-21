@@ -1958,16 +1958,6 @@
     "applications": [
       {
         "context": "professional-recent",
-        "experienceId": "global-conexus-tech-lead",
-        "projectId": "atlanticus",
-        "technologyIds": [
-          "chatgpt",
-          "codex"
-        ],
-        "description": "Asignación de tareas específicas de implementación y revisión de componentes de software mediante instrucciones acotadas y criterios técnicos previamente definidos."
-      },
-      {
-        "context": "professional-recent",
         "experienceId": "ntt-data-tech-lead-senior",
         "technologyIds": [
           "chatgpt",
@@ -2019,7 +2009,6 @@
         "projectId": "atlanticus",
         "technologyIds": [
           "chatgpt",
-          "codex",
           "git"
         ],
         "description": "Revisión de implementaciones asistidas por IA para comprobar su correspondencia con los contratos, decisiones arquitectónicas y alcance técnico establecido."
