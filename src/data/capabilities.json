@@ -32,6 +32,14 @@
           "nestjs"
         ],
         "description": "Adaptación y organización de servicios backend dentro de una arquitectura modular existente mediante los mecanismos proporcionados por NestJS."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Aplicación de criterios de diseño modular mediante la separación de contratos de adquisición y consumo, estrategias especializadas, composiciones de procesamiento y fundamentos reutilizables de conectividad y persistencia."
       }
     ]
   },
@@ -59,6 +67,14 @@
           "python"
         ],
         "description": "Diseño de mecanismos parametrizables de evaluación de condiciones, gestión de episodios y tratamiento diferenciado de estados operacionales y errores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño de mecanismos de adquisición y procesamiento adaptables mediante configuraciones, contratos y parámetros que permiten expresar necesidades diferenciadas de las fuentes y los consumidores sin modificar innecesariamente los fundamentos compartidos."
       }
     ]
   },
@@ -187,6 +203,14 @@
           "python"
         ],
         "description": "Formación especializada en desarrollo de software mediante Python."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Aplicación de estructuras de datos, anotaciones de tipos y contratos explícitos para representar configuraciones, solicitudes de adquisición, necesidades de consumo y responsabilidades diferenciadas de procesamiento."
       }
     ]
   },
@@ -881,13 +905,37 @@
     "id": "data-modeling-normalization",
     "name": "Modelamiento y normalización de datos",
     "description": "Diseño de estructuras, identidades, tipos, esquemas y mecanismos de normalización que permitan representar información heterogénea de manera consistente, preservando su significado y facilitando su procesamiento y consumo.",
-    "domain": "data-engineering"
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "pandas",
+          "pyarrow"
+        ],
+        "description": "Diseño de estructuras de información e identidades diferenciadas según la naturaleza de los datos, incorporando normalización de tipos, estructuras, referencias temporales y mecanismos de compatibilidad de esquemas para facilitar su procesamiento y consumo."
+      }
+    ]
   },
   {
     "id": "data-quality-integrity",
     "name": "Calidad e integridad de datos",
     "description": "Diseño y aplicación de mecanismos de validación orientados a preservar la consistencia, identidad e integridad de la información durante su adquisición, transformación, persistencia y consumo.",
-    "domain": "data-engineering"
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "pandas",
+          "pyarrow"
+        ],
+        "description": "Implementación de mecanismos de validación de claves, tipos y estructuras de información, tratamiento de duplicados, detección de conflictos y preservación de valores ausentes, aplicando criterios diferenciados según las características de cada conjunto de datos."
+      }
+    ]
   },
   {
     "id": "columnar-data-processing",
@@ -981,7 +1029,17 @@
     "id": "data-availability-freshness",
     "name": "Gestión de disponibilidad y frescura de datos",
     "description": "Diseño de mecanismos que permiten determinar y comunicar la disponibilidad, vigencia y cobertura temporal de la información, considerando las características de las fuentes y las necesidades de los consumidores.",
-    "domain": "data-engineering"
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño de mecanismos para representar y actualizar estados de disponibilidad, referencias de frescura y cobertura de información operacional, diferenciando la ejecución satisfactoria de los procesos de la disponibilidad efectiva de datos para sus consumidores."
+      }
+    ]
   },
   {
     "id": "data-processing-optimization",
@@ -1502,6 +1560,14 @@
           "docker"
         ],
         "description": "Utilización de registros de ejecución para investigar comportamientos e incidencias durante ciclos coordinados de procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Utilización de mecanismos compartidos de registro de eventos y diagnóstico durante la ejecución de flujos de adquisición y materialización, facilitando la identificación de incidencias y la comprensión del comportamiento operacional de los procesos."
       }
     ]
   },
