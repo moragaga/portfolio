@@ -248,24 +248,24 @@
     "name": "Operational Data",
     "type": "professional",
     "developmentStatus": "implemented",
-    "summary": "Diseño y evolución de mecanismos de adquisición, transformación y materialización de información industrial, orientados a facilitar el consumo reutilizable de datos de fuentes heterogéneas e integrar archivos externos mediante mensajería asíncrona.",
-    "problem": "Las aplicaciones y procesos industriales requieren información procedente de sistemas con diferentes formatos, frecuencias de actualización y mecanismos de acceso. La repetición de consultas y transformaciones en múltiples consumidores dificulta la reutilización de información y aumenta las necesidades de procesamiento. La llegada de notificaciones asíncronas también requiere coordinar la recuperación de archivos con la confirmación de su procesamiento.",
-    "solution": "Evolución de flujos de adquisición mediante solicitudes agrupadas y concurrentes, ventanas de recuperación de información, consolidación temporal y materialización columnar. La solución incorpora mecanismos de proyección explícita de datos SQL, procesamiento mediante ventanas móviles, reemplazo de particiones y actualización controlada de cursores de procesamiento. Un consumidor Python recibe mensajes de Azure Service Bus y recupera los archivos referenciados en Azure Blob Storage.",
+    "summary": "Diseño y desarrollo de una arquitectura modular para la adquisición, normalización y materialización de datos operacionales heterogéneos, incorporando estrategias de procesamiento incremental, semántica temporal, idempotencia, persistencia columnar y disponibilidad de información.",
+    "problem": "Las fuentes de información operacional presentan diferentes mecanismos de acceso, estructuras, frecuencias de actualización, referencias temporales y comportamientos ante retrasos, correcciones o interrupciones. Resolver estas diferencias individualmente en cada consumidor genera duplicación de lógica, inconsistencias temporales y dificultades para recuperar, reutilizar y validar la información.",
+    "solution": "Construcción de una arquitectura que separa los contratos de adquisición y consumo, las estrategias especializadas de procesamiento y los mecanismos reutilizables de conectividad, persistencia y ejecución. La información se normaliza y materializa mediante estrategias adaptadas a su identidad, estructura y comportamiento temporal. Se incorporan mecanismos de procesamiento incremental, identificación de revisiones, reconciliación y recuperación controlada. Los consumidores expresan sus necesidades mediante contratos declarativos, permitiendo consolidar solicitudes y realizar lecturas selectivas sobre información materializada.",
     "decisions": [
-      "Agrupar solicitudes de información industrial para reducir la repetición de operaciones de adquisición.",
-      "Utilizar concurrencia controlada en las solicitudes a fuentes de información.",
-      "Materializar información mediante formatos columnares que faciliten lecturas selectivas.",
-      "Consolidar y deduplicar información temporal procedente de distintas adquisiciones.",
-      "Definir explícitamente las tablas y columnas requeridas para la adquisición de información SQL.",
-      "Utilizar ventanas de recuperación y reemplazo de particiones para actualizar información previamente materializada.",
-      "Condicionar el avance de los cursores de procesamiento a la finalización satisfactoria de las escrituras correspondientes.",
-      "Preservar la ausencia de información sin generar valores artificiales.",
-      "Separar la notificación de disponibilidad de archivos de la transferencia de su contenido.",
-      "Utilizar lotes de mensajes de tamaño configurable.",
-      "Recuperar archivos mediante referencias de acceso delegado.",
-      "Renovar los bloqueos de los mensajes durante el procesamiento cuando corresponda.",
-      "Confirmar los mensajes después de completar satisfactoriamente las operaciones correspondientes.",
-      "Evaluar alternativas de transporte AMQP y AMQP sobre WebSockets durante el diagnóstico de conectividad."
+      "Separar los contratos de adquisición y consumo, las estrategias especializadas, las composiciones que las combinan y los fundamentos reutilizables de conectividad, persistencia y ejecución.",
+      "Adaptar la adquisición a consultas relacionales, HTTP, series temporales, almacenamiento de objetos y mensajería. Especificar las tablas y columnas requeridas en las consultas relacionales.",
+      "Agrupar solicitudes compatibles para reducir operaciones repetidas y controlar la concurrencia, las ventanas móviles de recuperación y los límites de procesamiento.",
+      "Definir la identidad, los tipos, los esquemas, las marcas de tiempo y las referencias temporales según la naturaleza de cada conjunto de datos.",
+      "Centralizar la interpretación de calendarios y turnos mediante el módulo reutilizable de calendario operacional.",
+      "Utilizar revisiones de contenido, cursores monotónicos y reconciliación, según cada estrategia, para controlar el procesamiento incremental y la repetición de operaciones, incluida la consolidación de registros temporales coincidentes.",
+      "Preservar la ausencia de información sin fabricar observaciones.",
+      "Materializar los datos en formatos columnares y aplicar particiones, reemplazo de particiones, manifiestos y publicación controlada según el formato y la disposición de los archivos.",
+      "Condicionar el avance del estado de procesamiento a la publicación satisfactoria de los datos cuando corresponda.",
+      "Separar las notificaciones de disponibilidad de la recuperación de archivos. Recibir mensajes en lotes configurables, recuperar el contenido mediante acceso delegado, renovar bloqueos cuando corresponda y confirmar los mensajes tras completar el procesamiento.",
+      "Evaluar AMQP y AMQP sobre WebSockets durante el diagnóstico de conectividad.",
+      "Consolidar las necesidades declaradas de consumo por fuente y vista, proyectar las columnas requeridas y aplicar filtros compatibles con la lectura selectiva.",
+      "Distinguir la frescura de los datos, su disponibilidad para el consumo y la cobertura de la información.",
+      "Reutilizar mecanismos compartidos de coordinación, observabilidad y recuperación durante la ejecución de los flujos."
     ],
     "contributions": [
       {
@@ -292,15 +292,21 @@
     ],
     "outcomes": [
       {
-        "description": "Desarrollo y evolución de flujos de adquisición reutilizables que permiten consolidar y materializar información industrial para diferentes consumidores."
+        "description": "Desarrollo de una arquitectura reutilizable de adquisición, normalización y materialización de información operacional heterogénea."
       },
       {
-        "description": "Incorporación de mecanismos de selección, recuperación y actualización controlada de información previamente materializada.",
-        "context": "Las mejoras de rendimiento no han sido cuantificadas. No se atribuyen garantías de completitud, atomicidad entre archivos ni procesamiento exactamente una vez."
+        "description": "Incorporación de mecanismos de procesamiento incremental, identificación de revisiones y recuperación controlada de información materializada.",
+        "context": "Las mejoras de rendimiento no se han cuantificado. El alcance de estos mecanismos no incluye garantías de completitud universal, procesamiento exactamente una vez ni atomicidad entre archivos."
       },
       {
-        "description": "Integración de la recepción de mensajes con la recuperación y el procesamiento de archivos externos, con renovación de bloqueos y confirmación tras el procesamiento satisfactorio.",
-        "context": "La atribución corresponde al consumidor. No se atribuyen el diseño del sistema productor ni garantías de deduplicación de mensajes."
+        "description": "Planificación consolidada de solicitudes por fuente y vista, con lectura selectiva de información materializada mediante proyección de columnas y filtros compatibles."
+      },
+      {
+        "description": "Representación diferenciada de la frescura, la disponibilidad y la cobertura de la información operacional."
+      },
+      {
+        "description": "Integración asíncrona de mensajería y archivos externos con renovación de bloqueos y confirmación tras el procesamiento satisfactorio.",
+        "context": "La atribución se limita al consumidor. Quedan fuera el diseño de productores externos y las garantías de deduplicación de mensajes."
       }
     ],
     "parentProjectId": "atlanticus",
