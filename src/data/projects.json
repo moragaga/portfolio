@@ -50,11 +50,21 @@
       "docker",
       "git",
       "chatgpt",
-      "codex",
-      "claude",
       "ruff",
       "azure-devops",
-      "pytest"
+      "pytest",
+      "sqlite",
+      "pip",
+      "docker-compose",
+      "gunicorn",
+      "json",
+      "toml",
+      "yaml",
+      "sh",
+      "windows-cmd",
+      "windows",
+      "linux",
+      "macos"
     ],
     "outcomes": [
       {
