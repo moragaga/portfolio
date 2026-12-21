@@ -19,6 +19,10 @@ const showProfile = sections.includes('profile');
 const showExperience = sections.includes('experience');
 const showProjects = sections.includes('projects');
 const title = showProfile ? `${profile.fullName} | Portfolio` : 'Portfolio';
+const navigationLinks = [
+  ...(showProfile ? [{ href: '#perfil', label: 'Perfil' }] : []),
+  ...(showExperience ? [{ href: '#trayectoria', label: 'Trayectoria' }] : []),
+];
 
 const currentEmployments = selection.experiences
   .filter(({ type, status }) => type === 'employment' && status === 'current')
@@ -32,16 +36,16 @@ const currentEmployments = selection.experiences
   });
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} fullName={profile.fullName} navigationLinks={navigationLinks}>
   <div class="container portfolio-content">
     {showProfile && (
-      <header>
+      <header id="perfil" tabindex="-1">
         <h1>{profile.fullName}</h1>
         <p>{profile.headline}</p>
       </header>
     )}
     {showExperience && (
-      <section>
+      <section id="trayectoria" tabindex="-1">
         <h2>Experiencia profesional</h2>
         <p>Experiencia acumulada: {duration}</p>
         {currentEmployments.length > 0 && (

@@ -1,0 +1,73 @@
+<button type="button" data-theme-toggle aria-label="Cambiar a tema claro" hidden>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15Z" />
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+
+  if (button) {
+    const updateLabel = () => {
+      button.setAttribute(
+        'aria-label',
+        root.dataset.theme === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro',
+      );
+    };
+
+    button.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = theme;
+      updateLabel();
+
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+      } catch {
+        return;
+      }
+    });
+
+    updateLabel();
+    button.hidden = false;
+  }
+</script>
+
+<style>
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--color-text) 54%, var(--color-surface));
+    border-radius: 0.625rem;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
+    color: var(--color-accent);
+  }
+
+  svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :global(:root[data-theme='light']) .sun,
+  :global(:root:not([data-theme='light'])) .moon {
+    display: none;
+  }
+</style>
