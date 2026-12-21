@@ -203,7 +203,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Implementación de mecanismos de adquisición concurrente de información, considerando agrupación de solicitudes y control de operaciones simultáneas."
+        "description": "Diseño de mecanismos de adquisición concurrente mediante agrupación de solicitudes compatibles, control de operaciones simultáneas y límites de procesamiento adaptados a las características de las fuentes."
       },
       {
         "context": "professional-recent",
@@ -839,7 +839,7 @@
           "apache-spark",
           "parquet"
         ],
-        "description": "Diseño de mecanismos configurables de adquisición, transformación y materialización de información industrial procedente de diferentes fuentes."
+        "description": "Diseño de mecanismos configurables de extracción, normalización, transformación y materialización de información operacional heterogénea, separando las responsabilidades de adquisición, procesamiento y persistencia."
       }
     ]
   },
@@ -873,7 +873,7 @@
           "databricks",
           "apache-spark"
         ],
-        "description": "Diseño de mecanismos configurables de adquisición y consolidación de datos industriales, considerando agrupación de solicitudes y necesidades diferenciadas de los procesos consumidores."
+        "description": "Diseño de estrategias especializadas de adquisición y consolidación de información industrial, considerando mecanismos de acceso, frecuencias de actualización, ventanas de recuperación y comportamientos diferenciados de las fuentes."
       }
     ]
   },
@@ -917,7 +917,7 @@
           "parquet",
           "azure-data-lake"
         ],
-        "description": "Diseño de mecanismos de materialización y persistencia de conjuntos de datos industriales, considerando sus estructuras y las necesidades de los procesos consumidores."
+        "description": "Diseño de mecanismos de procesamiento y persistencia columnar mediante organización de conjuntos de datos, particiones, manifiestos y publicación controlada, considerando las estructuras de información y las necesidades de consumo posterior."
       }
     ]
   },
@@ -943,7 +943,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Consideración de intervalos temporales y necesidades de procesamiento durante la adquisición y materialización de información industrial."
+        "description": "Aplicación de intervalos, referencias temporales y calendarios operacionales reutilizables para interpretar ventanas de adquisición, procesamiento y materialización de información, preservando la semántica temporal requerida por los consumidores."
       }
     ]
   },
@@ -973,7 +973,7 @@
           "python",
           "parquet"
         ],
-        "description": "Separación de etapas de adquisición y materialización de información para facilitar la repetición de operaciones de procesamiento cuando resulte necesario."
+        "description": "Diseño de mecanismos de procesamiento incremental y recuperación controlada mediante identificación de revisiones de contenido, cursores de procesamiento, reconciliación de información y actualización de estados condicionada a la publicación satisfactoria, según las características de cada estrategia de adquisición."
       }
     ]
   },
@@ -1020,7 +1020,7 @@
           "python",
           "parquet"
         ],
-        "description": "Diseño de mecanismos de agrupación de solicitudes y materialización reutilizable orientados a reducir operaciones redundantes de adquisición y procesamiento."
+        "description": "Diseño de mecanismos de planificación consolidada de solicitudes, materialización reutilizable, proyección de columnas y lectura selectiva, orientados a reducir operaciones redundantes de adquisición y procesamiento."
       }
     ]
   },
