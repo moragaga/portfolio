@@ -12,7 +12,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Diseño y construcción del núcleo modular de Atlanticus, mediante la separación de responsabilidades, definición de contratos y composición de componentes reutilizables."
+        "description": "Diseño y construcción del núcleo modular de Atlanticus mediante fundamentos técnicos compartidos, separación explícita de responsabilidades, definición de contratos y mecanismos de composición de componentes reutilizables, orientados a la construcción de soluciones funcionales adaptables a diferentes contextos."
       },
       {
         "context": "professional-recent",
@@ -21,7 +21,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Evolución y consolidación de componentes compartidos, manteniendo criterios de modularidad, integración y reutilización dentro de la plataforma existente."
+        "description": "Evolución y consolidación de los fundamentos arquitectónicos compartidos de Atlanticus, preservando criterios de modularidad, integración y reutilización, y favoreciendo la autonomía de las aplicaciones consumidoras mediante núcleos funcionales y ciclos de evolución propios."
       },
       {
         "context": "professional-historical",
@@ -114,7 +114,7 @@
           "dash",
           "docker"
         ],
-        "description": "Evaluación de alternativas para la evolución de una plataforma modular, considerando reutilización de componentes, continuidad tecnológica, infraestructura existente y costes de integración."
+        "description": "Evaluación de alternativas arquitectónicas para la evolución de una plataforma modular, considerando los límites de reutilización, el acoplamiento entre componentes, la continuidad tecnológica, las restricciones de infraestructura y los costes de integración y mantenimiento."
       },
       {
         "context": "professional-recent",
@@ -185,7 +185,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Construcción de componentes reutilizables mediante contratos tipados, estructuras de información y mecanismos explícitos de composición."
+        "description": "Diseño y construcción de componentes reutilizables en Python mediante contratos tipados, estructuras explícitas de información y mecanismos de composición, favoreciendo la delimitación de responsabilidades y la integración coherente entre componentes."
       },
       {
         "context": "professional-recent",
@@ -461,7 +461,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Definición de contratos compartidos para facilitar la composición e integración de componentes de software."
+        "description": "Definición y revisión de contratos compartidos para delimitar responsabilidades, establecer estructuras de información y facilitar la composición e integración coherente de componentes de software reutilizables."
       },
       {
         "context": "professional-recent",
@@ -1259,7 +1259,7 @@
           "uv",
           "setuptools"
         ],
-        "description": "Integración de mecanismos de construcción de imágenes con la gestión de dependencias y distribución de componentes reutilizables."
+        "description": "Integración de mecanismos de construcción de imágenes con la gestión explícita de dependencias, el empaquetado y la distribución de componentes reutilizables, considerando los requisitos de preparación de entornos de ejecución."
       },
       {
         "context": "professional-recent",
@@ -1289,7 +1289,7 @@
           "uv",
           "setuptools"
         ],
-        "description": "Organización de componentes Python mediante espacios de trabajo compartidos, dependencias versionadas y mecanismos de construcción de paquetes distribuibles."
+        "description": "Organización de componentes Python mediante uv Workspaces, dependencias versionadas y mecanismos de construcción de paquetes distribuibles, estableciendo fundamentos para la reutilización y evolución de componentes compartidos."
       },
       {
         "context": "professional-recent",
@@ -1311,7 +1311,7 @@
           "uv",
           "setuptools"
         ],
-        "description": "Continuidad y evolución de mecanismos de gestión de dependencias, versionamiento y distribución de componentes reutilizables."
+        "description": "Continuidad y evolución de los mecanismos de gestión de dependencias, versionamiento, construcción y distribución de componentes reutilizables, orientados a la integración de soluciones consumidoras independientes y a la preparación de versiones funcionales."
       }
     ]
   },
@@ -1423,7 +1423,7 @@
           "ruff",
           "git"
         ],
-        "description": "Aplicación de convenciones de organización del código, configuración compartida y herramientas de análisis estático durante el desarrollo de componentes reutilizables."
+        "description": "Aplicación de convenciones de organización del código, configuraciones compartidas y herramientas de análisis estático para favorecer la consistencia, legibilidad y mantenibilidad durante el desarrollo de componentes reutilizables."
       },
       {
         "context": "professional-recent",
@@ -1982,7 +1982,7 @@
           "chatgpt",
           "git"
         ],
-        "description": "Conservación y utilización del contexto técnico de componentes y decisiones arquitectónicas para mantener la continuidad durante actividades de diseño e implementación asistidas por IA."
+        "description": "Conservación y utilización del conocimiento técnico sobre la arquitectura, las responsabilidades de los componentes, sus relaciones y las decisiones adoptadas, manteniendo la continuidad del diseño y la implementación durante el desarrollo individual asistido por inteligencia artificial conversacional."
       },
       {
         "context": "professional-recent",
@@ -2011,7 +2011,7 @@
           "chatgpt",
           "git"
         ],
-        "description": "Revisión de implementaciones asistidas por IA para comprobar su correspondencia con los contratos, decisiones arquitectónicas y alcance técnico establecido."
+        "description": "Revisión técnica, integración y validación humana de implementaciones desarrolladas con asistencia de inteligencia artificial conversacional, contrastando los resultados con los contratos, decisiones arquitectónicas, restricciones y alcance técnico previamente establecidos."
       },
       {
         "context": "professional-recent",
