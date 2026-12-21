@@ -1,12 +1,11 @@
 ---
 import type { Profile } from '../../contracts/profile/profile.ts';
 
-interface Props extends Pick<Profile, 'fullName' | 'headline'> {
-  description: Profile['summary' | 'about'];
+interface Props extends Pick<Profile, 'fullName' | 'headline' | 'introduction'> {
   trajectoryHref?: string;
 }
 
-const { fullName, headline, description, trajectoryHref } = Astro.props;
+const { fullName, headline, introduction, trajectoryHref } = Astro.props;
 const hasVisual = Astro.slots.has('visual');
 ---
 
@@ -15,7 +14,7 @@ const hasVisual = Astro.slots.has('visual');
     <div class="hero-intro">
       <h1 id="profile-title">{fullName}</h1>
       <p class="headline">{headline}</p>
-      <p class="description">{description}</p>
+      <p class="description">{introduction}</p>
       {trajectoryHref && <a class="action" href={trajectoryHref}>Ver trayectoria</a>}
     </div>
     {hasVisual && <div class="hero-visual"><slot name="visual" /></div>}

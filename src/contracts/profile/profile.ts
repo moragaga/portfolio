@@ -8,6 +8,7 @@ export const ProfileSchema = z.strictObject({
   fullName: NonEmptyStringSchema,
   headline: NonEmptyStringSchema,
   professionalTitle: NonEmptyStringSchema,
+  introduction: NonEmptyStringSchema,
   summary: NonEmptyStringSchema,
   about: NonEmptyStringSchema,
   location: NonEmptyStringSchema.optional(),

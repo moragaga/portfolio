@@ -17,7 +17,7 @@ const years = Math.floor(totalMonths / 12);
 const months = totalMonths % 12;
 const duration = `${years} ${years === 1 ? 'año' : 'años'} y ${months} ${months === 1 ? 'mes' : 'meses'}`;
 
-const { profile, profileVariant, sections } = selection;
+const { profile, sections } = selection;
 const showProfile = sections.includes('profile');
 const showExperience = sections.includes('experience');
 const showProjects = sections.includes('projects');
@@ -60,7 +60,7 @@ const highlights = [
     <Hero
       fullName={profile.fullName}
       headline={profile.headline}
-      description={profile[profileVariant]}
+      introduction={profile.introduction}
       trajectoryHref={showExperience ? '#trayectoria' : undefined}
     >
       <ProfessionalDiagram slot="visual" />
