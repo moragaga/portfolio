@@ -1927,7 +1927,7 @@
   {
     "id": "collaborative-design",
     "name": "Diseño técnico asistido por IA",
-    "description": "Utilización de asistentes de inteligencia artificial como apoyo al análisis de requerimientos, evaluación de alternativas, definición de contratos y diseño de soluciones, manteniendo la responsabilidad humana sobre las decisiones técnicas.",
+    "description": "Diseño técnico asistido por IA conversacional mediante análisis contextual, debate de alternativas, definición de contratos y consolidación de decisiones bajo dirección humana.",
     "domain": "ai-assisted-engineering",
     "applications": [
       {
@@ -1953,7 +1953,7 @@
   {
     "id": "agent-task-coordination",
     "name": "Coordinación de tareas con agentes de IA",
-    "description": "Organización y asignación de tareas de ingeniería a asistentes y agentes de IA mediante instrucciones delimitadas, restricciones explícitas y criterios de aceptación, considerando la complejidad y necesidades de revisión de cada actividad.",
+    "description": "Coordinación de agentes especializados mediante tareas delimitadas, reglas explícitas, contexto técnico suficiente y criterios de aceptación previamente establecidos.",
     "domain": "ai-assisted-engineering",
     "applications": [
       {
@@ -1971,7 +1971,7 @@
   {
     "id": "context-management",
     "name": "Gestión de contexto y continuidad técnica",
-    "description": "Organización y conservación del contexto necesario para actividades de ingeniería asistida por IA, incluyendo decisiones técnicas, restricciones, documentación, contratos y estado de implementación.",
+    "description": "Gestión y conservación del conocimiento técnico mediante documentación, decisiones, historial de cambios y análisis del repositorio, proporcionando continuidad al diseño y contexto pertinente a las tareas delegadas.",
     "domain": "ai-assisted-engineering",
     "applications": [
       {
@@ -2000,7 +2000,7 @@
   {
     "id": "human-validation",
     "name": "Validación humana de implementaciones asistidas por IA",
-    "description": "Revisión técnica y validación humana de resultados generados con asistencia de IA mediante inspección de código, comprobaciones funcionales, evaluación de desviaciones y aprobación de cambios antes de su integración.",
+    "description": "Evaluación humana de implementaciones asistidas por IA, contrastando resultados con contratos, decisiones arquitectónicas, restricciones y criterios de aceptación establecidos.",
     "domain": "ai-assisted-engineering",
     "applications": [
       {
