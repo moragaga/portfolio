@@ -1,0 +1,93 @@
+---
+import type { Profile } from '../../contracts/profile/profile.ts';
+
+interface Props extends Pick<Profile, 'fullName' | 'headline'> {
+  description: Profile['summary' | 'about'];
+  trajectoryHref?: string;
+}
+
+const { fullName, headline, description, trajectoryHref } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section id="perfil" class="hero" aria-labelledby="profile-title" tabindex="-1">
+  <div class:list={['container hero-layout', { 'has-visual': hasVisual }]}>
+    <div class="hero-intro">
+      <h1 id="profile-title">{fullName}</h1>
+      <p class="headline">{headline}</p>
+      <p class="description">{description}</p>
+      {trajectoryHref && <a class="action" href={trajectoryHref}>Ver trayectoria</a>}
+    </div>
+    {hasVisual && <div class="hero-visual"><slot name="visual" /></div>}
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem);
+    background:
+      radial-gradient(ellipse at 88% 10%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 58%),
+      radial-gradient(ellipse at 68% 100%, color-mix(in srgb, var(--color-focus) 9%, transparent), transparent 65%),
+      var(--color-background);
+  }
+
+  .hero:focus-visible {
+    outline-offset: -0.125rem;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-section);
+  }
+
+  h1 {
+    max-inline-size: 17ch;
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+    font-weight: 750;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .headline {
+    max-inline-size: 36ch;
+    margin-block-start: var(--space-medium);
+    color: var(--color-accent);
+    font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+    font-weight: 650;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .description {
+    margin-block-start: var(--space-medium);
+    color: var(--color-text-muted);
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    margin-block-start: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+    padding: 0.625rem var(--space-medium);
+    border-radius: 0.625rem;
+    background: var(--color-accent);
+    color: var(--color-background);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .action:hover,
+  .action:focus-visible {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 60rem) {
+    .has-visual {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+</style>
