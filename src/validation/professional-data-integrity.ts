@@ -154,6 +154,32 @@ export function validateProfessionalDataIntegrity(data: ProfessionalData): Integ
     checkReferenceList(selection.capabilityIds, 'capabilities', [...path, 'capabilityIds']);
     checkReferenceList(selection.technologyIds, 'technologies', [...path, 'technologyIds']);
     checkReferenceList(selection.educationIds, 'education', [...path, 'educationIds']);
+
+    const { trajectoryProjectIds } = selection;
+    if (!trajectoryProjectIds?.length) return;
+
+    const projectIds = new Set(selection.projectIds);
+    trajectoryProjectIds.forEach((projectId, projectIndex) => {
+      const projectPath = [...path, 'trajectoryProjectIds', projectIndex];
+      checkReference(projectId, 'projects', projectPath);
+
+      if (!projectIds.has(projectId)) {
+        issues.push({
+          path: projectPath,
+          message: `Project '${projectId}' in trajectoryProjectIds must also appear in projectIds of editorial selection '${selection.id}'.`,
+        });
+      }
+    });
+
+    const requiredSections = ['experience', 'projects'] as const;
+    for (const section of requiredSections) {
+      if (!selection.sections.includes(section)) {
+        issues.push({
+          path: [...path, 'sections'],
+          message: `Editorial selection '${selection.id}' requires the '${section}' section when trajectoryProjectIds contains identifiers.`,
+        });
+      }
+    }
   });
 
   data.editorialSelections.forEach((selection, index) => {

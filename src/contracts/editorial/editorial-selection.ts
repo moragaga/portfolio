@@ -27,6 +27,7 @@ export const EditorialSelectionSchema = z.strictObject({
   profileVariant: ProfileVariantSchema,
   experienceIds: UniqueIdListSchema.optional(),
   projectIds: UniqueIdListSchema.optional(),
+  trajectoryProjectIds: UniqueIdListSchema.optional(),
   capabilityIds: UniqueIdListSchema.optional(),
   technologyIds: UniqueIdListSchema.optional(),
   educationIds: UniqueIdListSchema.optional(),
