@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --color-background: #24273a;
+  --color-surface: #1e2030;
+  --color-text: #cad3f5;
+  --color-text-muted: #b8c0e0;
+  --color-accent: #c6a0f6;
+  --color-focus: #b7bdf8;
+
+  --font-family-body: system-ui, sans-serif;
+  --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-title: clamp(2rem, 1.45rem + 2.75vw, 4rem);
+  --font-size-heading: clamp(1.5rem, 1.25rem + 1.25vw, 2.5rem);
+  --font-size-subheading: clamp(1.125rem, 1.025rem + 0.5vw, 1.5rem);
+
+  --space-small: 0.75rem;
+  --space-medium: 1.25rem;
+  --space-section: clamp(2rem, 1.25rem + 3.75vw, 4.5rem);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --container-max: 80rem;
+  --text-measure: 65ch;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-background: #faf9fd;
+  --color-surface: #f0eef6;
+  --color-text: #24273a;
+  --color-text-muted: #50556b;
+  --color-accent: #7043a0;
+  --color-focus: #51468e;
+}

@@ -3,6 +3,7 @@ import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
 import { getProjectsByExperience } from '../domain/professional-queries.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProfessionalData } from '../services/professional-data-service.ts';
 
 const data = getProfessionalData();
@@ -31,45 +32,55 @@ const currentEmployments = selection.experiences
   });
 ---
 
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
-</head>
-<body>
-<main>
-  {showProfile && (
-    <header>
-      <h1>{profile.fullName}</h1>
-      <p>{profile.headline}</p>
-    </header>
-  )}
-  {showExperience && (
-    <section>
-      <h2>Experiencia profesional</h2>
-      <p>Experiencia acumulada: {duration}</p>
-      {currentEmployments.length > 0 && (
-        <section>
-          <h3>Experiencias laborales vigentes</h3>
-          {currentEmployments.map(({ position, company, projects }) => (
-            <article>
-              <h4>{position} en {company}</h4>
-              {projects.length > 0 && (
-                <section>
-                  <h5>Proyectos seleccionados</h5>
-                  <ul>
-                    {projects.map(({ name }) => <li>{name}</li>)}
-                  </ul>
-                </section>
-              )}
-            </article>
-          ))}
-        </section>
-      )}
-    </section>
-  )}
-</main>
-</body>
-</html>
+<BaseLayout title={title}>
+  <div class="container portfolio-content">
+    {showProfile && (
+      <header>
+        <h1>{profile.fullName}</h1>
+        <p>{profile.headline}</p>
+      </header>
+    )}
+    {showExperience && (
+      <section>
+        <h2>Experiencia profesional</h2>
+        <p>Experiencia acumulada: {duration}</p>
+        {currentEmployments.length > 0 && (
+          <section>
+            <h3>Experiencias laborales vigentes</h3>
+            {currentEmployments.map(({ position, company, projects }) => (
+              <article>
+                <h4>{position} en {company}</h4>
+                {projects.length > 0 && (
+                  <section>
+                    <h5>Proyectos seleccionados</h5>
+                    <ul>
+                      {projects.map(({ name }) => <li>{name}</li>)}
+                    </ul>
+                  </section>
+                )}
+              </article>
+            ))}
+          </section>
+        )}
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .portfolio-content {
+    padding-block: var(--space-section);
+  }
+
+  .portfolio-content > * + * {
+    margin-block-start: var(--space-section);
+  }
+
+  header p {
+    color: var(--color-text-muted);
+  }
+
+  :where(section, article) > :where(section, article) {
+    margin-block-start: var(--space-medium);
+  }
+</style>
