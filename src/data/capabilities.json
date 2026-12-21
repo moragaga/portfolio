@@ -788,19 +788,10 @@
         "technologyIds": [
           "python",
           "azure-data-lake",
-          "parquet"
-        ],
-        "description": "Integración de mecanismos de almacenamiento y recuperación de conjuntos de datos industriales materializados en formatos columnares."
-      },
-      {
-        "context": "professional-recent",
-        "experienceId": "global-conexus-tech-lead",
-        "projectId": "notpii-consumer",
-        "technologyIds": [
-          "python",
+          "parquet",
           "azure-blob-storage"
         ],
-        "description": "Integración de mecanismos de recuperación de archivos referenciados externamente por mensajes recibidos durante procesos de intercambio de información."
+        "description": "Integración de mecanismos de almacenamiento y recuperación de conjuntos de datos industriales materializados en formatos columnares, y de recuperación de archivos externos referenciados por mensajes durante el intercambio de información."
       }
     ]
   },
@@ -1068,7 +1059,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "notpii-consumer",
+        "projectId": "operational-data",
         "technologyIds": [
           "python",
           "azure-service-bus",
@@ -1614,7 +1605,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "notpii-consumer",
+        "projectId": "operational-data",
         "technologyIds": [
           "python",
           "azure-service-bus"

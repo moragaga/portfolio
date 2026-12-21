@@ -245,12 +245,12 @@
   },
   {
     "id": "operational-data",
-    "name": "Adquisición y materialización de datos",
+    "name": "Operational Data",
     "type": "professional",
     "developmentStatus": "implemented",
-    "summary": "Diseño y evolución de mecanismos de adquisición, transformación y materialización de información industrial, orientados a facilitar el consumo reutilizable de datos procedentes de fuentes heterogéneas.",
-    "problem": "Las aplicaciones y procesos industriales requieren información procedente de sistemas con diferentes formatos, frecuencias de actualización y mecanismos de acceso. La repetición de consultas y transformaciones en múltiples consumidores dificulta la reutilización de información y aumenta las necesidades de procesamiento.",
-    "solution": "Evolución de flujos de adquisición mediante solicitudes agrupadas y concurrentes, ventanas de recuperación de información, consolidación temporal y materialización columnar. La solución incorpora mecanismos de proyección explícita de datos SQL, procesamiento mediante ventanas móviles, reemplazo de particiones y actualización controlada de cursores de procesamiento.",
+    "summary": "Diseño y evolución de mecanismos de adquisición, transformación y materialización de información industrial, orientados a facilitar el consumo reutilizable de datos de fuentes heterogéneas e integrar archivos externos mediante mensajería asíncrona.",
+    "problem": "Las aplicaciones y procesos industriales requieren información procedente de sistemas con diferentes formatos, frecuencias de actualización y mecanismos de acceso. La repetición de consultas y transformaciones en múltiples consumidores dificulta la reutilización de información y aumenta las necesidades de procesamiento. La llegada de notificaciones asíncronas también requiere coordinar la recuperación de archivos con la confirmación de su procesamiento.",
+    "solution": "Evolución de flujos de adquisición mediante solicitudes agrupadas y concurrentes, ventanas de recuperación de información, consolidación temporal y materialización columnar. La solución incorpora mecanismos de proyección explícita de datos SQL, procesamiento mediante ventanas móviles, reemplazo de particiones y actualización controlada de cursores de procesamiento. Un consumidor Python recibe mensajes de Azure Service Bus y recupera los archivos referenciados en Azure Blob Storage.",
     "decisions": [
       "Agrupar solicitudes de información industrial para reducir la repetición de operaciones de adquisición.",
       "Utilizar concurrencia controlada en las solicitudes a fuentes de información.",
@@ -259,12 +259,18 @@
       "Definir explícitamente las tablas y columnas requeridas para la adquisición de información SQL.",
       "Utilizar ventanas de recuperación y reemplazo de particiones para actualizar información previamente materializada.",
       "Condicionar el avance de los cursores de procesamiento a la finalización satisfactoria de las escrituras correspondientes.",
-      "Preservar la ausencia de información sin generar valores artificiales."
+      "Preservar la ausencia de información sin generar valores artificiales.",
+      "Separar la notificación de disponibilidad de archivos de la transferencia de su contenido.",
+      "Utilizar lotes de mensajes de tamaño configurable.",
+      "Recuperar archivos mediante referencias de acceso delegado.",
+      "Renovar los bloqueos de los mensajes durante el procesamiento cuando corresponda.",
+      "Confirmar los mensajes después de completar satisfactoriamente las operaciones correspondientes.",
+      "Evaluar alternativas de transporte AMQP y AMQP sobre WebSockets durante el diagnóstico de conectividad."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño y evolución de mecanismos de adquisición y materialización de información industrial, incluyendo planificación de solicitudes, procesamiento concurrente, consolidación temporal, selección de información SQL y recuperación controlada de datos. Evolución de mecanismos de almacenamiento y materialización previamente utilizados por el equipo."
+        "description": "Diseño y evolución de mecanismos de adquisición y materialización de información industrial, incluyendo planificación de solicitudes, procesamiento concurrente, consolidación temporal, selección de información SQL y recuperación controlada de datos. Evolución de mecanismos de almacenamiento y materialización previamente utilizados por el equipo. Diseño e implementación del consumidor de mensajes y archivos y diagnóstico de alternativas de conectividad y transporte dentro de las restricciones de la red corporativa."
       }
     ],
     "technologyIds": [
@@ -280,7 +286,9 @@
       "pandas",
       "numpy",
       "pyarrow",
-      "pyspark"
+      "pyspark",
+      "azure-service-bus",
+      "azure-blob-storage"
     ],
     "outcomes": [
       {
@@ -289,6 +297,10 @@
       {
         "description": "Incorporación de mecanismos de selección, recuperación y actualización controlada de información previamente materializada.",
         "context": "Las mejoras de rendimiento no han sido cuantificadas. No se atribuyen garantías de completitud, atomicidad entre archivos ni procesamiento exactamente una vez."
+      },
+      {
+        "description": "Integración de la recepción de mensajes con la recuperación y el procesamiento de archivos externos, con renovación de bloqueos y confirmación tras el procesamiento satisfactorio.",
+        "context": "La atribución corresponde al consumidor. No se atribuyen el diseño del sistema productor ni garantías de deduplicación de mensajes."
       }
     ],
     "parentProjectId": "atlanticus",
@@ -468,44 +480,6 @@
     "relatedProjectIds": [
       "atlanticus"
     ]
-  },
-  {
-    "id": "notpii-consumer",
-    "name": "Integración de mensajería y archivos",
-    "type": "professional",
-    "developmentStatus": "implemented",
-    "summary": "Diseño e implementación de mecanismos de integración entre mensajería y almacenamiento, orientados a recuperar archivos externos y confirmar su procesamiento mediante un flujo controlado de consumo.",
-    "problem": "La adquisición de archivos externos notificados mediante mensajería requiere coordinar la recepción de mensajes, la recuperación de información y la confirmación del procesamiento, evitando confirmar mensajes antes de completar satisfactoriamente las operaciones correspondientes.",
-    "solution": "Implementación de un consumidor Python de Azure Service Bus que recibe mensajes mediante lotes configurables, recupera archivos utilizando referencias de acceso delegado y mantiene los bloqueos de mensajes durante su procesamiento cuando corresponde. La confirmación se realiza después de finalizar satisfactoriamente las operaciones requeridas.",
-    "decisions": [
-      "Separar la notificación de disponibilidad de archivos de la transferencia de su contenido.",
-      "Utilizar lotes de mensajes de tamaño configurable.",
-      "Recuperar archivos mediante referencias de acceso delegado.",
-      "Incorporar mecanismos de renovación de bloqueo durante el procesamiento.",
-      "Confirmar los mensajes después de completar satisfactoriamente las operaciones correspondientes.",
-      "Evaluar alternativas de transporte AMQP y AMQP sobre WebSockets durante el diagnóstico de conectividad."
-    ],
-    "contributions": [
-      {
-        "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño e implementación del consumidor de mensajes y archivos, incluyendo mecanismos de recepción por lotes, recuperación de información, renovación de bloqueos y confirmación controlada del procesamiento. Diagnóstico de alternativas de conectividad y transporte dentro de las restricciones de la red corporativa."
-      }
-    ],
-    "technologyIds": [
-      "python",
-      "azure-service-bus",
-      "azure-blob-storage"
-    ],
-    "outcomes": [
-      {
-        "description": "Implementación de un consumidor que integra la recepción de mensajes con la recuperación y procesamiento de archivos externos."
-      },
-      {
-        "description": "Incorporación de mecanismos de renovación de bloqueos y confirmación condicionada al procesamiento satisfactorio.",
-        "context": "No se atribuye el diseño del sistema productor ni garantías de deduplicación o procesamiento exactamente una vez."
-      }
-    ],
-    "parentProjectId": "operational-data"
   },
   {
     "id": "dga-integration-platform",
