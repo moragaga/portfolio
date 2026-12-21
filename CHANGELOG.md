@@ -37,6 +37,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación del cálculo de duración individual de experiencias y experiencia profesional acumulada con precisión mensual, considerando periodos superpuestos, fechas de referencia y exclusión de prácticas profesionales del acumulado.
 - Incorporación de la resolución de selecciones editoriales para los distintos productos profesionales, preservando el orden de las secciones y entidades seleccionadas a partir de una fuente de información compartida.
 - Incorporación de la integración del núcleo de información profesional con Astro, mediante la resolución editorial, el cálculo de experiencia acumulada y las consultas de relaciones profesionales durante la generación estática.
+- CV-003. Incorporación de la fundación visual del portfolio mediante tokens semánticos, estilos globales y un layout base, con una identidad inspirada en Catppuccin Macchiato y temas claro y oscuro. Incluye un encabezado adaptable que permanece visible durante el desplazamiento, navegación por anclas y persistencia de la preferencia de tema. Incorpora un Hero profesional, un diagrama interactivo, indicadores basados en la información profesional e iconografía Lucide. La composición se adapta a móviles, tablets y escritorios, incluidos los viewports horizontales de poca altura.
 
 ### Changed
 

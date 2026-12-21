@@ -17,7 +17,7 @@
   --space-medium: 1.25rem;
   --space-section: clamp(2rem, 1.25rem + 3.75vw, 4.5rem);
   --gutter: clamp(1rem, 4vw, 3.5rem);
-  --container-max: 80rem;
+  --container-max: calc(80rem + clamp(0px, (100vw - 1440px) / 3, 160px));
   --text-measure: 65ch;
 }
 

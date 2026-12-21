@@ -23,8 +23,10 @@ const { highlights } = Astro.props;
   }
 
   .indicator {
+    display: flex;
+    flex-direction: column;
     min-inline-size: 0;
-    padding-block: var(--space-medium);
+    padding-block: var(--space-small);
   }
 
   .indicator + .indicator {
@@ -33,9 +35,11 @@ const { highlights } = Astro.props;
 
   dt {
     color: var(--color-text-muted);
+    font-size: 0.875rem;
   }
 
   dd {
+    order: -1;
     margin: 0;
     font-size: var(--font-size-subheading);
     font-weight: 600;
@@ -43,18 +47,24 @@ const { highlights } = Astro.props;
 
   @media (min-width: 48rem) {
     .highlights {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .indicator + .indicator {
       border-block-start: 0;
+    }
+
+    .indicator:not(:nth-child(3n + 1)) {
       border-inline-start: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
       padding-inline-start: var(--space-medium);
     }
 
-    .indicator:not(:last-child) {
+    .indicator:not(:nth-child(3n)) {
       padding-inline-end: var(--space-medium);
+    }
+
+    .indicator:nth-child(n + 4) {
+      border-block-start: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
     }
   }
 </style>

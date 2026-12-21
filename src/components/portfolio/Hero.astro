@@ -23,10 +23,10 @@ const hasVisual = Astro.slots.has('visual');
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-block: clamp(2.5rem, 2rem + 5vw, 5rem);
     background:
-      radial-gradient(ellipse at 88% 10%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 58%),
-      radial-gradient(ellipse at 68% 100%, color-mix(in srgb, var(--color-focus) 9%, transparent), transparent 65%),
+      radial-gradient(ellipse at 88% 10%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 58%),
+      radial-gradient(ellipse at 68% 100%, color-mix(in srgb, var(--color-focus) 4%, transparent), transparent 65%),
       var(--color-background);
   }
 
@@ -34,16 +34,21 @@ const hasVisual = Astro.slots.has('visual');
     outline-offset: -0.125rem;
   }
 
+  .hero:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   .hero-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-section);
+    gap: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    text-align: start;
   }
 
   h1 {
     max-inline-size: 17ch;
-    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4.75rem);
     font-weight: 750;
     line-height: 1.06;
     letter-spacing: -0.045em;
@@ -87,6 +92,31 @@ const hasVisual = Astro.slots.has('visual');
   @media (min-width: 60rem) {
     .has-visual {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-section);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-height: 30rem) and (orientation: landscape) {
+    .hero {
+      padding-block: clamp(1.25rem, 6vh, 2rem);
+    }
+
+    .has-visual {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    .has-visual h1 {
+      font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    }
+
+    .headline,
+    .description {
+      margin-block-start: var(--space-small);
+    }
+
+    .action {
+      margin-block-start: var(--space-medium);
     }
   }
 </style>

@@ -38,20 +38,17 @@ const currentEmployments = selection.experiences
     return { position, company, projects };
   });
 
-const industries = [...new Set(selection.experiences.map(({ industry }) => industry))];
 const highlights = [
   ...(years > 0
     ? [{ label: 'Experiencia profesional', value: `${years}+ ${years === 1 ? 'año' : 'años'}` }]
     : []),
-  ...(industries.length > 1
-    ? [{ label: 'Diversidad sectorial', value: industries.join(', ') }]
+  ...(showProfile
+    ? [{ label: 'Enfoque de ingeniería', value: 'Diseño y construcción' }]
     : []),
-  ...(currentEmployments.length > 0
-    ? [{
-        label: 'Responsabilidad técnica',
-        value: currentEmployments.map(({ position, company }) => `${position} en ${company}`).join(' · '),
-      }]
-    : []),
+  ...currentEmployments.map(({ position, company }) => ({
+    label: `Rol actual · ${company}`,
+    value: position,
+  })),
 ];
 ---
 

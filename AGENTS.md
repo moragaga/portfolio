@@ -102,12 +102,8 @@ Una vez aprobada la solución:
 1. Implementar cambios pequeños, aislados y verificables.
 2. Definir los contratos antes de implementar sus consumidores.
 3. Implementar primero la lógica de información y servicios, y posteriormente su presentación.
-4. Mantener el alcance acordado.
-5. Ejecutar las comprobaciones correspondientes.
-6. Revisar los cambios y comunicar sus resultados.
-7. Obtener validación humana antes de cerrar el incremento.
-
-No se incorporarán funcionalidades adicionales aprovechando una modificación existente.
+4. Revisar los cambios y comunicar sus resultados conforme a las reglas de colaboración.
+5. Obtener validación humana antes de cerrar el incremento.
 
 ### 4.3. Validación
 
@@ -158,11 +154,16 @@ Los archivos de configuración y documentación podrán contener comentarios cua
 
 ### 5.4. Astro y presentación
 
-- Mantener la generación estática como comportamiento predeterminado.
-- Separar la preparación de información de su representación visual.
-- Utilizar HTML semántico.
-- Considerar accesibilidad, diseño adaptable y legibilidad.
-- Evitar JavaScript en el navegador cuando el comportamiento pueda resolverse durante la compilación o mediante HTML y CSS.
+- Priorizar la generación estática mediante Astro y mantener la presentación separada de los datos, los contratos y la lógica de dominio.
+- Utilizar componentes Astro, HTML semántico y CSS nativo. Usar TypeScript para la interacción en el navegador cuando exista una necesidad real que HTML y CSS no puedan resolver correctamente.
+- Mantener los estilos específicos en sus componentes y reservar los estilos globales para fundamentos visuales y reglas transversales.
+- Utilizar tokens semánticos para los valores visuales compartidos.
+- Mantener Catppuccin Macchiato como referencia de identidad visual, con variantes clara y oscura, y utilizar la tipografía nativa del sistema.
+- Importar directamente los iconos necesarios desde `@lucide/astro`, evitando componentes intermediarios innecesarios.
+- Adaptar una única estructura semántica al espacio disponible y a las necesidades del contenido, evitando reglas específicas para dispositivos, marcas o sistemas operativos.
+- Priorizar Grid, Flexbox y dimensiones fluidas antes de introducir nuevos breakpoints.
+- Compartir la alineación mediante el contenedor global y limitar la longitud de lectura de los textos extensos a 65ch.
+- Considerar la accesibilidad, incluida la navegación por teclado, el foco visible, el contraste, los controles táctiles y las preferencias de movimiento reducido.
 - Crear componentes reutilizables cuando exista una responsabilidad visual independiente.
 - No incorporar frameworks adicionales de interfaz sin aprobación.
 
@@ -252,7 +253,7 @@ Los comandos establecidos son:
 
 Los comandos de pruebas se incorporarán cuando exista la infraestructura correspondiente.
 
-Los agentes deberán ejecutar las comprobaciones aplicables a sus cambios cuando dispongan de acceso al entorno.
+La ejecución de estos comandos por agentes se rige por la sección 13.
 
 ## 10. Seguridad y privacidad
 
@@ -335,14 +336,14 @@ El README se incorporará cuando la fundación del proyecto esté suficientement
 Los agentes deberán:
 
 - Leer estas instrucciones antes de realizar modificaciones.
-- Inspeccionar el estado real del proyecto y los archivos afectados.
+- Leer únicamente los archivos necesarios para el alcance solicitado y evitar exploraciones repetidas o análisis generales del repositorio cuando el contexto sea suficiente.
 - Respetar las decisiones arquitectónicas vigentes.
 - Identificar supuestos y solicitar aclaraciones cuando sean necesarias.
 - Exponer desacuerdos técnicos fundamentados.
-- Limitar los cambios al alcance aprobado.
+- Implementar exclusivamente los cambios acordados e informar cualquier bloqueo o contradicción relevante sin ampliar unilateralmente el alcance.
 - Entregar únicamente los archivos nuevos o modificados cuando se utilicen entregas externas, preferentemente mediante ZIP.
-- Informar explícitamente los archivos eliminados.
-- Comunicar las comprobaciones ejecutadas y las pendientes.
+- Entregar un resumen final de máximo cinco líneas con los cambios realizados, los archivos eliminados si los hubiera, las limitaciones y las verificaciones pendientes.
+- Omitir archivos completos, diffs y registros de ejecución en la respuesta salvo solicitud explícita.
 - Proponer mensajes de commit cuando corresponda.
 
 Los agentes no deberán, sin autorización explícita:
@@ -353,7 +354,8 @@ Los agentes no deberán, sin autorización explícita:
 - Alterar configuraciones de infraestructura.
 - Desactivar validaciones o comprobaciones.
 - Ejecutar operaciones destructivas.
-- Crear commits, publicar cambios o modificar ramas remotas.
+- Ejecutar comandos npm, validaciones, builds o navegadores.
+- Crear commits, hacer push, publicar cambios o modificar ramas remotas.
 - Publicar información profesional o corporativa.
 
 Las decisiones finales, la aceptación de riesgos y la aprobación de cambios corresponden al responsable del proyecto.

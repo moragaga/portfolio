@@ -46,6 +46,15 @@ const { fullName, navigationLinks } = Astro.props;
   const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
   const navigation = header?.querySelector<HTMLElement>('#site-navigation');
 
+  function updateAnchorOffset(header: HTMLElement) {
+    document.documentElement.style.setProperty('--site-header-height', `${header.offsetHeight}px`);
+  }
+
+  if (header) {
+    const observer = new ResizeObserver(() => updateAnchorOffset(header));
+    observer.observe(header);
+  }
+
   if (header && toggle && navigation) {
     const wideLayout = matchMedia('(min-width: 60rem)');
 
@@ -74,6 +83,7 @@ const { fullName, navigationLinks } = Astro.props;
       const link = event.target instanceof Element ? event.target.closest('a') : null;
       if (link?.hash) {
         setExpanded(toggle, false);
+        updateAnchorOffset(header);
         document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
       }
     });
@@ -89,10 +99,15 @@ const { fullName, navigationLinks } = Astro.props;
 
     header.dataset.menuReady = '';
   }
+
+  if (header) updateAnchorOffset(header);
 </script>
 
 <style>
   .site-header {
+    position: sticky;
+    z-index: 5;
+    inset-block-start: 0;
     background: var(--color-surface);
     border-block-end: 1px solid color-mix(in srgb, var(--color-text) 20%, var(--color-surface));
   }
