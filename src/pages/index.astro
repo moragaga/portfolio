@@ -4,7 +4,7 @@ import ProfessionalDiagram from '../components/portfolio/ProfessionalDiagram.ast
 import ProfessionalHighlights from '../components/portfolio/ProfessionalHighlights.astro';
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
-import { getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
+import { getExperienceDurationMonths, getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
 import { getProjectsByExperience } from '../domain/professional-queries.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProfessionalData } from '../services/professional-data-service.ts';
@@ -27,16 +27,33 @@ const navigationLinks = [
   ...(showExperience ? [{ href: '#trayectoria', label: 'Trayectoria' }] : []),
 ];
 
-const currentEmployments = selection.experiences
-  .filter(({ type, status }) => type === 'employment' && status === 'current')
-  .map(({ id, position, company }) => {
-    const relatedProjectIds = new Set(
-      showProjects ? getProjectsByExperience(data, id).map(({ id }) => id) : [],
-    );
-    const projects = selection.projects.filter(({ id }) => relatedProjectIds.has(id));
+const trajectoryEntries = selection.experiences.map((experience) => {
+  const { id, company, position, type, status, startDate, endDate, summary, contributions } = experience;
+  const relatedProjectIds = new Set(
+    showProjects ? getProjectsByExperience(data, id).map(({ id }) => id) : [],
+  );
+  const projects = selection.projects
+    .filter(({ id }) => relatedProjectIds.has(id))
+    .map(({ id, name }) => ({ id, name }));
 
-    return { position, company, projects };
-  });
+  return {
+    id,
+    company,
+    position,
+    type,
+    status,
+    startDate,
+    ...(endDate === undefined ? {} : { endDate }),
+    summary,
+    contributions,
+    durationMonths: getExperienceDurationMonths(experience, referenceMonth),
+    projects,
+  };
+});
+
+const currentEmployments = trajectoryEntries.filter(
+  ({ type, status }) => type === 'employment' && status === 'current',
+);
 
 const highlights = [
   ...(years > 0
