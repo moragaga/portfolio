@@ -159,8 +159,8 @@
         "context": "La cobertura funcional, el rendimiento y el estado de adopción operacional no han sido verificados de manera independiente."
       }
     ],
+    "parentProjectId": "atlanticus",
     "relatedProjectIds": [
-      "atlanticus",
       "ada"
     ]
   },
@@ -199,8 +199,8 @@
         "context": "Las garantías de recuperación, la cobertura funcional y el comportamiento en producción no han sido verificados de manera independiente."
       }
     ],
+    "parentProjectId": "atlanticus",
     "relatedProjectIds": [
-      "atlanticus",
       "ada"
     ]
   },
@@ -241,9 +241,7 @@
         "context": "La comparación visual de diferencias no forma parte de las funcionalidades implementadas. No se atribuyen garantías de transacción distribuida ni inmutabilidad física del almacenamiento."
       }
     ],
-    "relatedProjectIds": [
-      "atlanticus"
-    ]
+    "parentProjectId": "atlanticus"
   },
   {
     "id": "operational-data",
@@ -293,8 +291,8 @@
         "context": "Las mejoras de rendimiento no han sido cuantificadas. No se atribuyen garantías de completitud, atomicidad entre archivos ni procesamiento exactamente una vez."
       }
     ],
+    "parentProjectId": "atlanticus",
     "relatedProjectIds": [
-      "atlanticus",
       "ada"
     ]
   },
@@ -332,6 +330,7 @@
         "context": "La cobertura de pruebas frente a ambigüedades temporales y cambios de hora requiere corroboración adicional."
       }
     ],
+    "parentProjectId": "operational-data",
     "relatedProjectIds": [
       "atlanticus",
       "ada"
@@ -372,9 +371,7 @@
         "context": "Las garantías de concurrencia y recuperación frente a fallos no han sido auditadas de manera independiente. La simulación local no representa una emulación completa de la infraestructura Azure."
       }
     ],
-    "relatedProjectIds": [
-      "atlanticus"
-    ]
+    "parentProjectId": "atlanticus"
   },
   {
     "id": "wsl-development-environment",
@@ -467,9 +464,9 @@
         "context": "El estado productivo de los componentes y el alcance efectivo de sus controles de acceso requieren corroboración adicional."
       }
     ],
+    "parentProjectId": "ada",
     "relatedProjectIds": [
-      "atlanticus",
-      "ada"
+      "atlanticus"
     ]
   },
   {
@@ -508,9 +505,7 @@
         "context": "No se atribuye el diseño del sistema productor ni garantías de deduplicación o procesamiento exactamente una vez."
       }
     ],
-    "relatedProjectIds": [
-      "operational-data"
-    ]
+    "parentProjectId": "operational-data"
   },
   {
     "id": "dga-integration-platform",
