@@ -1,0 +1,60 @@
+---
+interface Props {
+  highlights: readonly { label: string; value: string }[];
+}
+
+const { highlights } = Astro.props;
+---
+
+<dl class="container highlights" aria-label="Indicadores profesionales">
+  {highlights.map(({ label, value }) => (
+    <div class="indicator">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .highlights {
+    display: grid;
+    margin-block: 0;
+    border-block: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
+  }
+
+  .indicator {
+    min-inline-size: 0;
+    padding-block: var(--space-medium);
+  }
+
+  .indicator + .indicator {
+    border-block-start: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-size-subheading);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .highlights {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .indicator + .indicator {
+      border-block-start: 0;
+      border-inline-start: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
+      padding-inline-start: var(--space-medium);
+    }
+
+    .indicator:not(:last-child) {
+      padding-inline-end: var(--space-medium);
+    }
+  }
+</style>

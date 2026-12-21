@@ -1,6 +1,7 @@
 ---
 import Hero from '../components/portfolio/Hero.astro';
 import ProfessionalDiagram from '../components/portfolio/ProfessionalDiagram.astro';
+import ProfessionalHighlights from '../components/portfolio/ProfessionalHighlights.astro';
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
@@ -36,6 +37,22 @@ const currentEmployments = selection.experiences
 
     return { position, company, projects };
   });
+
+const industries = [...new Set(selection.experiences.map(({ industry }) => industry))];
+const highlights = [
+  ...(years > 0
+    ? [{ label: 'Experiencia profesional', value: `${years}+ ${years === 1 ? 'año' : 'años'}` }]
+    : []),
+  ...(industries.length > 1
+    ? [{ label: 'Diversidad sectorial', value: industries.join(', ') }]
+    : []),
+  ...(currentEmployments.length > 0
+    ? [{
+        label: 'Responsabilidad técnica',
+        value: currentEmployments.map(({ position, company }) => `${position} en ${company}`).join(' · '),
+      }]
+    : []),
+];
 ---
 
 <BaseLayout title={title} fullName={profile.fullName} navigationLinks={navigationLinks}>
@@ -49,6 +66,7 @@ const currentEmployments = selection.experiences
       <ProfessionalDiagram slot="visual" />
     </Hero>
   )}
+  {highlights.length > 0 && <ProfessionalHighlights highlights={highlights} />}
   {showExperience && (
     <section id="trayectoria" class="container trajectory" tabindex="-1">
       <h2>Experiencia profesional</h2>
