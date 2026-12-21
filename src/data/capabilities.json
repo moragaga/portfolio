@@ -878,6 +878,18 @@
     ]
   },
   {
+    "id": "data-modeling-normalization",
+    "name": "Modelamiento y normalización de datos",
+    "description": "Diseño de estructuras, identidades, tipos, esquemas y mecanismos de normalización que permitan representar información heterogénea de manera consistente, preservando su significado y facilitando su procesamiento y consumo.",
+    "domain": "data-engineering"
+  },
+  {
+    "id": "data-quality-integrity",
+    "name": "Calidad e integridad de datos",
+    "description": "Diseño y aplicación de mecanismos de validación orientados a preservar la consistencia, identidad e integridad de la información durante su adquisición, transformación, persistencia y consumo.",
+    "domain": "data-engineering"
+  },
+  {
     "id": "columnar-data-processing",
     "name": "Procesamiento y materialización columnar",
     "description": "Desarrollo de mecanismos de procesamiento y materialización de conjuntos de datos mediante formatos columnares, considerando organización de información, persistencia y necesidades de consumo posterior.",
@@ -937,8 +949,8 @@
   },
   {
     "id": "data-reprocessing",
-    "name": "Recuperación y reprocesamiento de información",
-    "description": "Diseño y desarrollo de mecanismos que facilitan el diagnóstico, recuperación lógica y repetición controlada de etapas de procesamiento de información.",
+    "name": "Procesamiento incremental, idempotencia y recuperación",
+    "description": "Diseño y desarrollo de mecanismos de procesamiento incremental, identificación de revisiones, reconciliación de información, diagnóstico y recuperación lógica, considerando la repetición controlada de operaciones y la preservación de estados previamente confirmados.",
     "domain": "data-engineering",
     "applications": [
       {
@@ -964,6 +976,12 @@
         "description": "Separación de etapas de adquisición y materialización de información para facilitar la repetición de operaciones de procesamiento cuando resulte necesario."
       }
     ]
+  },
+  {
+    "id": "data-availability-freshness",
+    "name": "Gestión de disponibilidad y frescura de datos",
+    "description": "Diseño de mecanismos que permiten determinar y comunicar la disponibilidad, vigencia y cobertura temporal de la información, considerando las características de las fuentes y las necesidades de los consumidores.",
+    "domain": "data-engineering"
   },
   {
     "id": "data-processing-optimization",
