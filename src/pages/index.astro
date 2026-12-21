@@ -1,5 +1,6 @@
 ---
 import Hero from '../components/portfolio/Hero.astro';
+import ProfessionalDiagram from '../components/portfolio/ProfessionalDiagram.astro';
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
@@ -44,7 +45,9 @@ const currentEmployments = selection.experiences
       headline={profile.headline}
       description={profile[profileVariant]}
       trajectoryHref={showExperience ? '#trayectoria' : undefined}
-    />
+    >
+      <ProfessionalDiagram slot="visual" />
+    </Hero>
   )}
   {showExperience && (
     <section id="trayectoria" class="container trajectory" tabindex="-1">

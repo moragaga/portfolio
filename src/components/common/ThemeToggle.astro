@@ -1,11 +1,11 @@
+---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+---
+
 <button type="button" data-theme-toggle aria-label="Cambiar a tema claro" hidden>
-  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-  </svg>
-  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15Z" />
-  </svg>
+  <Sun class="sun" aria-hidden="true" />
+  <Moon class="moon" aria-hidden="true" />
 </button>
 
 <script>
@@ -56,7 +56,7 @@
     color: var(--color-accent);
   }
 
-  svg {
+  button > :global(svg) {
     inline-size: 1.25rem;
     block-size: 1.25rem;
     fill: none;
@@ -66,8 +66,8 @@
     stroke-linejoin: round;
   }
 
-  :global(:root[data-theme='light']) .sun,
-  :global(:root:not([data-theme='light'])) .moon {
+  :global(:root[data-theme='light']) button > :global(.sun),
+  :global(:root:not([data-theme='light'])) button > :global(.moon) {
     display: none;
   }
 </style>

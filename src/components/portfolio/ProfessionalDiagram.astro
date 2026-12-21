@@ -1,0 +1,250 @@
+---
+import CodeXml from '@lucide/astro/icons/code-xml';
+import Database from '@lucide/astro/icons/database';
+import Layers from '@lucide/astro/icons/layers';
+import Play from '@lucide/astro/icons/play';
+import Users from '@lucide/astro/icons/users';
+
+const nodes = {
+  architecture: {
+    label: 'Arquitectura',
+    description: 'Diseño modular, contratos y evolución.',
+    icon: Layers,
+  },
+  data: {
+    label: 'Datos',
+    description: 'Procesamiento, integración e información.',
+    icon: Database,
+  },
+  engineering: {
+    label: 'Ingeniería',
+    description: 'Construir soluciones mantenibles y evolutivas.',
+    icon: CodeXml,
+  },
+  execution: {
+    label: 'Ejecución',
+    description: 'Implementación, calidad y operación.',
+    icon: Play,
+  },
+  leadership: {
+    label: 'Liderazgo',
+    description: 'Coordinación y crecimiento técnico.',
+    icon: Users,
+  },
+} as const;
+
+const selectedNodeId = 'engineering';
+const selectedNode = nodes[selectedNodeId];
+---
+
+<div class="professional-diagram" data-professional-diagram role="group" aria-label="Enfoque profesional">
+  <div class="diagram">
+    <svg class="connections" viewBox="0 0 300 240" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse class="orbit" cx="150" cy="120" rx="100" ry="80" />
+      <g class="architecture">
+        <path d="M150 40v80" />
+        <circle cx="150" cy="80" r="2.5" />
+      </g>
+      <g class="data">
+        <path d="M50 120h100" />
+        <circle cx="100" cy="120" r="2.5" />
+      </g>
+      <g class="execution">
+        <path d="M150 120h100" />
+        <circle cx="200" cy="120" r="2.5" />
+      </g>
+      <g class="leadership">
+        <path d="M150 120v80" />
+        <circle cx="150" cy="160" r="2.5" />
+      </g>
+    </svg>
+    {Object.entries(nodes).map(([id, { label, description, icon: NodeIcon }]) => (
+      <button
+        type="button"
+        class:list={['node', id]}
+        data-description={`${label} · ${description}`}
+        aria-pressed={id === selectedNodeId ? 'true' : 'false'}
+      >
+        <NodeIcon aria-hidden="true" />
+        {label}
+      </button>
+    ))}
+  </div>
+  <p class="detail" data-diagram-detail aria-live="polite" aria-atomic="true">
+    {selectedNode.label} · {selectedNode.description}
+  </p>
+</div>
+
+<script>
+  for (const diagram of document.querySelectorAll('[data-professional-diagram]')) {
+    const detail = diagram.querySelector('[data-diagram-detail]');
+    const buttons = diagram.querySelectorAll<HTMLButtonElement>('button[data-description]');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const description = button.dataset.description;
+        if (!detail || !description || button.getAttribute('aria-pressed') === 'true') return;
+
+        for (const node of buttons) {
+          node.setAttribute('aria-pressed', String(node === button));
+        }
+        detail.textContent = description;
+      });
+    }
+  }
+</script>
+
+<style>
+  .professional-diagram {
+    --diagram-architecture: #8aadf4;
+    --diagram-data: #8bd5ca;
+    --diagram-engineering: #b7bdf8;
+    --diagram-execution: #f5a97f;
+    --diagram-leadership: #c6a0f6;
+
+    inline-size: min(100%, 35rem);
+    margin-inline: auto;
+  }
+
+  :global(:root[data-theme='light']) .professional-diagram {
+    --diagram-architecture: #315eaa;
+    --diagram-data: #23786f;
+    --diagram-engineering: #565da8;
+    --diagram-execution: #93451e;
+    --diagram-leadership: #7043a0;
+  }
+
+  .diagram {
+    position: relative;
+    display: grid;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    place-items: center;
+    min-block-size: 14rem;
+    aspect-ratio: 5 / 4;
+    background:
+      radial-gradient(ellipse, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%),
+      radial-gradient(circle, color-mix(in srgb, var(--color-focus) 26%, transparent) 0.7px, transparent 1px)
+        center / 1rem 1rem;
+  }
+
+  .connections {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .connections path,
+  .orbit {
+    fill: none;
+    stroke: var(--node-accent);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .orbit {
+    --node-accent: var(--color-focus);
+
+    stroke-dasharray: 3 6;
+    opacity: 0.55;
+  }
+
+  .connections circle {
+    fill: var(--node-accent);
+  }
+
+  .architecture {
+    --node-accent: var(--diagram-architecture);
+
+    grid-area: 1 / 2;
+  }
+
+  .data {
+    --node-accent: var(--diagram-data);
+
+    grid-area: 2 / 1;
+  }
+
+  .engineering {
+    --node-accent: var(--diagram-engineering);
+
+    grid-area: 2 / 2;
+  }
+
+  .execution {
+    --node-accent: var(--diagram-execution);
+
+    grid-area: 2 / 3;
+  }
+
+  .leadership {
+    --node-accent: var(--diagram-leadership);
+
+    grid-area: 3 / 2;
+  }
+
+  .node {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.25rem;
+    inline-size: 88%;
+    min-inline-size: 0;
+    block-size: 64%;
+    min-block-size: 3.5rem;
+    padding: 0.375rem 0.125rem;
+    border: 1px solid var(--node-accent);
+    border-radius: clamp(0.625rem, 2vw, 1.25rem);
+    background: color-mix(in srgb, var(--color-surface) 95%, var(--node-accent));
+    color: var(--color-text);
+    font: inherit;
+    font-size: clamp(0.75rem, 1.3vw, 1rem);
+    font-weight: 650;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .node > :global(svg) {
+    inline-size: clamp(1.25rem, 2.65vw, 2rem);
+    block-size: auto;
+    fill: none;
+    stroke: var(--node-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .node[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--color-surface) 87%, var(--node-accent));
+    box-shadow: inset 0 0 0 1px var(--node-accent),
+      0 0 1.125rem color-mix(in srgb, var(--node-accent) 18%, transparent);
+  }
+
+  .node:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .detail {
+    min-block-size: 3em;
+    margin-inline: auto;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .node:hover {
+      background: color-mix(in srgb, var(--color-surface) 87%, var(--node-accent));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .node {
+      transition: none;
+    }
+  }
+</style>

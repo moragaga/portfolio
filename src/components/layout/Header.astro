@@ -1,4 +1,6 @@
 ---
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
 import type { Profile } from '../../contracts/profile/profile.ts';
 import ThemeToggle from '../common/ThemeToggle.astro';
 
@@ -25,12 +27,8 @@ const { fullName, navigationLinks } = Astro.props;
           aria-expanded="false"
           aria-label="Abrir navegación"
         >
-          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
+          <Menu class="menu-icon" aria-hidden="true" />
+          <X class="close-icon" aria-hidden="true" />
         </button>
         <nav id="site-navigation" aria-label="Principal">
           <ul>
@@ -146,7 +144,7 @@ const { fullName, navigationLinks } = Astro.props;
     color: var(--color-accent);
   }
 
-  .menu-toggle svg {
+  .menu-toggle > :global(svg) {
     inline-size: 1.25rem;
     block-size: 1.25rem;
     fill: none;
@@ -155,8 +153,8 @@ const { fullName, navigationLinks } = Astro.props;
     stroke-linecap: round;
   }
 
-  .menu-toggle[aria-expanded='false'] .close-icon,
-  .menu-toggle[aria-expanded='true'] .menu-icon {
+  .menu-toggle[aria-expanded='false'] > :global(.close-icon),
+  .menu-toggle[aria-expanded='true'] > :global(.menu-icon) {
     display: none;
   }
 
