@@ -13,12 +13,13 @@
     "summary": "Liderazgo técnico, arquitectura de software y desarrollo directo de soluciones operacionales para minería, orientados a la evolución del ecosistema ADA y la consolidación de componentes reutilizables mediante Atlanticus.",
     "contributions": [
       "Diseño y evolución de arquitecturas modulares, contratos de información y componentes reutilizables.",
-      "Desarrollo de soluciones de procesamiento, integración y visualización de datos operacionales.",
+      "Desarrollo directo y evolución de Aplicaciones ADA y ADA Nexus, integrando fundamentos compartidos de procesamiento, indicadores, alarmas y visualización operacional.",
       "Definición de criterios técnicos para la selección de dependencias, distribución de componentes y eficiencia de recursos.",
       "Evaluación de alternativas y toma de decisiones arquitectónicas dentro del ámbito de responsabilidad del cargo, considerando mantenibilidad, rendimiento y restricciones operacionales.",
       "Coordinación técnica con equipos de plataforma y soporte para la evolución e integración de soluciones.",
       "Incorporación de prácticas de ingeniería asistida por IA, con revisión técnica y validación humana de los cambios.",
-      "Continuidad de la mentoría y la coordinación técnica de desarrolladores, con orientación de implementaciones y acompañamiento del uso y de las contribuciones de otros integrantes a Atlanticus."
+      "Continuidad de la mentoría y la coordinación técnica de desarrolladores, con orientación de implementaciones y acompañamiento del uso y de las contribuciones de otros integrantes a Atlanticus.",
+      "Evolución de los mecanismos de dimensionamiento de workers web mediante cgroups para ADA y ADA Nexus, considerando las restricciones de infraestructura."
     ],
     "technologyIds": [
       "python",
@@ -62,7 +63,9 @@
       "pandas",
       "numpy",
       "pyarrow",
-      "pyspark"
+      "pyspark",
+      "bootstrap",
+      "linux-cgroups"
     ]
   },
   {
@@ -82,10 +85,11 @@
       "Iniciativa, diseño y desarrollo individual del núcleo inicial de Atlanticus como base para reutilizar componentes de software.",
       "Toma de decisiones técnicas dentro del ámbito de responsabilidad del cargo y definición de criterios arquitectónicos, de ingeniería y de organización de dependencias.",
       "Diseño de soluciones configurables para el procesamiento de información, indicadores operacionales y alarmas.",
-      "Evolución de aplicaciones web orientadas a la visualización y análisis de datos industriales.",
+      "Diseño y desarrollo de fundamentos reutilizables de ADA Generic y ADA Application, composición declarativa de interfaces y bases funcionales de ADA Nexus.",
       "Adaptación de aplicaciones a la infraestructura existente y coordinación técnica con equipos de plataforma.",
       "Diagnóstico de incidencias, evaluación de riesgos técnicos y propuestas de resolución de deuda técnica.",
-      "Coordinación técnica de desarrolladores, orientación de implementaciones y transferencia de conocimiento para acompañar la incorporación de componentes de Atlanticus y su evolución con aportes de otros integrantes."
+      "Coordinación técnica de desarrolladores, orientación de implementaciones y transferencia de conocimiento para acompañar la incorporación de componentes de Atlanticus y su evolución con aportes de otros integrantes.",
+      "Diseño inicial de mecanismos de dimensionamiento de workers web mediante cgroups para ADA y ADA Nexus."
     ],
     "technologyIds": [
       "python",
@@ -130,7 +134,9 @@
       "pandas",
       "numpy",
       "pyarrow",
-      "pyspark"
+      "pyspark",
+      "bootstrap",
+      "linux-cgroups"
     ]
   },
   {
@@ -147,9 +153,10 @@
     ],
     "summary": "Desarrollo y evolución de aplicaciones web para el análisis y seguimiento de operaciones mineras, integrando fuentes de datos industriales con interfaces interactivas de visualización.",
     "contributions": [
-      "Desarrollo y mantenimiento de dashboards, tendencias, indicadores operacionales y alarmas.",
+      "Desarrollo y mantenimiento de dashboards, tendencias, indicadores operacionales y motores de alarmas, incluida su evolución sobre Databricks.",
       "Integración de información procedente de Databricks, Spark, Azure Data Lake Storage y Azure Cosmos DB.",
       "Desarrollo de funcionalidades backend y frontend mediante Python, Flask, Dash y Plotly.",
+      "Evolución de contratos web y modularización de aplicaciones operacionales, especialmente ADA Chancado y ADA Flotación Selectiva.",
       "Optimización de consultas, procesamiento de información y mecanismos de carga de datos.",
       "Mejoras funcionales y de experiencia de usuario en aplicaciones operacionales.",
       "Participación en validaciones funcionales, despliegues mediante Docker y soporte técnico."
@@ -193,7 +200,9 @@
       "pandas",
       "numpy",
       "pyarrow",
-      "pyspark"
+      "pyspark",
+      "bootstrap",
+      "delta-lake"
     ]
   },
   {

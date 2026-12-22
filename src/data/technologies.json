@@ -250,6 +250,11 @@
     "category": "data-platform"
   },
   {
+    "id": "delta-lake",
+    "name": "Delta Lake",
+    "category": "data-platform"
+  },
+  {
     "id": "ssis",
     "name": "SQL Server Integration Services",
     "category": "data-platform"
@@ -287,6 +292,11 @@
   {
     "id": "linux",
     "name": "Linux",
+    "category": "infrastructure"
+  },
+  {
+    "id": "linux-cgroups",
+    "name": "Linux Control Groups (cgroups)",
     "category": "infrastructure"
   },
   {

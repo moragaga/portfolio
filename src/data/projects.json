@@ -130,6 +130,66 @@
     ],
     "technologyIds": [
       "python",
+      "flask",
+      "dash",
+      "docker",
+      "gunicorn",
+      "azure",
+      "azure-devops",
+      "azure-key-vault",
+      "json"
+    ],
+    "outcomes": [
+      {
+        "description": "Desarrollo de una nueva generación de soluciones operacionales basada en componentes modulares y capacidades técnicas reutilizables.",
+        "context": "El estado operacional corresponde al ecosistema ADA existente. Su tercera generación, ADA 3.0, está en marcha blanca y sigue recibiendo datos. El desarrollo continúa con la incorporación progresiva de componentes y mejoras de Atlanticus, la integración de nuevas funcionalidades y el perfeccionamiento de las capacidades existentes. La aceptación productiva definitiva sigue pendiente de confirmación."
+      }
+    ],
+    "relatedProjectIds": [
+      "atlanticus"
+    ]
+  },
+  {
+    "id": "ada-applications",
+    "name": "Aplicaciones ADA",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Ingeniería FullStack de aplicaciones modulares para la supervisión operacional y la visualización de procesos industriales de alta densidad, con interfaces adaptables desde dispositivos móviles hasta videowalls.",
+    "problem": "La supervisión industrial requiere representar la cadena productiva a distintos niveles de detalle, integrar indicadores y alarmas pertinentes y adaptar la visualización a diferentes espacios y contextos operacionales.",
+    "solution": "Separación entre los fundamentos genéricos de ADA Generic y la composición específica de ADA Application. Las configuraciones declarativas de herramientas, componentes y subcomponentes permiten generar layouts dinámicos para cada contexto operacional. Las aplicaciones consumen y distribuyen indicadores de forma contextual, integran alarmas mediante configuraciones desacopladas y coordinan el filtrado de la información presentada.",
+    "decisions": [
+      "Componer herramientas operacionales a partir de fundamentos genéricos y configuraciones específicas.",
+      "Adaptar la visualización de procesos a la densidad de información y al espacio disponible desde dispositivos móviles hasta videowalls.",
+      "Distribuir indicadores y coordinar filtros según el contexto operacional de los componentes.",
+      "Integrar alarmas mediante configuraciones independientes de la composición de cada herramienta.",
+      "Dimensionar los workers web considerando los recursos de CPU disponibles mediante cgroups y las restricciones del entorno de ejecución."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-fullstack",
+        "description": "Desarrollo y evolución FullStack de aplicaciones web operacionales, incluida la construcción de un motor de alarmas sobre Databricks durante la evolución de ADA 2.0. Desarrollo de ADA Chancado con evolución de los contratos web y simplificación del procesamiento de alarmas. Desarrollo de ADA Flotación Selectiva con mejoras en la modularización web, los contratos y el procesamiento de alarmas. Integración de información industrial, desarrollo de dashboards, tendencias, indicadores y visualizaciones operacionales, y participación en validaciones funcionales."
+      },
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico y desarrollo directo de fundamentos reutilizables para las aplicaciones operacionales del ecosistema ADA, con capacidades genéricas en ADA Generic y composición específica mediante ADA Application. Definición de contratos de configuración y composición declarativa de herramientas, componentes y subcomponentes. Diseño de mecanismos de composición dinámica de interfaces, presentación y consumo contextual de información e integración configurable de indicadores y alarmas. Preparación de fundamentos para la evolución independiente de las herramientas por parte del equipo."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del liderazgo técnico y del desarrollo directo de las aplicaciones operacionales del ecosistema ADA, con evolución de sus fundamentos arquitectónicos, mecanismos de composición y configuración y visualizaciones de información industrial. Integración funcional de capacidades compartidas y mecanismos de procesamiento centralizado, junto con la orientación técnica y el acompañamiento a otros desarrolladores durante la evolución de las herramientas."
+      }
+    ],
+    "outcomes": [
+      {
+        "description": "Operaciones Integradas (N0) permite la supervisión transversal de la cadena productiva desde mina hasta puerto mediante indicadores estratégicos, representación de procesos y gestión contextual de alarmas."
+      },
+      {
+        "description": "ADA Procesos (N1) permite la supervisión especializada de segmentos productivos mediante composición dinámica de componentes y representación del contexto aguas arriba y aguas abajo.",
+        "context": "La evolución de ADA Chancado y ADA Flotación Selectiva constituyó un aporte directo. Otros desarrolladores implementaron ADA Molienda y ADA Mina sobre los fundamentos existentes."
+      }
+    ],
+    "parentProjectId": "ada",
+    "technologyIds": [
+      "python",
       "javascript",
       "html",
       "css",
@@ -155,56 +215,11 @@
       "pandas",
       "numpy",
       "pyarrow",
-      "pyspark"
-    ],
-    "outcomes": [
-      {
-        "description": "Desarrollo de una nueva generación de soluciones operacionales basada en componentes modulares y capacidades técnicas reutilizables.",
-        "context": "El estado operacional corresponde al ecosistema ADA existente. Su tercera generación, ADA 3.0, está en marcha blanca y sigue recibiendo datos. El desarrollo continúa con la incorporación progresiva de componentes y mejoras de Atlanticus, la integración de nuevas funcionalidades y el perfeccionamiento de las capacidades existentes. La aceptación productiva definitiva sigue pendiente de confirmación."
-      }
-    ],
-    "relatedProjectIds": [
-      "atlanticus"
+      "pyspark",
+      "bootstrap",
+      "delta-lake",
+      "linux-cgroups"
     ]
-  },
-  {
-    "id": "ada-applications",
-    "name": "Aplicaciones ADA",
-    "type": "professional",
-    "developmentStatus": "in-development",
-    "summary": "Ingeniería FullStack de aplicaciones modulares para la supervisión operacional y la visualización de procesos industriales de alta densidad, con interfaces adaptables desde dispositivos móviles hasta videowalls.",
-    "problem": "La supervisión industrial requiere representar la cadena productiva a distintos niveles de detalle, integrar indicadores y alarmas pertinentes y adaptar la visualización a diferentes espacios y contextos operacionales.",
-    "solution": "Separación entre los fundamentos genéricos de ADA Generic y la composición específica de ADA Application. Las configuraciones declarativas de herramientas, componentes y subcomponentes permiten generar layouts dinámicos para cada contexto operacional. Las aplicaciones consumen y distribuyen indicadores de forma contextual, integran alarmas mediante configuraciones desacopladas y coordinan el filtrado de la información presentada.",
-    "decisions": [
-      "Componer herramientas operacionales a partir de fundamentos genéricos y configuraciones específicas.",
-      "Adaptar la visualización de procesos a la densidad de información y al espacio disponible desde dispositivos móviles hasta videowalls.",
-      "Distribuir indicadores y coordinar filtros según el contexto operacional de los componentes.",
-      "Integrar alarmas mediante configuraciones independientes de la composición de cada herramienta."
-    ],
-    "contributions": [
-      {
-        "experienceId": "global-conexus-fullstack",
-        "description": "Desarrollo y evolución FullStack de aplicaciones web operacionales, incluida la construcción de un motor de alarmas sobre Databricks durante la evolución de ADA 2.0. Desarrollo de ADA Chancado con evolución de los contratos web y simplificación del procesamiento de alarmas. Desarrollo de ADA Flotación Selectiva con mejoras en la modularización web, los contratos y el procesamiento de alarmas. Integración de información industrial, desarrollo de dashboards, tendencias, indicadores y visualizaciones operacionales, y participación en validaciones funcionales."
-      },
-      {
-        "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño arquitectónico y desarrollo directo de fundamentos reutilizables para las aplicaciones operacionales del ecosistema ADA, con capacidades genéricas en ADA Generic y composición específica mediante ADA Application. Definición de contratos de configuración y composición declarativa de herramientas, componentes y subcomponentes. Diseño de mecanismos de composición dinámica de interfaces, presentación y consumo contextual de información e integración configurable de indicadores y alarmas. Preparación de fundamentos para la evolución independiente de las herramientas por parte del equipo."
-      },
-      {
-        "experienceId": "ntt-data-tech-lead-senior",
-        "description": "Continuidad del liderazgo técnico y del desarrollo directo de las aplicaciones operacionales del ecosistema ADA, con evolución de sus fundamentos arquitectónicos, mecanismos de composición y configuración y visualizaciones de información industrial. Integración funcional de capacidades compartidas y mecanismos de procesamiento centralizado, junto con la orientación técnica y el acompañamiento a otros desarrolladores durante la evolución de las herramientas."
-      }
-    ],
-    "outcomes": [
-      {
-        "description": "Operaciones Integradas (N0) permite la supervisión transversal de la cadena productiva desde mina hasta puerto mediante indicadores estratégicos, representación de procesos y gestión contextual de alarmas."
-      },
-      {
-        "description": "ADA Procesos (N1) permite la supervisión especializada de segmentos productivos mediante composición dinámica de componentes y representación del contexto aguas arriba y aguas abajo.",
-        "context": "La evolución de ADA Chancado y ADA Flotación Selectiva constituyó un aporte directo. Otros desarrolladores implementaron ADA Molienda y ADA Mina sobre los fundamentos existentes."
-      }
-    ],
-    "parentProjectId": "ada"
   },
   {
     "id": "kpi-engine",
@@ -682,7 +697,8 @@
       "Favorecer componentes web reutilizables entre aplicaciones.",
       "Incorporar validaciones backend para las operaciones que lo requieran.",
       "Organizar los recursos CSS y JavaScript compartidos mediante criterios explícitos.",
-      "Distribuir y actualizar información según las necesidades de cada interfaz."
+      "Distribuir y actualizar información según las necesidades de cada interfaz.",
+      "Dimensionar los workers web considerando los recursos de CPU disponibles mediante cgroups y las restricciones del entorno de ejecución."
     ],
     "contributions": [
       {
@@ -701,7 +717,12 @@
       "javascript",
       "html",
       "css",
-      "json"
+      "json",
+      "bootstrap",
+      "gunicorn",
+      "docker",
+      "azure",
+      "linux-cgroups"
     ],
     "outcomes": [
       {
