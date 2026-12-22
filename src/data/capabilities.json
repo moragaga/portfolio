@@ -1959,9 +1959,7 @@
         "experienceId": "global-conexus-tech-lead",
         "projectId": "coordinated-job-runtime",
         "technologyIds": [
-          "python",
-          "linux",
-          "docker"
+          "python"
         ],
         "description": "Seguimiento contextual de ejecuciones, iteraciones, adquisición y pérdida de autoridad, recuperación y recursos."
       },

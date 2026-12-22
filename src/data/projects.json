@@ -71,7 +71,7 @@
       },
       {
         "description": "Incorporación de mecanismos de validación técnica y ejecución local.",
-        "context": "Mecanismos observados en código, sin nueva ejecución de pruebas."
+        "context": "Mecanismos de validación técnica y ejecución local, sin acreditación de cobertura exhaustiva de pruebas."
       },
       {
         "description": "Implementación de análisis de impacto, versionamiento y catalogación de dependencias."
@@ -86,11 +86,11 @@
       },
       {
         "description": "Liberación de primeras versiones funcionales desplegadas en entornos operacionales.",
-        "context": "Liberaciones informadas por el propietario durante la etapa profesional en NTT DATA, sin atribución individual por módulo."
+        "context": "Liberación de primeras versiones funcionales durante la etapa profesional en NTT DATA, a nivel del ecosistema."
       },
       {
         "description": "Adopción de componentes compartidos y participación de otros desarrolladores en su evolución.",
-        "context": "Experiencia profesional declarada, sin medición cuantitativa de adopción."
+        "context": "Adopción de componentes compartidos sin medición cuantitativa de su alcance."
       },
       {
         "description": "Implementación de workflows con lógica compartida y puntos de entrada específicos, orientados a generación y actualización desde Windows, Linux y macOS.",
@@ -217,7 +217,7 @@
       },
       {
         "description": "Composición de indicadores base y derivados.",
-        "context": "Composición observada en código consumidor en evolución."
+        "context": "Composición de indicadores integrada en aplicaciones consumidoras en evolución."
       },
       {
         "description": "Contratos para valores escalares, resultados estructurados y estados de evaluación."
@@ -290,7 +290,7 @@
     "outcomes": [
       {
         "description": "Motor extensible con contratos de evaluación reutilizables.",
-        "context": "Contratos observados en código consumidor en evolución, sin dependencia obligatoria de KPI Engine ni validación productiva independiente."
+        "context": "Contratos integrados en aplicaciones consumidoras en evolución, sin dependencia obligatoria de KPI Engine ni validación productiva independiente acreditada."
       },
       {
         "description": "Ciclo de vida multidimensional de episodios y ocurrencias con trazabilidad causal."
@@ -390,7 +390,7 @@
       },
       {
         "description": "Administración de identidades y reconciliación de representaciones operacionales.",
-        "context": "El acceso depende del perfil y el contexto. El propietario informó excepciones locales en desarrollo y pruebas. La aplicación de estas reglas en el backend no está verificada de forma general."
+        "context": "Acceso condicionado por perfil y contexto, con excepciones locales en desarrollo y pruebas. La cobertura general de estas reglas en el backend no está acreditada."
       }
     ],
     "parentProjectId": "atlanticus"
@@ -498,7 +498,7 @@
       },
       {
         "description": "Conversiones explícitas entre referencias locales y UTC.",
-        "context": "El propietario confirmó casos en America/Santiago y cambios de hora, sin cobertura exhaustiva de las transiciones de horario."
+        "context": "Aplicación en referencias temporales de America/Santiago y cambios de hora, sin cobertura exhaustiva de las transiciones horarias."
       },
       {
         "description": "Normalización reutilizable de marcas temporales."

@@ -158,7 +158,11 @@
       "context-management",
       "human-validation",
       "cross-platform-engineering-automation",
-      "software-build-distribution"
+      "software-build-distribution",
+      "domain-lifecycle-modeling",
+      "job-execution-coordination",
+      "state-consistency-reconciliation",
+      "dependency-modeling-resolution"
     ],
     "technologyIds": [
       "python",
