@@ -75,6 +75,14 @@
           "python"
         ],
         "description": "Diseño de mecanismos de adquisición y procesamiento adaptables mediante configuraciones, contratos y parámetros que permiten expresar necesidades diferenciadas de las fuentes y los consumidores sin modificar innecesariamente los fundamentos compartidos."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diseño de mecanismos de composición configurable para construir soluciones funcionales reproducibles mediante componentes compartidos y contratos explícitos."
       }
     ]
   },
@@ -169,6 +177,15 @@
           "entity-framework"
         ],
         "description": "Modernización de funcionalidades de una aplicación de seguros considerando la continuidad de las reglas de negocio y la compatibilidad con su arquitectura existente."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv"
+        ],
+        "description": "Diseño de estrategias diferenciadas de evolución mediante actualización selectiva de dependencias, reconstrucción de composiciones y reemplazo controlado de distribuciones."
       }
     ]
   },
@@ -745,6 +762,15 @@
           "sql-server"
         ],
         "description": "Integración de fuentes relacionales dentro de mecanismos configurables de adquisición y procesamiento de información industrial."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "sqlite"
+        ],
+        "description": "Diseño e implementación de catálogo persistente mediante SQLite, con historial de inventarios, relaciones de dependencias, publicaciones versionadas y composiciones seleccionadas."
       }
     ]
   },
@@ -1195,6 +1221,14 @@
           "linux"
         ],
         "description": "Diseño de mecanismos de coordinación de instancias ejecutoras y distribución de responsabilidades durante ciclos automatizados de procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Automatización de operaciones de ingeniería relacionadas con construcción, validación, empaquetado y preparación de soluciones consumidoras."
       }
     ]
   },
@@ -1229,6 +1263,16 @@
         ],
         "description": "Continuidad y evolución del entorno de desarrollo basado en WSL 2 y Debian, manteniendo una gestión consistente de dependencias Python durante la evolución de componentes de software.",
         "projectId": "wsl-development-environment"
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "docker-compose"
+        ],
+        "description": "Preparación de entornos reproducibles de construcción, validación y ejecución local mediante dependencias bloqueadas, configuraciones explícitas y composición de servicios."
       }
     ]
   },
@@ -1337,6 +1381,16 @@
         "context": "academic",
         "educationId": "uchile-devops-fundamentals",
         "description": "Formación en fundamentos de DevOps y prácticas relacionadas con la integración entre desarrollo y operaciones."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "docker",
+          "docker-compose"
+        ],
+        "description": "Generación de proyectos consumidores con recursos de ejecución, contratos de configuración y distribución preparados para integración con plataformas corporativas existentes."
       }
     ]
   },
@@ -1363,6 +1417,15 @@
           "pytest"
         ],
         "description": "Aplicación de pruebas unitarias y de integración durante la evolución de componentes de software Python."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "pytest"
+        ],
+        "description": "Descubrimiento, ejecución y consolidación de pruebas automatizadas por componentes y espacios de trabajo, diferenciando resultados satisfactorios, fallidos y objetivos no evaluados."
       }
     ]
   },
@@ -1405,6 +1468,16 @@
           "postman"
         ],
         "description": "Ejecución de comprobaciones funcionales y de integración durante la evolución de componentes y servicios de software."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "docker-compose"
+        ],
+        "description": "Validación de artefactos, dependencias, manifiestos, contratos de configuración y preparación de entornos de ejecución y simulación local."
       }
     ]
   },
@@ -1852,6 +1925,11 @@
         "context": "professional-recent",
         "experienceId": "ntt-data-tech-lead-senior",
         "description": "Evaluación de problemas técnicos acumulados y definición de orientaciones para mejorar la mantenibilidad y evolución del software, considerando las prioridades y condiciones organizacionales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "description": "Evaluación de complejidad y límites de reutilización, identificando consolidación de contratos, simplificación y priorización de entregas frente a automatizaciones generalizadas."
       }
     ]
   },
