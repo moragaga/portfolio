@@ -156,7 +156,9 @@
       "collaborative-design",
       "agent-task-coordination",
       "context-management",
-      "human-validation"
+      "human-validation",
+      "cross-platform-engineering-automation",
+      "software-build-distribution"
     ],
     "technologyIds": [
       "python",

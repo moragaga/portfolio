@@ -2103,5 +2103,51 @@
         "description": "Validación de resultados mediante revisión técnica, contraste de alternativas y comprobaciones funcionales, manteniendo la responsabilidad humana sobre la aceptación e integración de cambios."
       }
     ]
+  },
+  {
+    "id": "cross-platform-engineering-automation",
+    "name": "Automatización multiplataforma de ingeniería de software",
+    "description": "Diseño y desarrollo de herramientas de automatización de ingeniería de software mediante lógica compartida y puntos de entrada adaptados a diferentes sistemas operativos, favoreciendo la portabilidad de los procesos de construcción, validación y distribución.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "sh",
+          "windows-cmd",
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "description": "Diseño e implementación de workflows multiplataforma mediante la centralización de la lógica de automatización en Python y la utilización de puntos de entrada Shell y CMD, orientados a la construcción, validación, versionamiento, distribución y actualización de soluciones desde Windows, Linux y macOS."
+      }
+    ]
+  },
+  {
+    "id": "software-build-distribution",
+    "name": "Ingeniería de construcción y distribución de software",
+    "description": "Diseño y desarrollo de mecanismos para transformar componentes y composiciones de software en artefactos y soluciones consumidoras reproducibles, incorporando contratos de entrega, validación de integridad y estrategias controladas de evolución.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "setuptools",
+          "pip",
+          "docker",
+          "docker-compose",
+          "json",
+          "toml",
+          "yaml",
+          "gunicorn"
+        ],
+        "description": "Diseño e implementación de workflows diferenciados para la construcción y distribución de soluciones backend y web, incorporando paquetes versionados, dependencias bloqueadas, manifiestos, recursos de ejecución, preservación selectiva de configuraciones y mecanismos de reconstrucción y actualización de distribuciones."
+      }
+    ]
   }
 ]
