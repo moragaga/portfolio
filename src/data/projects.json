@@ -104,28 +104,28 @@
     "type": "professional",
     "developmentStatus": "in-development",
     "operationalStatus": "operational",
-    "summary": "Desarrollo y evolución de un ecosistema de aplicaciones industriales orientadas a la visualización, análisis y seguimiento de información operacional, integrando fuentes de datos heterogéneas, indicadores, tendencias y alarmas mediante componentes especializados y capacidades reutilizables.",
+    "summary": "Transformación tecnológica progresiva desde ADA 2.0 hacia un ecosistema modular de aplicaciones industriales, con liderazgo técnico, fundamentos arquitectónicos compartidos y autonomía funcional de las herramientas operacionales.",
     "problem": "Las operaciones industriales requieren integrar información procedente de distintas fuentes y presentar datos relevantes para diferentes necesidades operacionales. La evolución de estas aplicaciones debe considerar la continuidad de las soluciones existentes, la disponibilidad de información, el consumo de recursos y la incorporación progresiva de nuevas funcionalidades.",
-    "solution": "Evolución de aplicaciones web operacionales mediante una arquitectura que diferencia las responsabilidades de adquisición, procesamiento, persistencia y presentación de información. La incorporación de componentes reutilizables de Atlanticus permite compartir capacidades técnicas entre herramientas especializadas, manteniendo la lógica funcional correspondiente a cada contexto operacional.",
+    "solution": "Evolución progresiva de la arquitectura con responsabilidades diferenciadas de adquisición, procesamiento, persistencia y presentación. Atlanticus aporta fundamentos compartidos para las herramientas operacionales. La centralización selectiva de responsabilidades comunes, incluida la iniciativa de centralizar el procesamiento de indicadores, preserva la autonomía funcional de cada herramienta y facilita su evolución por parte del equipo.",
     "decisions": [
       "Separar las responsabilidades de adquisición, procesamiento, persistencia y presentación para facilitar la evolución de las soluciones.",
       "Integrar fuentes de información industriales mediante mecanismos de acceso y procesamiento adaptados a las características de cada origen.",
       "Favorecer la reutilización de componentes técnicos sin eliminar las particularidades funcionales de cada aplicación operacional.",
-      "Utilizar estrategias de distribución selectiva de información y actualización controlada de datos para atender las necesidades de las interfaces web.",
+      "Mantener la arquitectura existente tras evaluar una migración hacia React, considerando la complejidad adicional, la curva de aprendizaje y el posible impacto en los flujos de información.",
       "Evolucionar las aplicaciones considerando la continuidad operacional y las restricciones de la infraestructura tecnológica existente."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-fullstack",
-        "description": "Desarrollo y evolución de aplicaciones web operacionales, dashboards, tendencias, indicadores y alarmas. Integración de fuentes de datos industriales, implementación de funcionalidades backend y frontend, optimización del procesamiento de información y participación en validaciones funcionales."
+        "description": "Desarrollo FullStack de aplicaciones web operacionales, integración de fuentes de datos industriales, optimización del procesamiento de información y participación en validaciones funcionales como base de la posterior transición hacia el liderazgo técnico."
       },
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Liderazgo técnico en la evolución arquitectónica del ecosistema ADA, impulsando la separación de responsabilidades, la modularización de componentes y la incorporación de capacidades reutilizables mediante Atlanticus. Diseño y desarrollo de soluciones de procesamiento configurable y visualización operacional."
+        "description": "Transición desde el desarrollo FullStack hacia el liderazgo técnico y el diseño arquitectónico del ecosistema ADA. Impulso a la separación de responsabilidades, la modularización y la definición de fundamentos reutilizables mediante Atlanticus."
       },
       {
         "experienceId": "ntt-data-tech-lead-senior",
-        "description": "Continuidad técnica y evolución de la nueva generación del ecosistema ADA, participando directamente en decisiones arquitectónicas, desarrollo de componentes compartidos, integración de soluciones y coordinación con equipos de plataforma y soporte."
+        "description": "Continuidad del liderazgo técnico en la nueva generación del ecosistema ADA mediante decisiones arquitectónicas, desarrollo e integración de fundamentos compartidos, coordinación con equipos de plataforma y soporte y acompañamiento al equipo en la evolución de las herramientas."
       }
     ],
     "technologyIds": [
@@ -159,9 +159,6 @@
     ],
     "outcomes": [
       {
-        "description": "Desarrollo y evolución de aplicaciones industriales para la visualización, análisis y seguimiento de información operacional."
-      },
-      {
         "description": "Desarrollo de una nueva generación de soluciones operacionales basada en componentes modulares y capacidades técnicas reutilizables.",
         "context": "El estado operacional corresponde al ecosistema ADA existente. Su tercera generación, ADA 3.0, está en marcha blanca y sigue recibiendo datos. El desarrollo continúa con la incorporación progresiva de componentes y mejoras de Atlanticus, la integración de nuevas funcionalidades y el perfeccionamiento de las capacidades existentes. La aceptación productiva definitiva sigue pendiente de confirmación."
       }
@@ -169,6 +166,45 @@
     "relatedProjectIds": [
       "atlanticus"
     ]
+  },
+  {
+    "id": "ada-applications",
+    "name": "Aplicaciones ADA",
+    "type": "professional",
+    "developmentStatus": "in-development",
+    "summary": "Ingeniería FullStack de aplicaciones modulares para la supervisión operacional y la visualización de procesos industriales de alta densidad, con interfaces adaptables desde dispositivos móviles hasta videowalls.",
+    "problem": "La supervisión industrial requiere representar la cadena productiva a distintos niveles de detalle, integrar indicadores y alarmas pertinentes y adaptar la visualización a diferentes espacios y contextos operacionales.",
+    "solution": "Separación entre los fundamentos genéricos de ADA Generic y la composición específica de ADA Application. Las configuraciones declarativas de herramientas, componentes y subcomponentes permiten generar layouts dinámicos para cada contexto operacional. Las aplicaciones consumen y distribuyen indicadores de forma contextual, integran alarmas mediante configuraciones desacopladas y coordinan el filtrado de la información presentada.",
+    "decisions": [
+      "Componer herramientas operacionales a partir de fundamentos genéricos y configuraciones específicas.",
+      "Adaptar la visualización de procesos a la densidad de información y al espacio disponible desde dispositivos móviles hasta videowalls.",
+      "Distribuir indicadores y coordinar filtros según el contexto operacional de los componentes.",
+      "Integrar alarmas mediante configuraciones independientes de la composición de cada herramienta."
+    ],
+    "contributions": [
+      {
+        "experienceId": "global-conexus-fullstack",
+        "description": "Desarrollo y evolución FullStack de aplicaciones web operacionales, incluida la construcción de un motor de alarmas sobre Databricks durante la evolución de ADA 2.0. Desarrollo de ADA Chancado con evolución de los contratos web y simplificación del procesamiento de alarmas. Desarrollo de ADA Flotación Selectiva con mejoras en la modularización web, los contratos y el procesamiento de alarmas. Integración de información industrial, desarrollo de dashboards, tendencias, indicadores y visualizaciones operacionales, y participación en validaciones funcionales."
+      },
+      {
+        "experienceId": "global-conexus-tech-lead",
+        "description": "Diseño arquitectónico y desarrollo directo de fundamentos reutilizables para las aplicaciones operacionales del ecosistema ADA, con capacidades genéricas en ADA Generic y composición específica mediante ADA Application. Definición de contratos de configuración y composición declarativa de herramientas, componentes y subcomponentes. Diseño de mecanismos de composición dinámica de interfaces, presentación y consumo contextual de información e integración configurable de indicadores y alarmas. Preparación de fundamentos para la evolución independiente de las herramientas por parte del equipo."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del liderazgo técnico y del desarrollo directo de las aplicaciones operacionales del ecosistema ADA, con evolución de sus fundamentos arquitectónicos, mecanismos de composición y configuración y visualizaciones de información industrial. Integración funcional de capacidades compartidas y mecanismos de procesamiento centralizado, junto con la orientación técnica y el acompañamiento a otros desarrolladores durante la evolución de las herramientas."
+      }
+    ],
+    "outcomes": [
+      {
+        "description": "Operaciones Integradas (N0) permite la supervisión transversal de la cadena productiva desde mina hasta puerto mediante indicadores estratégicos, representación de procesos y gestión contextual de alarmas."
+      },
+      {
+        "description": "ADA Procesos (N1) permite la supervisión especializada de segmentos productivos mediante composición dinámica de componentes y representación del contexto aguas arriba y aguas abajo.",
+        "context": "La evolución de ADA Chancado y ADA Flotación Selectiva constituyó un aporte directo. Otros desarrolladores implementaron ADA Molienda y ADA Mina sobre los fundamentos existentes."
+      }
+    ],
+    "parentProjectId": "ada"
   },
   {
     "id": "kpi-engine",
@@ -634,11 +670,14 @@
     "name": "ADA Nexus",
     "type": "professional",
     "developmentStatus": "in-development",
-    "summary": "Diseño y desarrollo de componentes web reutilizables para organizar herramientas operacionales, gestionar configuraciones y proporcionar mecanismos configurables de navegación y presentación de información.",
-    "problem": "La evolución de un ecosistema de aplicaciones especializadas requiere organizar herramientas, mantener criterios consistentes de navegación y adaptar la distribución de información a las necesidades particulares de cada interfaz.",
-    "solution": "Construcción de componentes web reutilizables basados en un catálogo de herramientas, perfiles de navegación, contratos de configuración y mecanismos de validación backend. La solución contempla la organización de recursos web compartidos y estrategias de actualización selectiva de información.",
+    "summary": "Diseño arquitectónico y construcción de las bases funcionales para centralizar el registro de herramientas operacionales, la administración de configuraciones de alarmas y la gestión de destinos de distribución del ecosistema ADA.",
+    "problem": "La evolución de las herramientas operacionales requiere administrar configuraciones y destinos de distribución desde un punto común y coordinar el uso de recursos compartidos.",
+    "solution": "La primera versión funcional priorizó el acceso a Configuration Manager para el registro de herramientas a partir de sus configuraciones y la administración de configuraciones de alarmas. La solución incluye la configuración de destinos de distribución y la integración de KPI Engine y Alarm Engine en un entorno de ejecución compartido con recursos de datos comunes. Los fundamentos administrativos incluyen contratos de configuración, validaciones backend y componentes web reutilizables. La visión futura contempla la supervisión global de alarmas activas, la consulta de históricos de alarmas, el seguimiento de gestiones y la centralización progresiva de configuraciones de indicadores y herramientas para avanzar hacia una administración centralizada del ecosistema.",
     "decisions": [
-      "Organizar las herramientas mediante un catálogo configurable.",
+      "Registrar las herramientas operacionales a partir de sus configuraciones.",
+      "Priorizar inicialmente el acceso a Configuration Manager y postergar las funcionalidades adicionales de navegación y filtrado por usuario.",
+      "Configurar los destinos de distribución desde la administración del ecosistema.",
+      "Compartir el entorno de ejecución y los recursos de datos entre KPI Engine y Alarm Engine.",
       "Separar las responsabilidades de navegación, configuración y presentación.",
       "Favorecer componentes web reutilizables entre aplicaciones.",
       "Incorporar validaciones backend para las operaciones que lo requieran.",
@@ -648,7 +687,11 @@
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño arquitectónico y desarrollo de componentes centrales para la organización de herramientas, navegación configurable, contratos de información y presentación web reutilizable dentro del ecosistema ADA."
+        "description": "Diseño arquitectónico y desarrollo directo de las bases funcionales de ADA Nexus, incluidos el registro configurable de herramientas operacionales, la administración de configuraciones de alarmas y la configuración de destinos de distribución. Integración de KPI Engine y Alarm Engine en un entorno de ejecución compartido con recursos de datos comunes. Priorización inicial del acceso a Configuration Manager y construcción de fundamentos extensibles para la evolución posterior de la plataforma por parte del equipo."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del liderazgo técnico y del desarrollo directo de ADA Nexus, con aportes a la integración funcional de sus fundamentos arquitectónicos y acompañamiento técnico al equipo durante la evolución de la plataforma."
       }
     ],
     "technologyIds": [
@@ -662,11 +705,14 @@
     ],
     "outcomes": [
       {
-        "description": "Desarrollo de componentes reutilizables para organizar herramientas y configurar mecanismos de navegación dentro del ecosistema ADA."
+        "description": "Acceso inicial a Configuration Manager para registrar herramientas operacionales y administrar configuraciones de alarmas."
       },
       {
-        "description": "Incorporación de mecanismos compartidos de presentación, validación y actualización selectiva de información.",
-        "context": "El estado productivo de los componentes y el alcance efectivo de sus controles de acceso requieren corroboración adicional."
+        "description": "Construcción de fundamentos web reutilizables de presentación, validación y actualización selectiva de información.",
+        "context": "El estado productivo de los componentes y el alcance efectivo de los perfiles de navegación y los controles de acceso en ADA Nexus requieren corroboración adicional."
+      },
+      {
+        "description": "Evolución posterior del equipo mediante un resumen visual y seguimiento del estado de configuración de alarmas."
       }
     ],
     "parentProjectId": "ada",
