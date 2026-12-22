@@ -73,6 +73,16 @@
           "python"
         ],
         "description": "Separación de infraestructura transversal de ejecución y lógica consumidora."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Diseño de fundamentos genéricos en ADA Generic y composición específica mediante ADA Application para permitir la evolución independiente de las herramientas."
       }
     ]
   },
@@ -126,6 +136,26 @@
           "dash"
         ],
         "description": "Flujos administrativos extensibles, editores y servicios especializados."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Definición de configuraciones de herramientas, componentes y subcomponentes para adaptar el consumo de indicadores y la integración de alarmas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Diseño de mecanismos de registro de herramientas a partir de sus configuraciones y administración de configuraciones de alarmas y destinos de distribución."
       }
     ]
   },
@@ -177,6 +207,17 @@
           "dash"
         ],
         "description": "Evaluación de decisiones técnicas relacionadas con la evolución del ecosistema de aplicaciones operacionales, considerando las necesidades de sus consumidores y las restricciones de la arquitectura existente."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Evaluación de la migración a React frente a la continuidad de Flask y Dash, considerando complejidad de integración, curva de aprendizaje y posibles efectos sobre la latencia funcional."
       }
     ]
   },
@@ -389,7 +430,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "javascript"
         ],
@@ -617,6 +658,16 @@
           "python"
         ],
         "description": "Definición y validación de contratos de configuración y ejecución de procesos, incorporando comprobaciones de programación, compatibilidad de parámetros y orden de restricciones temporales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Definición de contratos de configuración y consumo de información para la composición de herramientas operacionales."
       }
     ]
   },
@@ -650,7 +701,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "flask",
@@ -718,7 +769,7 @@
           "javascript",
           "css"
         ],
-        "description": "Desarrollo de componentes web reutilizables para navegación, configuración y presentación de información operacional."
+        "description": "Desarrollo de fundamentos web reutilizables para la administración de configuraciones y la presentación de información, priorizando el acceso inicial a Configuration Manager."
       },
       {
         "context": "academic",
@@ -750,6 +801,18 @@
           "bootstrap"
         ],
         "description": "Composición de interfaces reutilizables y editores especializados."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript",
+          "css"
+        ],
+        "description": "Diseño de componentes reutilizables para representar procesos industriales y componer interfaces según la configuración de cada herramienta."
       }
     ]
   },
@@ -778,6 +841,16 @@
           "dash"
         ],
         "description": "Gestión reactiva de borradores, validación, conflictos y publicación pendiente."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Coordinación de filtros de contexto y actualización de indicadores y alarmas en interfaces operacionales."
       }
     ]
   },
@@ -790,7 +863,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "dash",
@@ -815,6 +888,27 @@
           "power-bi"
         ],
         "description": "Formación intermedia en herramientas de visualización y análisis de información mediante Power BI."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "plotly"
+        ],
+        "description": "Diseño de visualizaciones de alta densidad para supervisión integral de procesos y supervisión especializada por segmento, con indicadores, tendencias y alarmas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Continuidad del desarrollo directo y evolución de visualizaciones de información industrial en las herramientas ADA."
       }
     ]
   },
@@ -827,7 +921,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "html",
           "css",
@@ -859,6 +953,17 @@
           "razor"
         ],
         "description": "Desarrollo y adaptación de componentes de presentación dentro de una aplicación web de gestión de seguros."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "html",
+          "css",
+          "dash"
+        ],
+        "description": "Diseño de interfaces operacionales adaptables desde dispositivos móviles hasta videowalls."
       }
     ]
   },
@@ -871,7 +976,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "dash",
@@ -981,7 +1086,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "cosmos-db"
@@ -1086,7 +1191,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "pi-web-api",
@@ -1208,7 +1313,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "parquet",
@@ -1392,7 +1497,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-fullstack",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "sql-server",
@@ -1479,6 +1584,15 @@
           "cosmos-db"
         ],
         "description": "Integración de almacenamiento local y remoto mediante contratos explícitos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Integración de KPI Engine y Alarm Engine en un entorno de ejecución compartido con recursos de datos comunes."
       }
     ]
   },
@@ -1615,7 +1729,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "docker",
           "python",
@@ -1894,7 +2008,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "flask",
@@ -1926,7 +2040,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "dash",
@@ -1946,7 +2060,7 @@
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
-        "projectId": "ada",
+        "projectId": "ada-applications",
         "technologyIds": [
           "python",
           "json",
@@ -2253,6 +2367,18 @@
         "experienceId": "ntt-data-tech-lead-senior",
         "projectId": "ada",
         "description": "Dirección técnica y participación activa en la evolución de aplicaciones operacionales, combinando decisiones arquitectónicas, actividades de ingeniería y orientación de desarrolladores."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada",
+        "description": "Dirección técnica de la transformación del ecosistema ADA, definición de fundamentos compartidos y participación directa en su desarrollo."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-nexus",
+        "description": "Continuidad del liderazgo técnico y desarrollo directo de los fundamentos de ADA Nexus, acompañando la evolución funcional realizada por el equipo."
       }
     ]
   },
@@ -2273,6 +2399,12 @@
         "experienceId": "ntt-data-tech-lead-senior",
         "projectId": "ada",
         "description": "Toma de decisiones técnicas relacionadas con la evolución de aplicaciones y componentes de software, considerando necesidades operacionales, mantenibilidad, recursos disponibles y restricciones organizacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-nexus",
+        "description": "Priorización del acceso inicial a Configuration Manager y postergación de funcionalidades de navegación y supervisión global para concentrar la primera entrega en necesidades funcionales inmediatas."
       }
     ]
   },
@@ -2654,6 +2786,35 @@
           "json"
         ],
         "description": "Dependencias revisionadas y determinación de vigencia de proyecciones."
+      }
+    ]
+  },
+  {
+    "id": "configuration-driven-ui",
+    "name": "Diseño de interfaces dinámicas orientadas a configuración",
+    "description": "Diseño de interfaces cuya composición, organización y consumo contextual de información se determinan mediante contratos declarativos de configuración, permitiendo adaptar herramientas a diferentes necesidades funcionales sin reconstruir sus fundamentos compartidos.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "json"
+        ],
+        "description": "Diseño de composición dinámica de herramientas, componentes y subcomponentes operacionales a partir de configuraciones que determinan su identidad, organización visual y necesidades de información."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Evolución directa de los fundamentos de composición y configuración de interfaces operacionales durante la continuidad del ecosistema ADA."
       }
     ]
   }
