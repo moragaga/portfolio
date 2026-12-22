@@ -12,7 +12,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Diseño y construcción del núcleo modular de Atlanticus mediante fundamentos técnicos compartidos, separación explícita de responsabilidades, definición de contratos y mecanismos de composición de componentes reutilizables, orientados a la construcción de soluciones funcionales adaptables a diferentes contextos."
+        "description": "Diseño y construcción del núcleo modular de Atlanticus mediante contratos explícitos, componentes reutilizables y composiciones funcionales para la transformación del ecosistema de aplicaciones operacionales."
       },
       {
         "context": "professional-recent",
@@ -21,7 +21,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Evolución y consolidación de los fundamentos arquitectónicos compartidos de Atlanticus, preservando criterios de modularidad, integración y reutilización, y favoreciendo la autonomía de las aplicaciones consumidoras mediante núcleos funcionales y ciclos de evolución propios."
+        "description": "Evolución e integración de los fundamentos modulares de Atlanticus en aplicaciones consumidoras, preservando la autonomía de sus núcleos funcionales y sus ciclos de evolución."
       },
       {
         "context": "professional-historical",
@@ -40,6 +40,39 @@
           "python"
         ],
         "description": "Aplicación de criterios de diseño modular mediante la separación de contratos de adquisición y consumo, estrategias especializadas, composiciones de procesamiento y fundamentos reutilizables de conectividad y persistencia."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Separación de evaluación, persistencia, conservación histórica, materialización y distribución de indicadores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Separación de evaluación, estado, proyecciones, historial y distribución."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Separación de módulos revisionados y entradas administrativas independientes."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Separación de infraestructura transversal de ejecución y lógica consumidora."
       }
     ]
   },
@@ -57,16 +90,17 @@
           "python",
           "json"
         ],
-        "description": "Diseño de mecanismos configurables de evaluación de indicadores, composición de funciones de cálculo y representación de resultados mediante contratos compartidos."
+        "description": "Diseño de un motor de evaluación de indicadores mediante catálogos declarativos, contratos de cálculo, resolutores especializados y mecanismos extensibles de composición de resultados."
       },
       {
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
         "projectId": "alarm-engine",
         "technologyIds": [
-          "python"
+          "python",
+          "json"
         ],
-        "description": "Diseño de mecanismos parametrizables de evaluación de condiciones, gestión de episodios y tratamiento diferenciado de estados operacionales y errores."
+        "description": "Diseño de mecanismos extensibles de evaluación de condiciones operacionales, tolerancias temporales, políticas de gestión, priorización y asignación contextual."
       },
       {
         "context": "professional-recent",
@@ -83,6 +117,15 @@
           "python"
         ],
         "description": "Diseño de mecanismos de composición configurable para construir soluciones funcionales reproducibles mediante componentes compartidos y contratos explícitos."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Flujos administrativos extensibles, editores y servicios especializados."
       }
     ]
   },
@@ -102,7 +145,7 @@
           "azure-blob-storage",
           "cosmos-db"
         ],
-        "description": "Diseño de mecanismos de versionamiento mediante snapshots completos, identificación de contenido, concurrencia optimista y separación entre información autoritativa y proyecciones operacionales."
+        "description": "Gestión de espacios de trabajo, borradores, identidad de contenido, validación revisionada, publicación verificada e historial."
       }
     ]
   },
@@ -185,7 +228,7 @@
           "python",
           "uv"
         ],
-        "description": "Diseño de estrategias diferenciadas de evolución mediante actualización selectiva de dependencias, reconstrucción de composiciones y reemplazo controlado de distribuciones."
+        "description": "Diseño de mecanismos de evolución progresiva de aplicaciones operacionales mediante separación de responsabilidades, actualización selectiva de dependencias y reconstrucción controlada de distribuciones."
       }
     ]
   },
@@ -211,7 +254,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Desarrollo de estructuras de datos y enumeraciones para representar conceptos temporales y encapsular reglas de calendario operacional."
+        "description": "Desarrollo de contratos temporales reutilizables mediante estructuras tipadas, enumeraciones y operaciones explícitas de transformación de referencias temporales."
       },
       {
         "context": "academic",
@@ -228,6 +271,38 @@
           "python"
         ],
         "description": "Aplicación de estructuras de datos, anotaciones de tipos y contratos explícitos para representar configuraciones, solicitudes de adquisición, necesidades de consumo y responsabilidades diferenciadas de procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Desarrollo de contratos tipados de entradas, configuración, valores, estados técnicos y resultados."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Contratos tipados de evaluaciones, condiciones, estados, eventos, transiciones y gestión."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Contratos tipados de configuración, revisiones, validación, publicación y proyecciones."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Contratos tipados de políticas, contexto, referencias temporales y resultados."
       }
     ]
   },
@@ -251,9 +326,11 @@
         "experienceId": "global-conexus-tech-lead",
         "projectId": "coordinated-job-runtime",
         "technologyIds": [
-          "python"
+          "python",
+          "linux",
+          "windows"
         ],
-        "description": "Diseño de mecanismos de coordinación entre instancias ejecutoras y control de responsabilidades durante ciclos de procesamiento."
+        "description": "Renovación independiente, sincronización y exclusión de mutaciones participantes."
       }
     ]
   },
@@ -326,6 +403,16 @@
           "javascript"
         ],
         "description": "Desarrollo de funcionalidades de interacción y comportamiento de interfaces web mediante JavaScript dentro de una aplicación ASP.NET MVC."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "javascript",
+          "dash"
+        ],
+        "description": "Desarrollo de funcionalidades JavaScript integradas en fundamentos reutilizables de aplicaciones web, complementando los mecanismos de composición y comportamiento de interfaces proporcionados por la arquitectura Python y Dash."
       }
     ]
   },
@@ -489,6 +576,47 @@
           "json"
         ],
         "description": "Desarrollo de contratos de configuración y mecanismos de validación backend asociados a componentes web reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "operational-calendar",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Validación de contratos temporales mediante reglas de negocio que rechazan entradas incompatibles y preservan la consistencia de los límites de los intervalos operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Definición y validación de contratos de evaluación mediante especificaciones declarativas, catálogos de indicadores y comprobaciones de compatibilidad de entradas y referencias temporales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Definición y validación de contratos entre evaluadores especializados y el núcleo de procesamiento, incorporando comprobaciones de identidad, tipos, referencias temporales y consistencia de resultados."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Validación vinculada a revisiones de contenido y referencias de origen."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Definición y validación de contratos de configuración y ejecución de procesos, incorporando comprobaciones de programación, compatibilidad de parámetros y orden de restricciones temporales."
       }
     ]
   },
@@ -540,6 +668,25 @@
           "dash"
         ],
         "description": "Desarrollo de mecanismos backend para configuración, organización de herramientas y presentación de información mediante componentes web reutilizables."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Diseño y desarrollo de fundamentos backend reutilizables para la construcción y composición de aplicaciones web Python."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Desarrollo de servicios backend de administración de configuraciones."
       }
     ]
   },
@@ -581,6 +728,28 @@
           "typescript"
         ],
         "description": "Formación en desarrollo de aplicaciones web mediante la arquitectura de componentes de Angular."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "dash",
+          "bootstrap",
+          "css"
+        ],
+        "description": "Diseño de fundamentos reutilizables para la composición de aplicaciones web mediante componentes, servicios y comportamientos compartidos."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash",
+          "css",
+          "bootstrap"
+        ],
+        "description": "Composición de interfaces reutilizables y editores especializados."
       }
     ]
   },
@@ -600,6 +769,15 @@
           "rxjs"
         ],
         "description": "Aplicación de mecanismos reactivos durante el desarrollo y adaptación de interfaces Angular."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Gestión reactiva de borradores, validación, conflictos y publicación pendiente."
       }
     ]
   },
@@ -711,6 +889,15 @@
           "javascript"
         ],
         "description": "Desarrollo de mecanismos de presentación y actualización de información según las necesidades de los componentes web consumidores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Implementación de mecanismos de actualización selectiva de interfaces administrativas mediante callbacks parametrizados y detección de cambios, evitando actualizaciones innecesarias de los componentes visuales durante la gestión de configuraciones."
       }
     ]
   },
@@ -826,8 +1013,7 @@
         "projectId": "configuration-manager",
         "technologyIds": [
           "python",
-          "azure-blob-storage",
-          "json"
+          "azure-blob-storage"
         ],
         "description": "Utilización de almacenamiento de objetos para conservar snapshots completos de configuraciones y manifiestos asociados a sus publicaciones."
       },
@@ -885,8 +1071,6 @@
         "technologyIds": [
           "python",
           "sql-server",
-          "databricks",
-          "apache-spark",
           "parquet"
         ],
         "description": "Diseño de mecanismos configurables de extracción, normalización, transformación y materialización de información operacional heterogénea, separando las responsabilidades de adquisición, procesamiento y persistencia."
@@ -919,9 +1103,7 @@
         "technologyIds": [
           "python",
           "pi-web-api",
-          "sql-server",
-          "databricks",
-          "apache-spark"
+          "sql-server"
         ],
         "description": "Diseño de estrategias especializadas de adquisición y consolidación de información industrial, considerando mecanismos de acceso, frecuencias de actualización, ventanas de recuperación y comportamientos diferenciados de las fuentes."
       }
@@ -942,6 +1124,35 @@
           "pyarrow"
         ],
         "description": "Diseño de estructuras de información e identidades diferenciadas según la naturaleza de los datos, incorporando normalización de tipos, estructuras, referencias temporales y mecanismos de compatibilidad de esquemas para facilitar su procesamiento y consumo."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "json",
+          "pyarrow"
+        ],
+        "description": "Representación de identidades, valores escalares, resultados estructurados y estados de evaluación."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python",
+          "json",
+          "pyarrow"
+        ],
+        "description": "Representación de identidades, ocurrencias, episodios, historial y proyecciones."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Representación de configuración, revisiones, fuentes, dependencias y proyecciones."
       }
     ]
   },
@@ -960,6 +1171,31 @@
           "pyarrow"
         ],
         "description": "Implementación de mecanismos de validación de claves, tipos y estructuras de información, tratamiento de duplicados, detección de conflictos y preservación de valores ausentes, aplicando criterios diferenciados según las características de cada conjunto de datos."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diferenciación de resultados válidos, ausencias y errores, con comprobaciones de consistencia."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diferenciación de condición inactiva y error técnico."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Identidad de contenido, comprobación de integridad y recursos verificados."
       }
     ]
   },
@@ -992,6 +1228,27 @@
           "azure-data-lake"
         ],
         "description": "Diseño de mecanismos de procesamiento y persistencia columnar mediante organización de conjuntos de datos, particiones, manifiestos y publicación controlada, considerando las estructuras de información y las necesidades de consumo posterior."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "pyarrow",
+          "parquet",
+          "pandas"
+        ],
+        "description": "Materialización columnar de históricos y series de indicadores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python",
+          "pyarrow",
+          "parquet"
+        ],
+        "description": "Diseño y desarrollo de mecanismos de representación y materialización columnar de información histórica de alarmas, incorporando esquemas explícitos, validación de registros y comprobaciones de consistencia de información persistida."
       }
     ]
   },
@@ -1008,7 +1265,7 @@
         "technologyIds": [
           "python"
         ],
-        "description": "Diseño y desarrollo de estructuras reutilizables para representar periodos operacionales, turnos y reglas de calendario utilizadas por procesos consumidores."
+        "description": "Diseño de mecanismos para representar días, turnos e intervalos operacionales, diferenciando referencias civiles y operacionales, conversiones entre zonas horarias y normalización de marcas temporales."
       },
       {
         "context": "professional-recent",
@@ -1018,6 +1275,22 @@
           "python"
         ],
         "description": "Aplicación de intervalos, referencias temporales y calendarios operacionales reutilizables para interpretar ventanas de adquisición, procesamiento y materialización de información, preservando la semántica temporal requerida por los consumidores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Diferenciación de referencias de origen, procesamiento, períodos y ventanas operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Modelado de duraciones, tolerancias, vigencia y referencias efectivas de transiciones."
       }
     ]
   },
@@ -1045,9 +1318,32 @@
         "projectId": "operational-data",
         "technologyIds": [
           "python",
-          "parquet"
+          "parquet",
+          "json"
         ],
         "description": "Diseño de mecanismos de procesamiento incremental y recuperación controlada mediante identificación de revisiones de contenido, cursores de procesamiento, reconciliación de información y actualización de estados condicionada a la publicación satisfactoria, según las características de cada estrategia de adquisición."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "json",
+          "pyarrow",
+          "parquet"
+        ],
+        "description": "Gestión incremental del progreso y recuperación controlada de resultados."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python",
+          "json",
+          "pyarrow",
+          "parquet"
+        ],
+        "description": "Persistencia, recuperación y progreso de alarmas e intervenciones de gestión."
       }
     ]
   },
@@ -1064,6 +1360,14 @@
           "python"
         ],
         "description": "Diseño de mecanismos para representar y actualizar estados de disponibilidad, referencias de frescura y cobertura de información operacional, diferenciando la ejecución satisfactoria de los procesos de la disponibilidad efectiva de datos para sus consumidores."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Evaluación de disponibilidad y vigencia temporal independiente del valor funcional."
       }
     ]
   },
@@ -1145,10 +1449,36 @@
         "technologyIds": [
           "python",
           "pi-web-api",
-          "sql-server",
-          "databricks"
+          "sql-server"
         ],
         "description": "Diseño de mecanismos de integración de fuentes industriales heterogéneas mediante responsabilidades diferenciadas de adquisición y procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "cosmos-db"
+        ],
+        "description": "Integración de mecanismos de persistencia y distribución selectiva de resultados de indicadores con aplicaciones consumidoras, mediante contratos de conexión y confirmaciones independientes por destinatario."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Integración de proyecciones consumidoras e intervenciones humanas entre sistemas."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "azure-blob-storage",
+          "cosmos-db"
+        ],
+        "description": "Integración de almacenamiento local y remoto mediante contratos explícitos."
       }
     ]
   },
@@ -1220,7 +1550,7 @@
           "docker",
           "linux"
         ],
-        "description": "Diseño de mecanismos de coordinación de instancias ejecutoras y distribución de responsabilidades durante ciclos automatizados de procesamiento."
+        "description": "Contratos de ejecución, programación externa, restricciones temporales y finalización cooperativa."
       },
       {
         "context": "professional-recent",
@@ -1630,9 +1960,10 @@
         "projectId": "coordinated-job-runtime",
         "technologyIds": [
           "python",
+          "linux",
           "docker"
         ],
-        "description": "Utilización de registros de ejecución para investigar comportamientos e incidencias durante ciclos coordinados de procesamiento."
+        "description": "Seguimiento contextual de ejecuciones, iteraciones, adquisición y pérdida de autoridad, recuperación y recursos."
       },
       {
         "context": "professional-recent",
@@ -1641,6 +1972,22 @@
           "python"
         ],
         "description": "Utilización de mecanismos compartidos de registro de eventos y diagnóstico durante la ejecución de flujos de adquisición y materialización, facilitando la identificación de incidencias y la comprensión del comportamiento operacional de los procesos."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Utilización de los fundamentos compartidos de observabilidad de Atlanticus para el seguimiento y diagnóstico técnico de los procesos de evaluación de indicadores operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Utilización de los fundamentos compartidos de observabilidad de Atlanticus para el diagnóstico contextual de errores de calidad, evaluación y ejecución, diferenciando la información técnica del estado operacional de las alarmas."
       }
     ]
   },
@@ -1798,6 +2145,25 @@
           "microsoft-entra-id"
         ],
         "description": "Integración de aplicaciones con mecanismos de autenticación proporcionados por la plataforma corporativa y aplicación de restricciones de acceso a funcionalidades."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Diseño de fundamentos reutilizables de autorización mediante roles, perfiles y políticas de acceso contextual, incorporando mecanismos de control de navegación, acceso a páginas y disponibilidad de acciones."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Control contextual de acceso administrativo mediante perfiles privilegiados y excepciones de entorno local."
       }
     ]
   },
@@ -1879,7 +2245,10 @@
         "context": "professional-recent",
         "experienceId": "global-conexus-tech-lead",
         "projectId": "atlanticus",
-        "description": "Impulso y dirección técnica de una iniciativa de arquitectura y desarrollo de componentes reutilizables, participando directamente en su diseño, implementación y definición de criterios técnicos."
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Liderazgo del diseño arquitectónico y desarrollo directo de los fundamentos, contratos y flujos internos necesarios para materializar los lineamientos funcionales de evolución del ecosistema operacional."
       },
       {
         "context": "professional-recent",
@@ -2147,6 +2516,146 @@
           "gunicorn"
         ],
         "description": "Diseño e implementación de workflows diferenciados para la construcción y distribución de soluciones backend y web, incorporando paquetes versionados, dependencias bloqueadas, manifiestos, recursos de ejecución, preservación selectiva de configuraciones y mecanismos de reconstrucción y actualización de distribuciones."
+      }
+    ]
+  },
+  {
+    "id": "domain-lifecycle-modeling",
+    "name": "Modelado de dominios y ciclos de vida",
+    "description": "Diseño de modelos funcionales que representan entidades, relaciones, estados, transiciones, reglas de comportamiento y ciclos de vida, preservando la semántica del dominio y diferenciando responsabilidades funcionales y técnicas.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "operational-calendar",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Modelado del dominio temporal operacional mediante entidades, reglas y relaciones que representan días, turnos e intervalos independientemente de las referencias del calendario civil."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Modelado de entradas, disponibilidad, evaluación, estados y resultados."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Modelado multidimensional de condición física, episodios, ocurrencias, incertidumbre, gestión humana, criticidad, prioridades, asignaciones y atención."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Modelado del ciclo de edición, borrador, validación, verificación, publicación y proyección."
+      }
+    ]
+  },
+  {
+    "id": "job-execution-coordination",
+    "name": "Coordinación de ejecuciones y autoridad entre instancias",
+    "description": "Diseño de mecanismos de coordinación de procesos ejecutados por múltiples instancias, incorporando propiedad temporal, comprobación de autoridad, exclusión de operaciones concurrentes, sucesión controlada y finalización cooperativa bajo restricciones de infraestructura.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "coordinated-job-runtime",
+        "technologyIds": [
+          "python",
+          "linux",
+          "windows",
+          "json"
+        ],
+        "description": "Coordinación mediante leases renovables, generaciones persistentes, fencing, sucesión y finalización cooperativa."
+      }
+    ]
+  },
+  {
+    "id": "state-consistency-reconciliation",
+    "name": "Gestión de consistencia y reconciliación de estado",
+    "description": "Diseño de mecanismos para mantener y reconciliar estados relacionados entre componentes, procesos y representaciones persistidas, incorporando referencias autoritativas, comprobaciones de vigencia, confirmaciones de progreso, detección de conflictos y recuperación ante operaciones parcialmente completadas.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "operational-data",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Diseño de mecanismos de reconciliación entre información adquirida, revisiones de origen, representaciones materializadas y referencias de progreso, incorporando estrategias de recuperación controlada ante modificaciones, retrasos e interrupciones del procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Reconciliación de resultados persistidos, progreso y confirmaciones de entrega."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "alarm-engine",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Reconciliación de estado persistido, configuración efectiva, gestión y proyecciones preservando referencias causales y temporales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json",
+          "azure-blob-storage",
+          "cosmos-db"
+        ],
+        "description": "Concurrencia optimista, conflictos, vigencia y reconciliación de estados."
+      }
+    ]
+  },
+  {
+    "id": "dependency-modeling-resolution",
+    "name": "Modelado y resolución de dependencias",
+    "description": "Diseño de mecanismos para representar, interpretar y resolver relaciones de dependencia entre componentes, configuraciones, datos y resultados funcionales, considerando referencias, compatibilidad, orden de procesamiento, vigencia e impacto de modificaciones.",
+    "domain": "architecture",
+    "applications": [
+      {
+        "context": "professional-recent",
+        "projectId": "atlanticus",
+        "technologyIds": [
+          "python",
+          "uv",
+          "sqlite"
+        ],
+        "description": "Diseño de mecanismos de representación y análisis de dependencias entre componentes de software, considerando versionamiento, impacto de modificaciones, propagación de cambios y selección de dependencias para composiciones funcionales."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "kpi-engine",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Representación y resolución de dependencias declarativas entre indicadores base y derivados."
+      },
+      {
+        "context": "professional-recent",
+        "projectId": "configuration-manager",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Dependencias revisionadas y determinación de vigencia de proyecciones."
       }
     ]
   }

@@ -4,39 +4,31 @@
     "name": "Atlanticus",
     "type": "professional",
     "developmentStatus": "in-development",
-    "summary": "Diseño y desarrollo de una arquitectura modular orientada a la construcción, reutilización y evolución de soluciones de software independientes, mediante fundamentos compartidos, contratos explícitos y mecanismos de composición funcional. La arquitectura incorpora capacidades de procesamiento de datos, ejecución coordinada, gestión de configuración, validación técnica, versionamiento de dependencias y generación de distribuciones backend y web preparadas para su integración operacional.",
+    "summary": "Diseño y desarrollo de una arquitectura modular para transformar el ecosistema de aplicaciones industriales mediante fundamentos compartidos, contratos explícitos y composiciones reproducibles. La arquitectura facilita reutilizar componentes de procesamiento de datos, ejecución coordinada y gestión de configuraciones, preservando la autonomía de los núcleos funcionales consumidores.",
     "problem": "La evolución de distintas herramientas operacionales generaba duplicación de responsabilidades, dispersión de implementaciones y dificultades para reutilizar capacidades comunes entre soluciones con necesidades funcionales diferentes. El crecimiento de estas herramientas requería establecer fundamentos arquitectónicos compartidos que permitieran reducir el acoplamiento, gestionar dependencias y facilitar la construcción, validación y evolución independiente de nuevas soluciones.",
     "solution": "Construcción de fundamentos arquitectónicos reutilizables, organizados mediante componentes con responsabilidades delimitadas, contratos explícitos y mecanismos de composición adaptados a diferentes contextos funcionales. Incorporación de workflows para gestionar dependencias, validar componentes, construir artefactos y generar proyectos consumidores independientes, preservando la autonomía de sus núcleos funcionales. Definición de estrategias diferenciadas de evolución mediante actualización selectiva de dependencias, reconstrucción de composiciones y reemplazo controlado de distribuciones.",
     "decisions": [
-      "Separar responsabilidades mediante componentes modulares, evitando duplicación de funcionalidades comunes.",
-      "Definir contratos explícitos para interoperabilidad, composición y evolución independiente.",
-      "Extraer fundamentos técnicos reutilizables sin concentrar innecesariamente lógica funcional.",
-      "Construir composiciones funcionales reproducibles adaptadas a diferentes contextos.",
-      "Conservar núcleos funcionales y ciclos de evolución propios en aplicaciones consumidoras.",
-      "Gestionar versiones y dependencias explícitas mediante monorepositorios organizados con uv Workspaces.",
-      "Analizar impacto y planificar cascadas de versiones antes de aplicar cambios.",
-      "Diferenciar versiones declaradas, publicadas y seleccionadas.",
-      "Controlar integridad e identidad de publicaciones registradas.",
-      "Organizar comprobaciones por componentes y workspaces.",
-      "Separar comprobaciones de código, artefactos y ejecución.",
+      "Separar responsabilidades en componentes modulares y extraer fundamentos técnicos reutilizables.",
+      "Definir contratos explícitos para la interoperabilidad, composición y evolución independiente.",
+      "Construir composiciones reproducibles que preserven la autonomía de los núcleos consumidores.",
+      "Gestionar dependencias con uv Workspaces y distinguir versiones declaradas, publicadas y seleccionadas.",
+      "Analizar el impacto de los cambios y planificar las cascadas de versiones.",
+      "Verificar la identidad y la integridad de las publicaciones registradas.",
+      "Organizar por componente y workspace las comprobaciones de código, artefactos y ejecución.",
       "Preparar entornos de ejecución y simulación local.",
-      "Generar artefactos y proyectos consumidores reproducibles mediante paquetes wheel y dependencias explícitas.",
-      "Diferenciar distribución backend y web; conservar Flask y Dash considerando costes de separación frontend/backend e integración.",
-      "Separar distribución y configuración del consumidor.",
-      "Incorporar manifiestos y contratos de integración.",
-      "Reconstruir y reemplazar distribuciones de manera controlada ante cambios estructurales.",
-      "Actualizar selectivamente dependencias mediante paquetes verificables.",
-      "Priorizar entregas funcionales frente a automatizaciones estructurales generalizadas.",
-      "Centralizar la lógica de automatización en Python, separando puntos de entrada específicos de cada sistema operativo para facilitar construcción, validación, distribución y evolución."
+      "Generar paquetes wheel y composiciones reproducibles con manifiestos y contratos de integración.",
+      "Diferenciar la distribución backend y web, conservando Flask y Dash según los costes de separación e integración.",
+      "Actualizar dependencias selectivamente y reconstruir o reemplazar distribuciones de forma controlada ante cambios estructurales.",
+      "Compartir la lógica de automatización en Python y separar los puntos de entrada por sistema operativo, priorizando las entregas funcionales."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Iniciativa, diseño arquitectónico y desarrollo individual del núcleo inicial de Atlanticus como respuesta a las necesidades de reutilización y evolución del ecosistema de herramientas operacionales. Definición de fundamentos técnicos compartidos, contratos explícitos, responsabilidades y mecanismos de composición orientados a la construcción de soluciones funcionales reproducibles y adaptables a diferentes contextos. Desarrollo directo e integración de componentes con asistencia de herramientas de inteligencia artificial, revisión técnica de las implementaciones, experimentación y validación local. Transferencia de conocimiento y orientación técnica a otros desarrolladores para facilitar la incorporación de los componentes compartidos y acompañar sus contribuciones posteriores."
+        "description": "Responsabilidad sobre el diseño arquitectónico y desarrollo inicial de Atlanticus, a partir de los lineamientos funcionales establecidos para la evolución del ecosistema de aplicaciones operacionales. Definición de la arquitectura técnica, delimitación de responsabilidades, contratos, mecanismos de composición y flujos internos de procesamiento necesarios para materializar la transformación del ecosistema. Desarrollo directo de fundamentos y componentes reutilizables, experimentación, validación técnica y evolución de las implementaciones, utilizando herramientas de inteligencia artificial como apoyo al proceso de ingeniería. Liderazgo técnico, transferencia de conocimiento, orientación y acompañamiento a otros desarrolladores durante la construcción y adopción de los fundamentos arquitectónicos."
       },
       {
         "experienceId": "ntt-data-tech-lead-senior",
-        "description": "Continuidad del diseño arquitectónico y desarrollo directo de Atlanticus, evolucionando sus fundamentos compartidos hacia la construcción, validación y distribución de soluciones consumidoras independientes. Maduración de componentes reutilizables, revisión de decisiones arquitectónicas y tecnológicas, e integración de capacidades en aplicaciones con núcleos funcionales y ciclos de evolución propios. Preparación, validación y liberación de las primeras versiones funcionales desplegadas, coordinando su integración con equipos de plataforma y soporte, y adaptando las soluciones a las restricciones operacionales y de infraestructura existentes. Continuidad de la mentoría, transferencia de conocimiento y acompañamiento técnico a otros desarrolladores durante la adopción, implementación y evolución de los componentes compartidos."
+        "description": "Continuidad del liderazgo técnico, diseño arquitectónico y desarrollo directo de Atlanticus como fundamento de la transformación progresiva del ecosistema de aplicaciones operacionales. Evolución de sus componentes, contratos, flujos internos y mecanismos de composición, validación y distribución, incorporando nuevas capacidades y adaptando la arquitectura a las necesidades funcionales y restricciones de infraestructura. Integración de los fundamentos compartidos en aplicaciones consumidoras, preparación y liberación de versiones funcionales, y coordinación técnica con equipos de plataforma y soporte. Transferencia de conocimiento, orientación técnica y acompañamiento a otros desarrolladores durante la adopción y evolución de la arquitectura."
       }
     ],
     "technologyIds": [
@@ -64,7 +56,11 @@
       "windows-cmd",
       "windows",
       "linux",
-      "macos"
+      "macos",
+      "bootstrap",
+      "pandas",
+      "pyarrow",
+      "parquet"
     ],
     "outcomes": [
       {
@@ -74,27 +70,31 @@
         "description": "Materialización de composiciones backend y web distribuibles independientemente."
       },
       {
-        "description": "Incorporación de mecanismos de validación técnica y ejecución local."
+        "description": "Incorporación de mecanismos de validación técnica y ejecución local.",
+        "context": "Mecanismos observados en código, sin nueva ejecución de pruebas."
       },
       {
         "description": "Implementación de análisis de impacto, versionamiento y catalogación de dependencias."
       },
       {
-        "description": "Generación de proyectos consumidores con contratos de configuración e integración."
+        "description": "Generación de proyectos consumidores con contratos de configuración e integración.",
+        "context": "La generación de proyectos consumidores no acredita el despliegue automático."
       },
       {
-        "description": "Implementación de estrategias de reconstrucción y actualización selectiva de distribuciones."
+        "description": "Implementación de estrategias de reconstrucción y actualización selectiva de distribuciones.",
+        "context": "El uso operacional de cada estrategia no está confirmado."
       },
       {
         "description": "Liberación de primeras versiones funcionales desplegadas en entornos operacionales.",
-        "context": "Durante la etapa profesional en NTT DATA."
+        "context": "Liberaciones informadas por el propietario durante la etapa profesional en NTT DATA, sin atribución individual por módulo."
       },
       {
-        "description": "Adopción de componentes compartidos y participación de otros desarrolladores en su evolución."
+        "description": "Adopción de componentes compartidos y participación de otros desarrolladores en su evolución.",
+        "context": "Experiencia profesional declarada, sin medición cuantitativa de adopción."
       },
       {
         "description": "Implementación de workflows con lógica compartida y puntos de entrada específicos, orientados a generación y actualización desde Windows, Linux y macOS.",
-        "context": "Diseño orientado a la portabilidad de los procesos de ingeniería, sin implicar certificación de compatibilidad universal."
+        "context": "Diseño orientado a la portabilidad, sin una matriz de pruebas que acredite compatibilidad universal."
       }
     ]
   },
@@ -175,34 +175,70 @@
     "name": "KPI Engine",
     "type": "professional",
     "developmentStatus": "in-development",
-    "summary": "Diseño y construcción de un motor configurable de indicadores operacionales, orientado a consolidar solicitudes de información, ejecutar funciones de cálculo parametrizables y proporcionar resultados tipados con estados explícitos de disponibilidad y error.",
-    "problem": "La evaluación de múltiples indicadores operacionales requiere combinar fuentes de información comunes con reglas de cálculo específicas. La implementación independiente de cada indicador dificulta la reutilización de datos, la consistencia de los resultados y el tratamiento diferenciado de información ausente o errores de procesamiento.",
-    "solution": "Construcción de un motor que consolida las necesidades de información de los indicadores, distribuye los datos requeridos hacia funciones de evaluación parametrizables y genera resultados mediante contratos comunes. La solución contempla valores numéricos, textuales, booleanos y estructuras JSON, junto con estados explícitos de evaluación, mecanismos de persistencia histórica y distribución selectiva de resultados hacia las aplicaciones consumidoras.",
+    "summary": "Diseño y desarrollo de un motor modular de evaluación de indicadores operacionales, basado en contratos explícitos, catálogos extensibles y resolutores especializados. Integra información heterogénea y señales de disponibilidad, compone indicadores derivados y gestiona referencias temporales, conservación histórica y distribución de resultados hacia aplicaciones consumidoras independientes.",
+    "problem": "La evaluación de indicadores operacionales requiere combinar información de distintas fuentes, interpretar períodos y condiciones de disponibilidad, gestionar resultados parciales y mantener representaciones consistentes para diferentes necesidades de consumo. Concentrar estas responsabilidades en implementaciones funcionales aisladas dificulta reutilizar mecanismos comunes y evolucionar los cálculos independientemente de la adquisición, persistencia y distribución.",
+    "solution": "Separación del motor de evaluación respecto de las reglas funcionales consumidoras mediante especificaciones declarativas, resolutores especializados y contratos de resultados. Organización del procesamiento en componentes de evaluación, conservación, preparación de registros y distribución, con progreso confirmado, reprocesamiento controlado, muestreo temporal y checkpoints por destinatario. Reutilización de fundamentos de Atlanticus, Operational Data y Operational Calendar sin duplicar sus responsabilidades.",
     "decisions": [
-      "Separar la adquisición de información de la lógica específica de evaluación de cada indicador.",
-      "Consolidar las solicitudes de datos comunes antes de distribuir las entradas requeridas por las funciones de cálculo.",
-      "Favorecer funciones de evaluación reutilizables y parametrizables mediante composición y configuración.",
-      "Definir contratos de resultados capaces de representar valores de distintos tipos sin restringir todos los indicadores a resultados numéricos.",
-      "Diferenciar los estados de evaluación satisfactoria, información ausente y error de procesamiento, evitando interpretar la ausencia de datos como un valor cero.",
-      "Separar la evaluación de indicadores de su persistencia, distribución y representación en las interfaces web."
+      "Separar evaluación genérica y especialización funcional mediante catálogos explícitos y resolutores.",
+      "Declarar entradas heterogéneas, ventanas y disponibilidad mediante contratos validados.",
+      "Consolidar la planificación de las entradas requeridas por los indicadores antes de la evaluación.",
+      "Componer indicadores derivados con dependencias explícitas y referencias temporales compatibles.",
+      "Diferenciar valores escalares, resultados estructurados, presentación y estados de evaluación.",
+      "Modelar tiempo de información, evaluación y progreso confirmado como referencias distintas.",
+      "Reutilizar calendarios operacionales y distinguir disponibilidad, ausencia y validez funcional.",
+      "Separar frecuencia de evaluación y resolución histórica mediante muestreo determinista de intervalos cerrados.",
+      "Preservar discontinuidades y validar cobertura temporal sin fabricar observaciones.",
+      "Confirmar progreso después de persistir lotes, detectar conflictos y permitir reemplazo controlado del resultado actual.",
+      "Diferenciar conservación histórica, representación móvil y distribución de resultados actuales.",
+      "Preparar registros consumidores y distribuir resultados mediante revisiones y checkpoints independientes por destinatario.",
+      "Coordinar retención de evaluaciones con progreso de las representaciones dependientes."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño arquitectónico y construcción del núcleo configurable del motor de indicadores, incluyendo la planificación de entradas, los contratos de evaluación y resultados, la composición de funciones de cálculo y los mecanismos de distribución de información. Implementación asistida por IA, revisión técnica e integración de componentes, en colaboración con el equipo responsable de los cálculos operacionales específicos."
+        "description": "Diseño arquitectónico y desarrollo inicial de un motor extensible de evaluación de indicadores operacionales, incluyendo contratos de cálculo, catálogos declarativos, planificación de información de entrada, resolutores especializados y mecanismos de composición de resultados. Definición y desarrollo de estructuras reutilizables para representar indicadores, dependencias, resultados y estados técnicos de evaluación, incorporando mecanismos de procesamiento incremental y persistencia de información."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del diseño arquitectónico y desarrollo directo de KPI Engine, enriqueciendo los mecanismos de evaluación, interpretación temporal, disponibilidad de información, persistencia, materialización histórica y distribución selectiva de resultados. Integración progresiva de sus capacidades en aplicaciones consumidoras, revisión de implementaciones, validación técnica y acompañamiento a otros desarrolladores durante la evolución del motor."
       }
     ],
     "technologyIds": [
       "python",
-      "json"
+      "json",
+      "pandas",
+      "pyarrow",
+      "parquet",
+      "cosmos-db"
     ],
     "outcomes": [
       {
-        "description": "Desarrollo de un núcleo configurable que permite integrar funciones de cálculo mediante contratos comunes y mecanismos compartidos de adquisición y distribución de información."
+        "description": "Motor reutilizable con evaluación y especialización funcional diferenciadas."
       },
       {
-        "description": "Incorporación de resultados tipados y estados explícitos de disponibilidad y error para diferenciar las condiciones de evaluación de los indicadores.",
-        "context": "La cobertura funcional, el rendimiento y el estado de adopción operacional no han sido verificados de manera independiente."
+        "description": "Composición de indicadores base y derivados.",
+        "context": "Composición observada en código consumidor en evolución."
+      },
+      {
+        "description": "Contratos para valores escalares, resultados estructurados y estados de evaluación."
+      },
+      {
+        "description": "Disponibilidad, ausencia y referencias temporales explícitas."
+      },
+      {
+        "description": "Progreso confirmado, detección de conflictos y reprocesamiento controlado del resultado actual.",
+        "context": "El reemplazo controlado del resultado actual no implica reprocesamiento histórico general."
+      },
+      {
+        "description": "Conservación histórica con muestreo determinista de intervalos cerrados.",
+        "context": "El muestreo preserva discontinuidades sin fabricar observaciones."
+      },
+      {
+        "description": "Distribución selectiva por consumidor con revisiones y checkpoints independientes.",
+        "context": "La distribución selectiva no garantiza la republicación de reemplazos con el mismo watermark ni acredita validación productiva independiente."
+      },
+      {
+        "description": "Separación de la retención de evaluaciones y el progreso de las representaciones dependientes."
       }
     ],
     "parentProjectId": "atlanticus",
@@ -215,34 +251,69 @@
     "name": "Alarm Engine",
     "type": "professional",
     "developmentStatus": "in-development",
-    "summary": "Diseño y construcción de un motor configurable de alarmas industriales que integra evaluación de condiciones, gestión de episodios, persistencia histórica, priorización, escalamiento y tratamiento explícito de fallos en la información requerida para su evaluación.",
-    "problem": "La gestión de alarmas operacionales requiere representar condiciones que evolucionan en el tiempo, considerando su criticidad, las intervenciones realizadas y la disponibilidad de información. Una representación exclusivamente binaria resulta insuficiente para distinguir la detección de una condición, su gestión operacional, su resolución y los errores técnicos que impiden evaluarla correctamente.",
-    "solution": "Construcción de un motor basado en evaluadores parametrizables que operan sobre datos de entrada y consolidan los resultados de evaluación en episodios de alarma. La solución contempla mecanismos de persistencia histórica, registro de intervenciones, priorización, escalamiento y distribución selectiva hacia aplicaciones consumidoras.\n\nEl tratamiento de errores incorpora mecanismos de retención técnica temporal que permiten mantener una alarma activa mientras se recupera la información necesaria para evaluarla. Cuando esta condición excede los límites establecidos, el cierre técnico se diferencia de la resolución efectiva de la condición operacional.",
+    "summary": "Diseño y desarrollo de un motor extensible de alarmas operacionales orientado a la supervisión de procesos industriales, con evaluación de condiciones, modelado de episodios y ocurrencias, gestión de incertidumbre técnica, intervención humana, priorización y planificación de atención. Integra persistencia y recuperación de estado, trazabilidad histórica y distribución de proyecciones hacia herramientas consumidoras mediante contratos reutilizables.",
+    "problem": "La supervisión operacional requiere distinguir condiciones físicas de incertidumbre técnica, correlacionar situaciones simultáneas, incorporar decisiones humanas sin confundirlas con la normalización y administrar atención limitada en distintas herramientas. Implementar estas responsabilidades de manera aislada dificulta mantener continuidad, coherencia semántica y trazabilidad.",
+    "solution": "Separación de evaluadores especializados y núcleo de dominio mediante contratos explícitos y entradas declarativas. Resolución de ciclos de vida, efectos humanos, competencia y asignaciones como dimensiones independientes. Proyecciones por herramienta con selección contextual y rotación bajo restricciones, respaldadas por persistencia durable, materialización histórica y distribución incremental con confirmaciones independientes.",
     "decisions": [
-      "Separar la adquisición de información de los evaluadores responsables de determinar las condiciones de alarma.",
-      "Utilizar evaluadores parametrizables que permitan incorporar diferentes reglas operacionales sin modificar el núcleo del motor.",
-      "Representar las alarmas mediante episodios e información histórica, en lugar de limitar su comportamiento a un estado binario.",
-      "Diferenciar la gestión e intervención sobre una alarma de la resolución efectiva de la condición operacional.",
-      "Incorporar criterios configurables de priorización, escalamiento y distribución de alarmas según las necesidades de las aplicaciones consumidoras.",
-      "Contemplar mecanismos de retención técnica temporal ante fallos de información, diferenciando el cierre por causas técnicas de la resolución operacional.",
-      "Separar la evaluación, la persistencia histórica y la presentación de alarmas para facilitar la evolución de sus responsabilidades."
+      "Separar reglas consumidoras y motor genérico mediante contratos de evaluación y planes de entradas.",
+      "Diferenciar condición física, ausencia e incertidumbre técnica; centralizar aislamiento de excepciones.",
+      "Correlacionar ocurrencias en episodios y distinguir causas de cierre.",
+      "Distinguir las identidades de episodios, ocurrencias y registros de gestión humana.",
+      "Preservar continuidad ante incertidumbre transitoria y representar incidentes iniciales por separado.",
+      "Incorporar intervenciones humanas originadas también en herramientas consumidoras, con trazabilidad independiente de la condición física.",
+      "Diferenciar desactivación, aprobación, expiración y reaparición como efectos del ciclo de vida.",
+      "Conservar referencias temporales efectivas y trazabilidad causal de transiciones.",
+      "Separar competencia por prioridad, criticidad, asignación y visibilidad.",
+      "Reconciliar destinos y escalamiento mediante políticas temporales.",
+      "Separar inventario, conjunto de atención y posiciones visibles; aplicar rotaciones especializadas con memoria.",
+      "Recuperar estado operacional validando journal, configuración efectiva y snapshots.",
+      "Confirmar consumo de entradas humanas después de persistir sus efectos.",
+      "Desacoplar proyección, conservación histórica y distribución con progreso independiente."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño arquitectónico y construcción del núcleo configurable del motor de alarmas, incluyendo los contratos de evaluación, la gestión de episodios, los mecanismos de persistencia y los criterios de tratamiento de errores. Participación directa en la implementación asistida por IA, revisión técnica e integración de componentes, en colaboración con el equipo responsable de las reglas operacionales específicas."
+        "description": "Diseño arquitectónico y desarrollo inicial de un motor extensible de evaluación de condiciones operacionales, incluyendo la definición de contratos, evaluadores especializados, tolerancias temporales y mecanismos de representación del ciclo de vida de alarmas. Definición de criterios para diferenciar condiciones operacionales de estados de incertidumbre técnica, preservando la semántica funcional y la continuidad de la información durante el procesamiento."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Evolución arquitectónica y desarrollo directo de Alarm Engine, incorporando mecanismos de gestión del ciclo de vida de alarmas, intervenciones humanas, trazabilidad, priorización, arbitraje, asignación contextual y planificación de atención. Desarrollo de mecanismos de persistencia, recuperación, reconciliación de estados y generación de representaciones especializadas para aplicaciones consumidoras. Integración funcional, revisión de implementaciones, identificación y comunicación de riesgos técnicos y acompañamiento a otros desarrolladores durante la evolución del motor."
       }
     ],
     "technologyIds": [
-      "python"
+      "python",
+      "json",
+      "pandas",
+      "pyarrow",
+      "parquet"
     ],
     "outcomes": [
       {
-        "description": "Desarrollo de un núcleo configurable para evaluar condiciones operacionales y representar su evolución mediante episodios, intervenciones e información histórica."
+        "description": "Motor extensible con contratos de evaluación reutilizables.",
+        "context": "Contratos observados en código consumidor en evolución, sin dependencia obligatoria de KPI Engine ni validación productiva independiente."
       },
       {
-        "description": "Incorporación de mecanismos diferenciados para el tratamiento de errores de evaluación, la retención técnica temporal y el cierre por causas técnicas.",
-        "context": "Las garantías de recuperación, la cobertura funcional y el comportamiento en producción no han sido verificados de manera independiente."
+        "description": "Ciclo de vida multidimensional de episodios y ocurrencias con trazabilidad causal."
+      },
+      {
+        "description": "Continuidad de la información ante incertidumbre técnica transitoria.",
+        "context": "La incertidumbre técnica se conserva como estado diferenciado de una condición inactiva."
+      },
+      {
+        "description": "Gestión humana trazable con intervenciones originadas también en herramientas consumidoras."
+      },
+      {
+        "description": "Arbitraje de condiciones simultáneas y diferenciación de prioridad y criticidad."
+      },
+      {
+        "description": "Asignación temporal de atención por destino mediante políticas de reconciliación y escalamiento."
+      },
+      {
+        "description": "Proyecciones con capacidad limitada, rotación y memoria recuperable."
+      },
+      {
+        "description": "Persistencia, recuperación e historial con confirmaciones independientes.",
+        "context": "Purge se limita a la estructura. El consumo de intervenciones se confirma después de persistir sus efectos."
       }
     ],
     "parentProjectId": "atlanticus",
@@ -255,36 +326,71 @@
     "name": "Configuration Manager",
     "type": "professional",
     "developmentStatus": "implemented",
-    "summary": "Diseño y desarrollo de un sistema de gestión versionada de configuraciones, orientado a conservar el historial de cambios, detectar divergencias entre ambientes y recuperar versiones anteriores mediante mecanismos explícitos de publicación.",
+    "summary": "Plataforma web modular para administrar configuraciones operacionales mediante edición especializada, validación revisionada, publicación controlada y proyecciones de consumo, reutilizada en diferentes aplicaciones.",
     "problem": "La evolución de configuraciones utilizadas por diferentes aplicaciones y ambientes requiere conservar versiones, identificar modificaciones y recuperar estados anteriores sin perder el historial de publicaciones ni sobrescribir cambios concurrentes inadvertidamente.",
-    "solution": "Implementación de un mecanismo de gestión de configuraciones basado en snapshots JSON completos, identificación de contenido mediante hashes SHA-256 y almacenamiento versionado. La solución utiliza un manifiesto autoritativo en almacenamiento de objetos y una proyección operacional en Azure Cosmos DB, diferenciando la publicación de configuraciones de la actualización de sus representaciones consumidoras.",
+    "solution": "Diseño y desarrollo de una plataforma administrativa extensible que separa los mecanismos transversales de gestión de configuraciones de las reglas particulares de cada dominio. Integra espacios de trabajo individuales, edición estructurada, validación vinculada al contenido, concurrencia optimista, releases verificadas, historial y proyecciones dependientes de múltiples fuentes. Sus composiciones especializadas incorporan administración de identidades, perfiles y navegación, reconciliación de representaciones operacionales y superficies administrativas adicionales, mediante contratos reutilizables y adaptadores locales y Azure.",
     "decisions": [
-      "Representar cada versión mediante un snapshot completo de la configuración.",
-      "Identificar el contenido mediante hashes SHA-256 para facilitar su identificación y comparación.",
-      "Mantener una fuente autoritativa de versiones separada de las proyecciones operacionales.",
-      "Utilizar ETags para implementar mecanismos de concurrencia optimista.",
-      "Recuperar configuraciones históricas mediante nuevas publicaciones, conservando el historial existente.",
-      "Incorporar borradores locales y validaciones previas a la publicación."
+      "Separar fundamentos web, capacidades reutilizables y composiciones concretas.",
+      "Diferenciar módulos revisionados de entradas administrativas con ciclos propios.",
+      "Reutilizar el workflow administrativo y permitir editores especializados.",
+      "Separar cambios del editor, workspace, fuente oficial y proyección.",
+      "Vincular validación y verificación a revisiones de contenido y referencias de origen.",
+      "Detectar conflictos concurrentes y ofrecer reconciliación explícita sin imponer merge automático.",
+      "Publicar mediante releases verificadas y promoción condicionada del manifest.",
+      "Reconciliar resultados ambiguos de operaciones remotas mediante observación del estado oficial.",
+      "Identificar proyecciones mediante releases principales y dependencias revisionadas.",
+      "Separar identidad administrada, pertenencia y representación operacional, reconociendo publicaciones pendientes.",
+      "Reutilizar callbacks en composiciones administrativas especializadas.",
+      "Recuperar configuraciones históricas como borradores nuevos.",
+      "Distinguir perfiles y reglas de acceso contextual en las composiciones administrativas.",
+      "Aislar particularidades de infraestructura mediante contratos y adaptadores."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño arquitectónico e implementación del núcleo de gestión versionada de configuraciones, incluyendo los contratos de información, mecanismos de identificación de contenido, publicación, recuperación histórica y actualización de proyecciones operacionales."
+        "description": "Diseño arquitectónico y desarrollo inicial de una plataforma modular de administración de configuraciones operacionales, incluyendo contratos reutilizables, espacios de trabajo individuales, identificación de revisiones, validación de configuraciones y mecanismos de concurrencia optimista. Diseño e implementación de flujos de publicación controlada, gestión de versiones históricas y generación de representaciones destinadas a aplicaciones y procesos consumidores."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del diseño arquitectónico y desarrollo Full Stack de Configuration Manager, enriqueciendo los fundamentos de composición de interfaces, edición especializada, validación, publicación y reconciliación de configuraciones operacionales. Integración progresiva de capacidades administrativas en las aplicaciones del ecosistema ADA y ADA Nexus, junto con la revisión técnica y el acompañamiento a otros desarrolladores durante su adopción."
       }
     ],
     "technologyIds": [
       "python",
       "json",
       "azure-blob-storage",
-      "cosmos-db"
+      "cosmos-db",
+      "dash",
+      "css",
+      "bootstrap"
     ],
     "outcomes": [
       {
-        "description": "Implementación de mecanismos de gestión versionada de configuraciones con historial recuperable y proyecciones operacionales reconstruibles."
+        "description": "Composición administrativa reutilizada en superficies diferenciadas de ADA y ADA Nexus."
       },
       {
-        "description": "Incorporación de mecanismos de concurrencia optimista y validación de configuraciones antes de su publicación.",
-        "context": "La comparación visual de diferencias no forma parte de las funcionalidades implementadas. No se atribuyen garantías de transacción distribuida ni inmutabilidad física del almacenamiento."
+        "description": "Editores especializados que reutilizan el flujo de administración."
+      },
+      {
+        "description": "Espacios de trabajo individuales y revisiones diferenciadas de la fuente oficial."
+      },
+      {
+        "description": "Validación vinculada al contenido y a referencias de origen."
+      },
+      {
+        "description": "Detección de conflictos concurrentes y reconciliación explícita.",
+        "context": "La reconciliación requiere resolución explícita y no implica merge automático."
+      },
+      {
+        "description": "Publicación verificada mediante releases y promoción condicionada del manifiesto.",
+        "context": "La verificación de publicación no acredita atomicidad distribuida ni certificación productiva."
+      },
+      {
+        "description": "Vigencia de proyecciones determinada a partir de releases y dependencias revisionadas."
+      },
+      {
+        "description": "Administración de identidades y reconciliación de representaciones operacionales.",
+        "context": "El acceso depende del perfil y el contexto. El propietario informó excepciones locales en desarrollo y pruebas. La aplicación de estas reglas en el backend no está verificada de forma general."
       }
     ],
     "parentProjectId": "atlanticus"
@@ -316,7 +422,7 @@
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño y evolución de mecanismos de adquisición y materialización de información industrial, incluyendo planificación de solicitudes, procesamiento concurrente, consolidación temporal, selección de información SQL y recuperación controlada de datos. Evolución de mecanismos de almacenamiento y materialización previamente utilizados por el equipo. Diseño e implementación del consumidor de mensajes y archivos y diagnóstico de alternativas de conectividad y transporte dentro de las restricciones de la red corporativa."
+        "description": "Diseño, desarrollo y evolución de mecanismos de adquisición y materialización de información industrial, incluyendo planificación de solicitudes, procesamiento concurrente, consolidación temporal, selección de información SQL y recuperación controlada de datos. Evolución de mecanismos de almacenamiento y materialización previamente utilizados por el equipo, incorporando fundamentos reutilizables y mecanismos de gestión de disponibilidad, consistencia y reprocesamiento de información. Diseño e implementación del consumidor de mensajes y archivos, junto con el diagnóstico de alternativas de conectividad y transporte dentro de las restricciones de la red corporativa."
       }
     ],
     "technologyIds": [
@@ -327,14 +433,11 @@
       "sql-server",
       "parquet",
       "azure-data-lake",
-      "databricks",
-      "apache-spark",
       "pandas",
-      "numpy",
       "pyarrow",
-      "pyspark",
       "azure-service-bus",
-      "azure-blob-storage"
+      "azure-blob-storage",
+      "json"
     ],
     "outcomes": [
       {
@@ -362,24 +465,25 @@
   },
   {
     "id": "operational-calendar",
-    "name": "Calendario operacional",
+    "name": "Operational Calendar",
     "type": "professional",
     "developmentStatus": "implemented",
-    "summary": "Diseño y desarrollo de una librería reutilizable de calendario operacional para normalizar fechas, turnos y conversiones temporales entre aplicaciones y procesos industriales.",
-    "problem": "La interpretación de fechas y períodos operacionales puede diferir del calendario civil. Las conversiones entre zonas horarias, los cambios de hora y las reglas específicas de los turnos pueden generar inconsistencias cuando cada consumidor implementa independientemente su lógica temporal.",
-    "solution": "Construcción de una librería Python compartida que encapsula las reglas de calendario operacional mediante contratos de información, estructuras de datos y enumeraciones. La solución incorpora conversiones entre tiempo local y UTC, representación de períodos operacionales y normalización de información temporal procedente de diferentes fuentes.",
+    "summary": "Librería compartida de calendario operacional para representar días, turnos e intervalos, diferenciando referencias civiles y operacionales.",
+    "problem": "Los períodos operacionales no coinciden necesariamente con días civiles. Las conversiones y marcas temporales inconsistentes dificultan interpretar datos entre procesos.",
+    "solution": "Contratos tipados y operaciones explícitas de conversión entre referencias locales y UTC, normalización de marcas temporales y representación bidireccional de identificadores.",
     "decisions": [
-      "Centralizar las reglas temporales compartidas en una librería reutilizable.",
-      "Diferenciar explícitamente las fechas civiles de las fechas operacionales.",
-      "Representar conceptos temporales mediante estructuras de datos y enumeraciones.",
-      "Utilizar zoneinfo para las conversiones entre zonas horarias.",
-      "Normalizar la interpretación de timestamps incorrectamente etiquetados antes de realizar conversiones.",
-      "Incorporar transformaciones bidireccionales de identificadores temporales cuando corresponda."
+      "Separar el calendario civil del operacional.",
+      "Modelar días, turnos e intervalos operacionales.",
+      "Definir contratos tipados y enumeraciones.",
+      "Convertir de forma independiente los extremos locales de cada intervalo.",
+      "Normalizar las marcas temporales incorrectamente etiquetadas.",
+      "Representar identificadores mediante conversiones bidireccionales.",
+      "Reutilizar la semántica temporal entre consumidores."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño y desarrollo de una librería compartida de calendario operacional, incluyendo la definición de contratos temporales, representación de períodos y turnos, conversiones entre zonas horarias y normalización de información utilizada por aplicaciones y procesos industriales."
+        "description": "Diseño y desarrollo de una librería compartida de calendario operacional, incluyendo la definición de contratos temporales, representación de días, turnos e intervalos operacionales, conversiones entre zonas horarias y normalización de referencias temporales. Desarrollo de fundamentos reutilizables para preservar una interpretación consistente de la temporalidad operacional entre procesos de adquisición, procesamiento y evaluación de información industrial."
       }
     ],
     "technologyIds": [
@@ -387,11 +491,17 @@
     ],
     "outcomes": [
       {
-        "description": "Implementación de una librería reutilizable para representar y transformar información temporal según reglas operacionales compartidas."
+        "description": "Contratos temporales compartidos entre procesos."
       },
       {
-        "description": "Centralización de mecanismos de interpretación temporal utilizados por diferentes procesos y aplicaciones.",
-        "context": "La cobertura de pruebas frente a ambigüedades temporales y cambios de hora requiere corroboración adicional."
+        "description": "Representación consistente de días, turnos e intervalos."
+      },
+      {
+        "description": "Conversiones explícitas entre referencias locales y UTC.",
+        "context": "El propietario confirmó casos en America/Santiago y cambios de hora, sin cobertura exhaustiva de las transiciones de horario."
+      },
+      {
+        "description": "Normalización reutilizable de marcas temporales."
       }
     ],
     "parentProjectId": "operational-data",
@@ -402,37 +512,68 @@
   },
   {
     "id": "coordinated-job-runtime",
-    "name": "Ejecución coordinada de procesos",
+    "name": "Coordinated Job Runtime",
     "type": "professional",
     "developmentStatus": "implemented",
-    "summary": "Diseño de mecanismos de ejecución coordinada de procesos programados, orientados a mantener la continuidad del procesamiento, controlar la concurrencia y recuperar trabajo pendiente dentro de restricciones de infraestructura y duración.",
-    "problem": "Los procesos programados sujetos a límites de duración pueden presentar períodos sin procesamiento, interrupciones y dificultades para coordinar la transferencia de responsabilidades entre instancias sucesivas.",
-    "solution": "Diseño e implementación de mecanismos de ejecución iterativa que diferencian el ciclo lógico de procesamiento de la duración del proceso que lo ejecuta. La solución incorpora mecanismos de coordinación mediante leases, recuperación de trabajo pendiente y transferencia controlada de responsabilidades entre instancias.",
+    "summary": "Infraestructura reutilizable de ejecución coordinada de procesos backend, con control temporal, autoridad sobre estado compartido y mecanismos de continuidad entre instancias.",
+    "problem": "Los procesos backend sujetos a programación externa y límites temporales requieren coordinar instancias sucesivas, diferenciando la ejecución lógica de la autoridad para modificar el estado compartido.",
+    "solution": "Contratos explícitos para la definición del proceso, el contexto, las iteraciones, la recuperación, los recursos y el cierre ordenado. La coordinación utiliza programación en UTC, presupuestos monotónicos, leases renovables, generaciones persistentes de autoridad y fencing para mutaciones participantes. La sucesión y el cierre son cooperativos, con recuperación funcional delegada y observabilidad contextual.",
     "decisions": [
-      "Separar el ciclo lógico de procesamiento del ciclo de vida de las instancias ejecutoras.",
-      "Utilizar mecanismos de coordinación mediante leases.",
-      "Coordinar la transferencia de responsabilidades considerando la disponibilidad de una instancia sucesora.",
-      "Incorporar checkpoints y mecanismos de recuperación de trabajo pendiente.",
-      "Evaluar el comportamiento mediante simulaciones locales con Docker y restricciones de recursos y duración."
+      "Separar el ciclo lógico del proceso de la instancia que lo ejecuta.",
+      "Definir contratos explícitos de ejecución, iteración, recuperación, recursos y cierre.",
+      "Vincular la programación externa a la configuración del despliegue.",
+      "Usar referencias UTC para programar y relojes monotónicos para medir presupuestos.",
+      "Separar lease, generación persistente de autoridad y fencing de mutaciones.",
+      "Renovar la lease con independencia de las iteraciones funcionales.",
+      "Verificar la autoridad de la instancia en las mutaciones participantes.",
+      "Registrar explícitamente la intención de iniciar una instancia sucesora.",
+      "Separar la intención de la adquisición posterior de autoridad.",
+      "Delegar la recuperación funcional al proceso consumidor.",
+      "Aplicar cierre cooperativo y condicionar el drain.",
+      "Integrar observabilidad contextual, monitorización de recursos y simulación local."
     ],
     "contributions": [
       {
         "experienceId": "global-conexus-tech-lead",
-        "description": "Diseño y adaptación de mecanismos de ejecución coordinada de procesos programados, incluyendo estrategias de continuidad, coordinación entre instancias, recuperación de procesamiento y simulación local de restricciones operacionales."
+        "description": "Diseño arquitectónico y desarrollo inicial de infraestructura reutilizable para la ejecución coordinada de procesos backend bajo restricciones temporales y de infraestructura. Definición de contratos de ejecución, mecanismos de propiedad temporal, coordinación entre instancias, recuperación y separación de responsabilidades entre la infraestructura de ejecución y los procesos consumidores. Desarrollo directo, experimentación y validación técnica mediante mecanismos de simulación local."
+      },
+      {
+        "experienceId": "ntt-data-tech-lead-senior",
+        "description": "Continuidad del diseño arquitectónico y desarrollo directo de los mecanismos de ejecución coordinada, incorporando contratos de autoridad, restricciones temporales, sucesión entre instancias, finalización cooperativa y observabilidad contextual. Evolución de los fundamentos de continuidad operacional e integración progresiva de la infraestructura de ejecución en procesos backend consumidores."
       }
     ],
     "technologyIds": [
       "python",
       "docker",
-      "linux"
+      "linux",
+      "windows",
+      "json"
     ],
     "outcomes": [
       {
-        "description": "Desarrollo de mecanismos de coordinación y continuidad para procesos programados sujetos a restricciones de duración."
+        "description": "Infraestructura transversal de coordinación reutilizable."
       },
       {
-        "description": "Construcción de mecanismos de simulación local para evaluar escenarios de ejecución y transferencia de responsabilidades.",
-        "context": "Las garantías de concurrencia y recuperación frente a fallos no han sido auditadas de manera independiente. La simulación local no representa una emulación completa de la infraestructura Azure."
+        "description": "Contratos explícitos para las etapas del ciclo de ejecución."
+      },
+      {
+        "description": "Presupuestos temporales vinculados a la programación externa."
+      },
+      {
+        "description": "Protocolo de adquisición, renovación y liberación con comprobaciones de autoridad.",
+        "context": "El fencing alcanza las mutaciones participantes y no establece exclusión universal sobre SMB."
+      },
+      {
+        "description": "Sucesión controlada con intención explícita y adquisición posterior de autoridad.",
+        "context": "La sucesión no garantiza ejecución exactamente una vez. El consumidor conserva la responsabilidad de la idempotencia y los checkpoints."
+      },
+      {
+        "description": "Recuperación funcional y cierre cooperativo.",
+        "context": "El cierre cooperativo no garantiza cancelación inmediata."
+      },
+      {
+        "description": "Telemetría de ejecuciones, iteraciones y recursos con simulación local.",
+        "context": "La simulación local cubre restricciones específicas y no emula Azure por completo."
       }
     ],
     "parentProjectId": "atlanticus"
