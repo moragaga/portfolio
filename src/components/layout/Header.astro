@@ -150,7 +150,6 @@ const { fullName, navigationLinks } = Astro.props;
     border-radius: 0.625rem;
     background: transparent;
     color: var(--color-text);
-    cursor: pointer;
   }
 
   .menu-toggle:hover,
@@ -199,10 +198,9 @@ const { fullName, navigationLinks } = Astro.props;
     text-decoration: none;
   }
 
-  a:hover,
-  a:focus-visible {
+  a:hover {
+    background: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
     color: var(--color-accent);
-    text-decoration: underline;
   }
 
   @media (width < 60rem) {

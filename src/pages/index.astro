@@ -2,6 +2,7 @@
 import Hero from '../components/portfolio/Hero.astro';
 import ProfessionalDiagram from '../components/portfolio/ProfessionalDiagram.astro';
 import ProfessionalHighlights from '../components/portfolio/ProfessionalHighlights.astro';
+import ProfessionalTrajectory from '../components/trajectory/ProfessionalTrajectory.astro';
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getExperienceDurationMonths, getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
@@ -14,8 +15,6 @@ const selection = resolveEditorialSelection(data, 'portfolio');
 const referenceMonth = YearMonthSchema.parse(new Date().toISOString().slice(0, 7));
 const totalMonths = getProfessionalExperienceMonths(data, referenceMonth);
 const years = Math.floor(totalMonths / 12);
-const months = totalMonths % 12;
-const duration = `${years} ${years === 1 ? 'año' : 'años'} y ${months} ${months === 1 ? 'mes' : 'meses'}`;
 
 const { profile, sections } = selection;
 const showProfile = sections.includes('profile');
@@ -82,37 +81,6 @@ const highlights = [
   )}
   {highlights.length > 0 && <ProfessionalHighlights highlights={highlights} />}
   {showExperience && (
-    <section id="trayectoria" class="container trajectory" tabindex="-1">
-      <h2>Experiencia profesional</h2>
-      <p>Experiencia acumulada: {duration}</p>
-      {currentEmployments.length > 0 && (
-        <section>
-          <h3>Experiencias laborales vigentes</h3>
-          {currentEmployments.map(({ position, company, projects }) => (
-            <article>
-              <h4>{position} en {company}</h4>
-              {projects.length > 0 && (
-                <section>
-                  <h5>Proyectos seleccionados</h5>
-                  <ul>
-                    {projects.map(({ name }) => <li>{name}</li>)}
-                  </ul>
-                </section>
-              )}
-            </article>
-          ))}
-        </section>
-      )}
-    </section>
+    <ProfessionalTrajectory totalExperienceMonths={totalMonths} entries={trajectoryEntries} />
   )}
 </BaseLayout>
-
-<style>
-  .trajectory {
-    padding-block: var(--space-section);
-  }
-
-  :where(section, article) > :where(section, article) {
-    margin-block-start: var(--space-medium);
-  }
-</style>

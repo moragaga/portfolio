@@ -24,10 +24,7 @@ const hasVisual = Astro.slots.has('visual');
 <style>
   .hero {
     padding-block: clamp(2.5rem, 2rem + 5vw, 5rem);
-    background:
-      radial-gradient(ellipse at 88% 10%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 58%),
-      radial-gradient(ellipse at 68% 100%, color-mix(in srgb, var(--color-focus) 4%, transparent), transparent 65%),
-      var(--color-background);
+    background-color: var(--color-background);
   }
 
   .hero:focus-visible {
@@ -46,9 +43,17 @@ const hasVisual = Astro.slots.has('visual');
     text-align: start;
   }
 
+  .hero-visual {
+    background: radial-gradient(
+      ellipse 48% 44% at 50% 46%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent),
+      transparent
+    );
+  }
+
   h1 {
     max-inline-size: 17ch;
-    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4.75rem);
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4.25rem);
     font-weight: 750;
     line-height: 1.06;
     letter-spacing: -0.045em;
@@ -71,7 +76,7 @@ const hasVisual = Astro.slots.has('visual');
   }
 
   .action {
-    display: inline-flex;
+    display: none;
     align-items: center;
     min-block-size: 2.75rem;
     max-inline-size: 100%;
@@ -84,15 +89,18 @@ const hasVisual = Astro.slots.has('visual');
     text-decoration: none;
   }
 
-  .action:hover,
-  .action:focus-visible {
-    text-decoration: underline;
+  .action:hover {
+    background: color-mix(in srgb, var(--color-accent) 72%, var(--color-text));
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 60rem), (min-width: 48rem) and (max-height: 30rem) and (orientation: landscape) {
     .has-visual {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       gap: var(--space-section);
+    }
+
+    .action {
+      display: inline-flex;
     }
   }
 
@@ -102,7 +110,6 @@ const hasVisual = Astro.slots.has('visual');
     }
 
     .has-visual {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       gap: clamp(1rem, 2vw, 2rem);
     }
 

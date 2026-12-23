@@ -1,0 +1,48 @@
+---
+import type { ComponentProps } from 'astro/types';
+import ExperienceEntry, { formatDuration } from './ExperienceEntry.astro';
+
+interface Props {
+  totalExperienceMonths: number;
+  entries: readonly Omit<ComponentProps<typeof ExperienceEntry>, 'initiallyOpen'>[];
+}
+
+const { totalExperienceMonths, entries } = Astro.props;
+const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current');
+---
+
+<section id="trayectoria" class="container trajectory" aria-labelledby="trajectory-title" tabindex="-1">
+  <header>
+    <h2 id="trajectory-title">Trayectoria profesional</h2>
+    <p>Experiencia laboral acumulada <strong>{formatDuration(totalExperienceMonths)}</strong></p>
+  </header>
+  {entries.length > 0 && (
+    <ol class="timeline" role="list">
+      {entries.map((entry, index) => (
+        <ExperienceEntry {...entry} initiallyOpen={index === firstCurrentIndex} />
+      ))}
+    </ol>
+  )}
+</section>
+
+<style>
+  .trajectory {
+    padding-block: var(--space-section);
+  }
+
+  header p {
+    color: var(--color-text-muted);
+  }
+
+  header strong {
+    color: var(--color-text);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-medium);
+    margin-block-start: clamp(var(--space-medium), 3vw, 2rem);
+    padding-inline-start: var(--space-medium);
+    list-style: none;
+  }
+</style>

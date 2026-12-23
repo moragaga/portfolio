@@ -1,0 +1,265 @@
+---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import type { Experience } from '../../contracts/experience/experience.ts';
+import type { Project } from '../../contracts/project/project.ts';
+
+interface Props extends Pick<Experience,
+  'id' | 'company' | 'position' | 'type' | 'status' | 'startDate' | 'endDate' | 'summary' | 'contributions'
+> {
+  durationMonths: number;
+  projects: readonly Pick<Project, 'id' | 'name'>[];
+  initiallyOpen: boolean;
+}
+
+export function formatDuration(totalMonths: number): string {
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const units = [
+    ...(years > 0 ? [`${years} ${years === 1 ? 'año' : 'años'}`] : []),
+    ...(months > 0 || years === 0 ? [`${months} ${months === 1 ? 'mes' : 'meses'}`] : []),
+  ];
+
+  return units.join(' y ');
+}
+
+const { id, company, position, type, status, startDate, endDate, summary, contributions,
+  durationMonths, projects, initiallyOpen } = Astro.props;
+const current = status === 'current';
+const dateFormatter = new Intl.DateTimeFormat('es', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function formatMonth(month: string): string {
+  return dateFormatter.format(new Date(`${month}-01T00:00:00Z`));
+}
+---
+
+<li class:list={['entry', { current }]}>
+  <details id={`trayectoria-${id}`} name="professional-trajectory" open={initiallyOpen}>
+    <summary>
+      <span class="identity">
+        <strong>{company}</strong>
+        <span>{position}</span>
+        {(current || type === 'internship') && (
+          <span class="labels">
+            {current && <span class="current-label">Vigente</span>}
+            {type === 'internship' && <span>Práctica profesional</span>}
+          </span>
+        )}
+      </span>
+      <span class="period">
+        <span>
+          <time datetime={startDate}>{formatMonth(startDate)}</time>
+          {current ? ' – Actualidad' : endDate && (
+            <> – <time datetime={endDate}>{formatMonth(endDate)}</time></>
+          )}
+        </span>
+        <span class="duration">{formatDuration(durationMonths)}</span>
+      </span>
+      <span class="chevron" aria-hidden="true">
+        <ChevronDown size={20} />
+      </span>
+    </summary>
+
+    <div class="content">
+      <div class="description">
+        <section>
+          <h3>Resumen profesional</h3>
+          <p>{summary}</p>
+        </section>
+        <section>
+          <h3>Contribuciones</h3>
+          <ul>
+            {contributions.map((contribution) => <li>{contribution}</li>)}
+          </ul>
+        </section>
+      </div>
+      {projects.length > 0 && (
+        <section class="related">
+          <h3>Proyectos relacionados</h3>
+          <ul class="projects" role="list">
+            {projects.map(({ name }) => <li>{name}</li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </details>
+</li>
+
+<style>
+  .entry {
+    --entry-border: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+    --entry-current: light-dark(#386b35, #a6da95);
+    --marker-size: 0.625rem;
+    --marker-offset: calc(var(--space-small) + 0.375rem);
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .entry::before,
+  .entry:not(:last-child)::after {
+    position: absolute;
+    inset-block-start: var(--marker-offset);
+    content: '';
+  }
+
+  .entry::before {
+    z-index: 1;
+    inset-inline-start: calc(-1 * var(--space-medium));
+    inline-size: var(--marker-size);
+    block-size: var(--marker-size);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background-color: var(--color-background);
+  }
+
+  .entry:not(:last-child)::after {
+    inset-inline-start: calc(var(--marker-size) / 2 - var(--space-medium));
+    inset-block-end: calc(-1 * (var(--space-medium) + var(--marker-offset)));
+    border-inline-start: 1px solid var(--entry-border);
+  }
+
+  .current::before {
+    border-color: var(--entry-current);
+    background-color: var(--entry-current);
+  }
+
+  details {
+    border: 1px solid var(--entry-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+  }
+
+  .current details {
+    border-color: color-mix(in srgb, var(--entry-current) 55%, var(--color-surface));
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'identity chevron' 'period chevron';
+    align-items: center;
+    gap: 0.5rem var(--space-small);
+    padding: var(--space-small) clamp(var(--space-small), 2vw, var(--space-medium));
+    border-radius: inherit;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    summary:hover {
+      background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+    }
+  }
+
+  .identity {
+    grid-area: identity;
+    display: grid;
+    gap: 0.25rem;
+    line-height: 1.35;
+  }
+
+  .identity strong {
+    font-size: var(--font-size-subheading);
+  }
+
+  .period,
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--space-small);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .period {
+    grid-area: period;
+  }
+
+  .duration {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .current-label {
+    color: var(--entry-current);
+    font-weight: 600;
+  }
+
+  .chevron {
+    grid-area: chevron;
+    display: grid;
+    color: var(--color-accent);
+  }
+
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .content {
+    padding: var(--space-medium) clamp(var(--space-small), 2vw, var(--space-medium));
+    border-block-start: 1px solid var(--entry-border);
+    color: var(--color-text-muted);
+  }
+
+  .content h3 {
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+
+  .description,
+  .projects {
+    display: grid;
+    gap: var(--space-medium);
+  }
+
+  .description {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .description li {
+    max-inline-size: var(--text-measure);
+  }
+
+  .description li + li {
+    margin-block-start: 0.375rem;
+  }
+
+  .related {
+    margin-block-start: var(--space-medium);
+    padding-block-start: var(--space-medium);
+    border-block-start: 1px solid var(--entry-border);
+  }
+
+  .projects {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-small);
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .projects li {
+    padding: 0.625rem var(--space-small);
+    border: 1px solid var(--entry-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  @media (min-width: 48rem) {
+    summary {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) auto;
+      grid-template-areas: 'period identity chevron';
+      column-gap: var(--space-medium);
+    }
+
+    .period {
+      display: grid;
+      align-self: stretch;
+      align-content: center;
+      padding-inline-end: var(--space-small);
+      border-inline-end: 1px solid var(--entry-border);
+    }
+  }
+</style>
