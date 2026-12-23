@@ -67,7 +67,7 @@ function formatMonth(month: string): string {
         </section>
         <section>
           <h3>Contribuciones</h3>
-          <ul>
+          <ul class="contributions">
             {contributions.map((contribution) => <li>{contribution}</li>)}
           </ul>
         </section>
@@ -123,8 +123,11 @@ function formatMonth(month: string): string {
   }
 
   details {
-    border: 1px solid var(--entry-border);
-    border-radius: 0.75rem;
+    --entry-border-width: 1px;
+    --entry-radius: 0.75rem;
+
+    border: var(--entry-border-width) solid var(--entry-border);
+    border-radius: var(--entry-radius);
     background-color: var(--color-surface);
   }
 
@@ -139,8 +142,13 @@ function formatMonth(month: string): string {
     align-items: center;
     gap: 0.5rem var(--space-small);
     padding: var(--space-small) clamp(var(--space-small), 2vw, var(--space-medium));
-    border-radius: inherit;
+    border-radius: calc(var(--entry-radius) - var(--entry-border-width));
     list-style: none;
+  }
+
+  details[open] summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
 
   summary::-webkit-details-marker {
@@ -208,22 +216,20 @@ function formatMonth(month: string): string {
     font-size: 1rem;
   }
 
-  .description,
-  .projects {
+  .description {
     display: grid;
     gap: var(--space-medium);
   }
 
-  .description {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  .contributions {
+    columns: 26rem 2;
+    column-gap: 2.5rem;
   }
 
-  .description li {
+  .contributions li {
     max-inline-size: var(--text-measure);
-  }
-
-  .description li + li {
-    margin-block-start: 0.375rem;
+    margin-block-end: 0.375rem;
+    break-inside: avoid;
   }
 
   .related {
@@ -233,18 +239,21 @@ function formatMonth(month: string): string {
   }
 
   .projects {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-small);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     padding-inline-start: 0;
     list-style: none;
   }
 
   .projects li {
-    padding: 0.625rem var(--space-small);
-    border: 1px solid var(--entry-border);
-    border-radius: 0.5rem;
-    background-color: var(--color-background);
+    max-inline-size: 100%;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid color-mix(in srgb, var(--color-text-muted) 15%, transparent);
+    border-radius: 0.375rem;
+    background-color: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
     color: var(--color-text);
+    font-size: 0.875rem;
   }
 
   @media (min-width: 48rem) {

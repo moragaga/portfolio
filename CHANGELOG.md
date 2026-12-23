@@ -37,12 +37,21 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación del cálculo de duración individual de experiencias y experiencia profesional acumulada con precisión mensual, considerando periodos superpuestos, fechas de referencia y exclusión de prácticas profesionales del acumulado.
 - Incorporación de la resolución de selecciones editoriales para los distintos productos profesionales, preservando el orden de las secciones y entidades seleccionadas a partir de una fuente de información compartida.
 - Incorporación de la integración del núcleo de información profesional con Astro, mediante la resolución editorial, el cálculo de experiencia acumulada y las consultas de relaciones profesionales durante la generación estática.
-- CV-003. Incorporación de la fundación visual del portfolio mediante tokens semánticos, estilos globales y un layout base, con una identidad inspirada en Catppuccin Macchiato y temas claro y oscuro. Incluye un encabezado adaptable que permanece visible durante el desplazamiento, navegación por anclas y persistencia de la preferencia de tema. Incorpora un Hero profesional, un diagrama interactivo, indicadores basados en la información profesional e iconografía Lucide. La composición se adapta a móviles, tablets y escritorios, incluidos los viewports horizontales de poca altura.
+- Incorporación de la fundación visual del portfolio mediante tokens semánticos, estilos globales y un layout base, con una identidad inspirada en Catppuccin Macchiato y temas claro y oscuro. Incluye un encabezado adaptable que permanece visible durante el desplazamiento, navegación por anclas y persistencia de la preferencia de tema. Incorpora un Hero profesional, un diagrama interactivo, indicadores basados en la información profesional e iconografía Lucide. La composición se adapta a móviles, tablets y escritorios, incluidos los viewports horizontales de poca altura.
+- Incorporación de la trayectoria profesional mediante una línea temporal interactiva, con períodos y duraciones calculados, identificación de experiencias vigentes, contribuciones profesionales y proyectos relacionados obtenidos de la información profesional.
 
 ### Changed
 
 - Simplificación del modelo temporal a precisión anual y mensual, eliminando la precisión diaria y sus validaciones asociadas.
 - Simplificación de las relaciones entre capacidades, experiencias y proyectos, utilizando las aplicaciones de capacidades como fuente única de dichas asociaciones.
+- Refinamiento del diagrama profesional mediante una retícula de puntos difuminada en ambos ejes, eliminación de los halos y ajuste del nodo Ingeniería.
+- Compactación del interlineado de los valores de los indicadores profesionales y alineación de sus descripciones al pie de cada fila.
+- Separación del resumen profesional en un bloque propio y distribución de las contribuciones en una o dos columnas según el espacio disponible.
+- Presentación de los proyectos relacionados mediante etiquetas compactas que se ajustan al ancho disponible.
+
+### Fixed
+
+- Corrección del fondo al pasar el cursor sobre los encabezados de experiencias para respetar las esquinas y mantener visible el borde en los estados abierto y cerrado.
 
 ### Security
 

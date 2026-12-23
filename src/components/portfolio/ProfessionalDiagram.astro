@@ -121,10 +121,21 @@ const selectedNode = nodes[selectedNodeId];
     place-items: center;
     min-block-size: 14rem;
     aspect-ratio: 5 / 4;
-    background:
-      radial-gradient(ellipse at center, color-mix(in srgb, var(--diagram-engineering) 16%, transparent), transparent 42%),
-      radial-gradient(circle, color-mix(in srgb, var(--color-focus) 15%, transparent) 0.7px, transparent 1px)
-        center / 1rem 1rem;
+    isolation: isolate;
+  }
+
+  .diagram::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-focus) 24%, transparent) 0.7px, transparent 1px)
+      center / 1rem 1rem;
+    mask-image:
+      linear-gradient(to right, transparent, #000 25%, #000 75%, transparent),
+      linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    mask-composite: intersect;
   }
 
   .connections {
@@ -218,7 +229,7 @@ const selectedNode = nodes[selectedNodeId];
   .node.engineering {
     block-size: 76%;
     border-color: var(--node-accent);
-    background: color-mix(in srgb, var(--color-surface) 83%, var(--node-accent));
+    background: color-mix(in srgb, var(--color-surface) 90%, var(--node-accent));
     font-weight: 750;
   }
 
@@ -233,6 +244,7 @@ const selectedNode = nodes[selectedNodeId];
 
   .detail {
     min-block-size: 3em;
+    margin-block-start: 0.75rem;
     margin-inline: auto;
     color: var(--color-text-muted);
     font-size: 0.875rem;
