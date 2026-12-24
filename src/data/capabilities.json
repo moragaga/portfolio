@@ -83,6 +83,16 @@
           "dash"
         ],
         "description": "Diseño de fundamentos genéricos en ADA Generic y composición específica mediante ADA Application para permitir la evolución independiente de las herramientas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Evolución del diseño modular y desarrollo de fundamentos reutilizables de ADA Generic y ADA Application, favoreciendo su mantenibilidad y consolidación."
       }
     ]
   },
@@ -156,6 +166,16 @@
           "json"
         ],
         "description": "Diseño de mecanismos de registro de herramientas a partir de sus configuraciones y administración de configuraciones de alarmas y destinos de distribución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Evolución de configuraciones de herramientas, componentes y subcomponentes para adaptar el consumo de indicadores y la integración de alarmas."
       }
     ]
   },
@@ -454,6 +474,24 @@
           "dash"
         ],
         "description": "Desarrollo de funcionalidades JavaScript integradas en fundamentos reutilizables de aplicaciones web, complementando los mecanismos de composición y comportamiento de interfaces proporcionados por la arquitectura Python y Dash."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "javascript"
+        ],
+        "description": "Desarrollo y evolución de funcionalidades interactivas para aplicaciones de visualización operacional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "javascript"
+        ],
+        "description": "Continuidad del desarrollo y evolución de funcionalidades interactivas para aplicaciones de visualización operacional."
       }
     ]
   },
@@ -668,6 +706,16 @@
           "json"
         ],
         "description": "Definición de contratos de configuración y consumo de información para la composición de herramientas operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "json"
+        ],
+        "description": "Evolución y validación de contratos de configuración y consumo de información para la composición de herramientas operacionales."
       }
     ]
   },
@@ -738,6 +786,28 @@
           "dash"
         ],
         "description": "Desarrollo de servicios backend de administración de configuraciones."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Desarrollo y evolución de componentes backend para adquisición, procesamiento y presentación de información operacional."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash"
+        ],
+        "description": "Continuidad del desarrollo y evolución de componentes backend para adquisición, procesamiento y presentación de información operacional."
       }
     ]
   },
@@ -813,6 +883,18 @@
           "css"
         ],
         "description": "Diseño de componentes reutilizables para representar procesos industriales y componer interfaces según la configuración de cada herramienta."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript",
+          "css"
+        ],
+        "description": "Diseño y evolución de componentes reutilizables para representar procesos industriales y componer interfaces configurables."
       }
     ]
   },
@@ -851,6 +933,16 @@
           "dash"
         ],
         "description": "Coordinación de filtros de contexto y actualización de indicadores y alarmas en interfaces operacionales."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash"
+        ],
+        "description": "Evolución de la coordinación de filtros de contexto y actualización de indicadores y alarmas en interfaces operacionales."
       }
     ]
   },
@@ -906,7 +998,9 @@
         "projectId": "ada-applications",
         "technologyIds": [
           "python",
-          "dash"
+          "dash",
+          "plotly",
+          "javascript"
         ],
         "description": "Continuidad del desarrollo directo y evolución de visualizaciones de información industrial en las herramientas ADA."
       }
@@ -964,6 +1058,17 @@
           "dash"
         ],
         "description": "Diseño de interfaces operacionales adaptables desde dispositivos móviles hasta videowalls."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "html",
+          "css",
+          "dash"
+        ],
+        "description": "Evolución de interfaces operacionales adaptables desde dispositivos móviles hasta videowalls."
       }
     ]
   },
@@ -1003,6 +1108,17 @@
           "dash"
         ],
         "description": "Implementación de mecanismos de actualización selectiva de interfaces administrativas mediante callbacks parametrizados y detección de cambios, evitando actualizaciones innecesarias de los componentes visuales durante la gestión de configuraciones."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "javascript"
+        ],
+        "description": "Evolución y optimización de mecanismos de distribución y actualización selectiva de información en aplicaciones operacionales."
       }
     ]
   },
@@ -1514,6 +1630,28 @@
           "parquet"
         ],
         "description": "Diseño de mecanismos de planificación consolidada de solicitudes, materialización reutilizable, proyección de columnas y lectura selectiva, orientados a reducir operaciones redundantes de adquisición y procesamiento."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "global-conexus-tech-lead",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "sql-server",
+          "databricks"
+        ],
+        "description": "Optimización del consumo y procesamiento de información requerida por aplicaciones operacionales, buscando mejorar tiempos de respuesta y reducir operaciones redundantes."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "sql-server",
+          "databricks"
+        ],
+        "description": "Evolución de la optimización del consumo y procesamiento de información operacional, buscando mejorar tiempos de respuesta y eficiencia de recursos."
       }
     ]
   },
@@ -1759,6 +1897,17 @@
           "linux"
         ],
         "description": "Configuración de condiciones de ejecución de procesos mediante contenedores, considerando necesidades de coordinación y restricciones de recursos."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "docker",
+          "python",
+          "gunicorn"
+        ],
+        "description": "Construcción, configuración y evolución de entornos de ejecución mediante contenedores para aplicaciones operacionales Python, considerando dependencias, mecanismos de arranque, validación funcional y condiciones de ejecución."
       }
     ]
   },
@@ -1849,18 +1998,20 @@
         "experienceId": "global-conexus-tech-lead",
         "technologyIds": [
           "python",
-          "pytest"
+          "pytest",
+          "docker"
         ],
-        "description": "Desarrollo de pruebas automatizadas mediante parametrización, simulación de dependencias y comprobación de comportamientos esperados y excepciones."
+        "description": "Diseño e implementación de pruebas automatizadas mediante pytest, utilizando parametrización, simulación de dependencias y entornos de ejecución mediante contenedores Docker para comprobar comportamientos esperados y excepciones."
       },
       {
         "context": "professional-recent",
         "experienceId": "ntt-data-tech-lead-senior",
         "technologyIds": [
           "python",
-          "pytest"
+          "pytest",
+          "docker"
         ],
-        "description": "Aplicación de pruebas unitarias y de integración durante la evolución de componentes de software Python."
+        "description": "Continuidad del desarrollo y evolución de pruebas unitarias y de integración mediante pytest y entornos de ejecución con Docker, acompañando la evolución de los componentes de software."
       },
       {
         "context": "professional-recent",
@@ -1909,7 +2060,8 @@
           "python",
           "pytest",
           "bruno",
-          "postman"
+          "postman",
+          "docker"
         ],
         "description": "Ejecución de comprobaciones funcionales y de integración durante la evolución de componentes y servicios de software."
       },
@@ -2016,6 +2168,18 @@
           "javascript"
         ],
         "description": "Investigación de problemas funcionales y de integración mediante reproducción de comportamientos, inspección de componentes y análisis del estado de ejecución."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "flask",
+          "dash",
+          "javascript"
+        ],
+        "description": "Investigación y resolución de problemas funcionales y de integración mediante reproducción de comportamientos, inspección de componentes y análisis del estado de ejecución."
       }
     ]
   },
@@ -2048,6 +2212,19 @@
           "docker"
         ],
         "description": "Análisis del comportamiento de aplicaciones operacionales, considerando consumo de recursos, mecanismos de ejecución y posibles regresiones asociadas a componentes o dependencias."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "dash",
+          "gunicorn",
+          "docker",
+          "linux-cgroups"
+        ],
+        "description": "Evaluación y optimización continua del comportamiento de aplicaciones operacionales, considerando rendimiento, consumo de recursos, configuración de los mecanismos de ejecución y restricciones de infraestructura."
       }
     ]
   },
@@ -2100,6 +2277,17 @@
           "python"
         ],
         "description": "Utilización de los fundamentos compartidos de observabilidad de Atlanticus para el diagnóstico contextual de errores de calidad, evaluación y ejecución, diferenciando la información técnica del estado operacional de las alarmas."
+      },
+      {
+        "context": "professional-recent",
+        "experienceId": "ntt-data-tech-lead-senior",
+        "projectId": "ada-applications",
+        "technologyIds": [
+          "python",
+          "json",
+          "azure"
+        ],
+        "description": "Evolución y utilización de mecanismos de logging y registro estructurado de eventos para investigar incidencias y facilitar el diagnóstico de aplicaciones operacionales."
       }
     ]
   },
@@ -2812,7 +3000,8 @@
         "projectId": "ada-applications",
         "technologyIds": [
           "python",
-          "dash"
+          "dash",
+          "json"
         ],
         "description": "Evolución directa de los fundamentos de composición y configuración de interfaces operacionales durante la continuidad del ecosistema ADA."
       }
