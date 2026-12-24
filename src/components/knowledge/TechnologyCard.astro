@@ -1,0 +1,34 @@
+---
+import type { Technology } from '../../contracts/technology/technology.ts';
+import TechnologyLogo from './TechnologyLogo.astro';
+
+interface Props {
+  technology: Pick<Technology, 'id' | 'category' | 'name'>;
+}
+
+const { technology: { id, category, name } } = Astro.props;
+---
+
+<div class="technology-card">
+  <TechnologyLogo id={id} category={category} />
+  <span>{name}</span>
+</div>
+
+<style>
+  .technology-card {
+    display: grid;
+    grid-template-rows: 40px minmax(3.9em, auto);
+    align-content: start;
+    gap: 0.5rem;
+    min-block-size: 8rem;
+    min-inline-size: 0;
+    padding: var(--space-small);
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.65rem;
+    background: var(--color-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+</style>

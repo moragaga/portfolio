@@ -4,6 +4,7 @@ import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
 import CapabilityCard from './CapabilityCard.astro';
 import KnowledgeNavigation from './KnowledgeNavigation.astro';
+import TechnologyCard from './TechnologyCard.astro';
 
 interface Props {
   capabilities: readonly ComponentProps<typeof CapabilityCard>[];
@@ -120,9 +121,9 @@ const views = [
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
                   <p class="group-count">{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
-                  <ul class:list={[{ 'capability-cards': id === 'capacidades' }]} role={id === 'capacidades' ? 'list' : undefined}>
+                  <ul class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'} role="list">
                     {group.members.map((member) => (
-                      <li>{'applications' in member ? <CapabilityCard {...member} /> : member.name}</li>
+                      <li>{'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member} />}</li>
                     ))}
                   </ul>
                 </section>
@@ -288,14 +289,41 @@ const views = [
     scroll-margin-block-start: var(--space-small);
   }
 
+  .technology-cards {
+    --technology-grid-gap: 0.65rem;
+    --technology-column-min: 145px;
+    --technology-column-limit: calc((100% - 5 * var(--technology-grid-gap)) / 6);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--technology-column-min), var(--technology-column-limit))), 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--technology-grid-gap);
+    margin-block: 1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .technology-cards > li {
+    display: grid;
+    min-inline-size: 0;
+  }
+
   @media (max-width: 1050px) {
     .view-layout {
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
     }
+
+    .technology-cards {
+      --technology-column-min: 140px;
+    }
   }
 
   @media (max-width: 480px) {
+    .technology-cards {
+      --technology-column-limit: calc((100% - var(--technology-grid-gap)) / 2);
+    }
+
     .view-navigation ul {
       gap: 0.4rem;
     }
