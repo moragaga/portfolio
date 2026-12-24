@@ -13,7 +13,7 @@ function connectSelectionLinks(
   }
 }
 
-function updateCurrentLinks(links: NodeListOf<HTMLAnchorElement>, id: string) {
+function updateCurrentLinks(links: NodeListOf<HTMLAnchorElement>, id?: string) {
   for (const link of links) {
     if (link.hash === `#${id}`) {
       link.setAttribute('aria-current', 'true');
@@ -21,6 +21,14 @@ function updateCurrentLinks(links: NodeListOf<HTMLAnchorElement>, id: string) {
       link.removeAttribute('aria-current');
     }
   }
+}
+
+function normalizeSearch(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+}
+
+function countItems(count: number): string {
+  return `${count} ${count === 1 ? 'elemento' : 'elementos'}`;
 }
 
 function focusTechnologyElement(element: HTMLElement) {
@@ -35,46 +43,122 @@ function focusTechnologyElement(element: HTMLElement) {
 
 export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   keepOpenedDetailsVisible(explorer);
-  const views = explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]');
-  const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
-  let activeView: string | undefined;
-  let activeDetail: { panel: HTMLElement; grid: HTMLElement; trigger: HTMLButtonElement } | undefined;
+  const views = Array.from(explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]'), (element) => {
+    const links = element.querySelectorAll<HTMLAnchorElement>('[data-group-link]');
+    const picker = element.querySelector<HTMLElement>('[data-group-picker]');
+    const select = picker?.querySelector('select');
+    const groups = Array.from(element.querySelectorAll<HTMLElement>('[data-knowledge-group]'), (group) => {
+      const link = Array.from(links).find((link) => link.hash === `#${group.id}`);
+      return {
+        element: group,
+        label: group.dataset.knowledgeGroup,
+        items: Array.from(group.querySelectorAll<HTMLElement>('[data-search-text]'), (element) => ({
+          element,
+          text: normalizeSearch(element.dataset.searchText ?? ''),
+        })),
+        count: group.querySelector<HTMLElement>('[data-group-count]'),
+        link,
+        linkCount: link?.querySelector<HTMLElement>('[data-navigation-count]'),
+        option: Array.from(select?.options ?? []).find(({ value }) => value === group.id),
+      };
+    });
 
-  function closeTechnologyDetail(restoreFocus = false) {
-    if (!activeDetail) return;
-    const { panel, grid, trigger } = activeDetail;
+    return {
+      element,
+      groups,
+      links,
+      picker,
+      select,
+      selectedGroup: groups[0]?.element.id,
+      summary: element.querySelector<HTMLElement>('[data-search-summary]'),
+    };
+  });
+  const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
+  const search = explorer.querySelector<HTMLElement>('[data-knowledge-search]');
+  const input = search?.querySelector('input');
+  const status = explorer.querySelector<HTMLElement>('[data-search-status]');
+  const panels = explorer.querySelectorAll<HTMLElement>('[data-technology-detail]');
+  const grids = explorer.querySelectorAll<HTMLElement>('[data-technology-grid]');
+  let activeView = views[0];
+  let activeDetail: { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement } | undefined;
+  let query = normalizeSearch(input?.value ?? '');
+
+  function render() {
+    if (!activeView) return;
+    for (const view of views) view.element.hidden = view !== activeView;
+    updateCurrentLinks(viewLinks, activeView.element.id);
+    for (const panel of panels) panel.hidden = panel !== activeDetail?.panel;
+    for (const grid of grids) grid.hidden = Boolean(activeDetail && grid.parentElement === activeDetail.group);
+
+    const { groups, links, select, selectedGroup, summary } = activeView;
+    let total = 0;
+    for (const group of groups) {
+      let count = 0;
+      for (const item of group.items) {
+        const matches = item.text.includes(query);
+        item.element.hidden = !matches;
+        if (matches) count++;
+      }
+      total += count;
+
+      const hasDetail = group.element === activeDetail?.group;
+      group.element.hidden = activeDetail ? !hasDetail : query ? count === 0 : group.element.id !== selectedGroup;
+      if (group.count) group.count.textContent = countItems(count);
+      if (group.link?.parentElement) group.link.parentElement.hidden = count === 0;
+      if (group.linkCount) group.linkCount.textContent = String(count);
+      if (group.option) {
+        group.option.hidden = count === 0;
+        group.option.disabled = count === 0;
+        group.option.textContent = `${group.label} · ${count}`;
+      }
+    }
+
+    updateCurrentLinks(links, query ? undefined : selectedGroup);
+    if (select) {
+      select.value = query ? '' : selectedGroup ?? '';
+      select.disabled = total === 0;
+    }
+
+    const message = query && (total === 0 ? 'No se encontraron resultados.' : `Resultados de búsqueda · ${countItems(total)}`);
+    if (summary) {
+      summary.hidden = !query || Boolean(activeDetail);
+      summary.textContent = message;
+    }
+    if (status && status.textContent !== message) status.textContent = message;
+  }
+
+  function clearTechnologyDetail() {
+    const trigger = activeDetail?.trigger;
     activeDetail = undefined;
-    panel.hidden = true;
-    grid.hidden = false;
-    trigger.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) focusTechnologyElement(trigger);
+    trigger?.setAttribute('aria-expanded', 'false');
+    return trigger;
+  }
+
+  function returnToTechnologies() {
+    const trigger = clearTechnologyDetail();
+    render();
+    if (trigger) focusTechnologyElement(trigger);
   }
 
   function selectView(id: string) {
-    if (id === activeView) return;
-    closeTechnologyDetail();
-    activeView = id;
-    for (const view of views) view.hidden = view.id !== id;
-    updateCurrentLinks(viewLinks, id);
+    const view = views.find(({ element }) => element.id === id);
+    if (!view || view === activeView) return;
+    clearTechnologyDetail();
+    activeView = view;
+    render();
   }
 
   for (const view of views) {
-    const groups = view.querySelectorAll<HTMLElement>('[data-knowledge-group]');
-    const links = view.querySelectorAll<HTMLAnchorElement>('[data-group-link]');
-    const picker = view.querySelector<HTMLElement>('[data-group-picker]');
-    const select = picker?.querySelector('select');
-    let activeGroup: string | undefined;
-
     function selectGroup(id: string) {
-      if (id === activeGroup) return;
-      if (view.id === 'tecnologias') closeTechnologyDetail();
-      activeGroup = id;
-      for (const group of groups) group.hidden = group.id !== id;
-      if (select) select.value = id;
-      updateCurrentLinks(links, id);
+      if (view !== activeView || (view.selectedGroup === id && !query)) return;
+      clearTechnologyDetail();
+      view.selectedGroup = id;
+      query = '';
+      if (input) input.value = '';
+      render();
     }
 
-    if (groups[0]) selectGroup(groups[0].id);
+    const { links, picker, select } = view;
     connectSelectionLinks(links, selectGroup);
     if (picker && select) {
       select.addEventListener('change', () => selectGroup(select.value));
@@ -92,17 +176,16 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       const detailId = trigger.getAttribute('aria-controls');
       const panel = detailId && group?.querySelector<HTMLElement>(`#${CSS.escape(detailId)}[data-technology-detail]`);
       const heading = panel && panel.querySelector<HTMLElement>('h4');
-      if (!grid || !panel || !heading) return;
+      if (!grid || !group || !panel || !heading) return;
 
-      activeDetail = { panel, grid, trigger };
+      activeDetail = { panel, group, trigger };
       trigger.setAttribute('aria-expanded', 'true');
-      grid.hidden = true;
-      panel.hidden = false;
+      render();
       focusTechnologyElement(heading);
     } else if (
       activeDetail?.panel.contains(event.target) && event.target.closest('button[data-technology-return]')
     ) {
-      closeTechnologyDetail(true);
+      returnToTechnologies();
     }
   });
 
@@ -113,14 +196,20 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     ) {
       event.preventDefault();
       event.stopPropagation();
-      closeTechnologyDetail(true);
+      returnToTechnologies();
     }
   });
 
-  for (const panel of explorer.querySelectorAll<HTMLElement>('[data-technology-detail]')) panel.hidden = true;
   for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-technology-return]')) button.hidden = false;
-  for (const grid of explorer.querySelectorAll<HTMLElement>('[data-technology-grid]')) grid.hidden = false;
-
-  if (views[0]) selectView(views[0].id);
   connectSelectionLinks(viewLinks, selectView);
+  render();
+
+  if (search && input) {
+    input.addEventListener('input', () => {
+      clearTechnologyDetail();
+      query = normalizeSearch(input.value);
+      render();
+    });
+    search.hidden = false;
+  }
 }

@@ -1,4 +1,5 @@
 ---
+import Search from '@lucide/astro/icons/search';
 import type { ComponentProps } from 'astro/types';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
@@ -102,34 +103,48 @@ const views = [
   </header>
   {views.length > 0 && (
     <div class="explorer" data-knowledge-explorer>
-      {views.length > 1 ? (
-        <nav class="view-navigation" aria-label="Vistas de Conocimiento">
-          <ul role="list">
-            {views.map(({ id, label, count }) => (
-              <li><a href={`#${id}`} data-view-link>{label} · {count}</a></li>
-            ))}
-          </ul>
-        </nav>
-      ) : (
-        views.map(({ label, count }) => <p class="view-label">{label} · {count}</p>)
-      )}
+      <div class="toolbar">
+        {views.length > 1 ? (
+          <nav class="view-navigation" aria-label="Vistas de Conocimiento">
+            <ul role="list">
+              {views.map(({ id, label, count }) => (
+                <li><a href={`#${id}`} data-view-link>{label} · {count}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          views.map(({ label, count }) => <p class="view-label">{label} · {count}</p>)
+        )}
+        <label class="search" hidden data-knowledge-search>
+          <Search size={18} aria-hidden="true" />
+          <input type="search" aria-label="Buscar conocimiento" placeholder="Buscar conocimiento" />
+        </label>
+      </div>
+      <div class="search-status" role="status" data-search-status></div>
       {views.map(({ id, label, navigationLabel, groups }) => (
         <section id={id} aria-label={label} tabindex="-1" data-knowledge-view>
           <div class="view-layout">
             <KnowledgeNavigation groups={groups} label={navigationLabel} />
             <div class="view-content">
+              <p class="search-summary" data-search-summary hidden></p>
               {groups.map((group) => (
-                <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group>
+                <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group={group.label}>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
-                  <p class="group-count">{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
+                  <p class="group-count" data-group-count>{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
                   <ul
                     class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'}
                     role="list"
                     hidden={id === 'tecnologias'}
                     data-technology-grid={id === 'tecnologias' ? '' : undefined}
                   >
-                    {group.members.map((member) => (
-                      <li>{'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member.technology} />}</li>
+                    {group.members.map((member) => 'applications' in member ? (
+                      <li data-search-text={`${member.name} ${member.description} ${group.label}`}>
+                        <CapabilityCard {...member} />
+                      </li>
+                    ) : (
+                      <li data-search-text={`${member.technology.name} ${group.label}`}>
+                        <TechnologyCard technology={member.technology} />
+                      </li>
                     ))}
                   </ul>
                   {group.members.map((member) => 'technology' in member && <TechnologyDetail {...member} />)}
@@ -176,6 +191,56 @@ const views = [
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 12rem;
+    min-inline-size: 0;
+  }
+
+  .search > :global(svg) {
+    position: absolute;
+    inset-inline-start: 0.8rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search input {
+    inline-size: 100%;
+    padding: 0.55rem 0.8rem 0.55rem 2.35rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.45rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .search input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .search-summary {
+    margin-block-start: 0;
+    color: var(--color-text-muted);
   }
 
   .view-navigation a {
@@ -254,12 +319,16 @@ const views = [
     display: grid;
   }
 
-  .technology-cards > li {
+  .technology-cards > li:not([hidden]) {
     display: grid;
     min-inline-size: 0;
   }
 
   @media (max-width: 1050px) {
+    .search {
+      flex-basis: 100%;
+    }
+
     .view-layout {
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
@@ -271,6 +340,10 @@ const views = [
   }
 
   @media (max-width: 480px) {
+    .toolbar {
+      gap: 0.4rem;
+    }
+
     .technology-cards {
       --technology-column-limit: calc((100% - var(--technology-grid-gap)) / 2);
     }

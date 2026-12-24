@@ -16,13 +16,14 @@ const { label, groups } = Astro.props;
       <li>
         <a href={`#${id}`} data-group-link>
           <span>{label}</span>
-          <span class="count">{count}</span>
+          <span class="count" data-navigation-count>{count}</span>
         </a>
       </li>
     ))}
   </ul>
   <div class="group-picker" hidden data-group-picker>
     <select aria-label={label}>
+      <option value="" disabled hidden>Seleccionar grupo</option>
       {groups.map(({ id, label, count }) => <option value={id}>{label} · {count}</option>)}
     </select>
     <ChevronDown class="picker-icon" aria-hidden="true" />
