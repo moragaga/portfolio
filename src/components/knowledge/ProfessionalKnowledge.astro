@@ -1,12 +1,199 @@
+---
+import type { Capability } from '../../contracts/capability/capability.ts';
+import type { Technology } from '../../contracts/technology/technology.ts';
+import KnowledgeNavigation from './KnowledgeNavigation.astro';
+
+interface Props {
+  capabilities: readonly Capability[];
+  technologies: readonly Technology[];
+}
+
+const { capabilities, technologies } = Astro.props;
+
+const domainLabels = {
+  architecture: 'Arquitectura',
+  languages: 'Lenguajes',
+  backend: 'Backend',
+  frontend: 'Frontend',
+  persistence: 'Persistencia',
+  'data-engineering': 'Ingeniería de datos',
+  integration: 'Integración',
+  devops: 'DevOps',
+  quality: 'Calidad',
+  diagnostics: 'Diagnóstico',
+  'version-control': 'Control de versiones',
+  networking: 'Redes',
+  security: 'Seguridad',
+  'technical-leadership': 'Liderazgo técnico',
+  'ai-assisted-engineering': 'Ingeniería asistida por IA',
+} satisfies Record<Capability['domain'], string>;
+
+const categoryLabels = {
+  language: 'Lenguajes',
+  framework: 'Frameworks',
+  library: 'Librerías',
+  database: 'Bases de datos',
+  storage: 'Almacenamiento',
+  'data-format': 'Formatos de datos',
+  'data-platform': 'Plataformas de datos',
+  cloud: 'Computación en la nube',
+  messaging: 'Mensajería e integración',
+  runtime: 'Entornos de ejecución',
+  infrastructure: 'Infraestructura',
+  tooling: 'Herramientas',
+  testing: 'Pruebas',
+  security: 'Seguridad',
+} satisfies Record<Technology['category'], string>;
+
+function groupItems<Item, GroupId extends string>(
+  items: readonly Item[],
+  getGroupId: (item: Item) => GroupId,
+  labels: Record<GroupId, string>,
+  viewId: string,
+) {
+  const groups = new Map<GroupId, Item[]>();
+  for (const item of items) {
+    const id = getGroupId(item);
+    const group = groups.get(id);
+    if (group === undefined) {
+      groups.set(id, [item]);
+    } else {
+      group.push(item);
+    }
+  }
+
+  const order = Object.keys(labels);
+  return [...groups]
+    .sort(([first], [second]) => order.indexOf(first) - order.indexOf(second))
+    .map(([id, members]) => ({
+      id: `${viewId}-${id}`,
+      label: labels[id],
+      count: members.length,
+      members,
+    }));
+}
+
+const views = [
+  {
+    id: 'capacidades',
+    label: 'Capacidades',
+    navigationLabel: 'Dominios',
+    count: capabilities.length,
+    groups: groupItems(capabilities, ({ domain }) => domain, domainLabels, 'capacidades'),
+  },
+  {
+    id: 'tecnologias',
+    label: 'Tecnologías',
+    navigationLabel: 'Categorías',
+    count: technologies.length,
+    groups: groupItems(technologies, ({ category }) => category, categoryLabels, 'tecnologias'),
+  },
+].filter(({ count }) => count > 0);
+---
+
 <section id="conocimiento" class="container knowledge" aria-labelledby="knowledge-title" tabindex="-1">
   <header>
     <h2 id="knowledge-title">Conocimiento profesional</h2>
     <p class="introduction">Capacidades de ingeniería y tecnologías aplicadas en contextos reales.</p>
   </header>
-  <div class="explorer">
-    <slot />
-  </div>
+  {views.length > 0 && (
+    <div class="explorer" data-knowledge-explorer>
+      {views.length > 1 ? (
+        <nav class="view-navigation" aria-label="Vistas de Conocimiento">
+          <ul role="list">
+            {views.map(({ id, label, count }) => (
+              <li><a href={`#${id}`} data-view-link>{label} · {count}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ) : (
+        views.map(({ label, count }) => <p class="view-label">{label} · {count}</p>)
+      )}
+      {views.map(({ id, label, navigationLabel, groups }) => (
+        <section id={id} aria-label={label} tabindex="-1" data-knowledge-view>
+          <div class="view-layout">
+            <KnowledgeNavigation groups={groups} label={navigationLabel} />
+            <div class="view-content">
+              {groups.map((group) => (
+                <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group>
+                  <h3 id={`${group.id}-title`}>{group.label}</h3>
+                  <p class="group-count">{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
+                  <ul>
+                    {group.members.map(({ name }) => <li>{name}</li>)}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  )}
 </section>
+
+<script>
+  function connectSelectionLinks(
+    links: NodeListOf<HTMLAnchorElement>,
+    select: (id: string) => void,
+  ) {
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        select(link.hash.slice(1));
+      });
+    }
+  }
+
+  function updateCurrentLinks(links: NodeListOf<HTMLAnchorElement>, id: string) {
+    for (const link of links) {
+      if (link.hash === `#${id}`) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  for (const explorer of document.querySelectorAll<HTMLElement>('[data-knowledge-explorer]')) {
+    const views = explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]');
+    const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
+    let activeView: string | undefined;
+
+    function selectView(id: string) {
+      if (id === activeView) return;
+      activeView = id;
+      for (const view of views) view.hidden = view.id !== id;
+      updateCurrentLinks(viewLinks, id);
+    }
+
+    for (const view of views) {
+      const groups = view.querySelectorAll<HTMLElement>('[data-knowledge-group]');
+      const links = view.querySelectorAll<HTMLAnchorElement>('[data-group-link]');
+      const picker = view.querySelector<HTMLElement>('[data-group-picker]');
+      const select = picker?.querySelector('select');
+      let activeGroup: string | undefined;
+
+      function selectGroup(id: string) {
+        if (id === activeGroup) return;
+        activeGroup = id;
+        for (const group of groups) group.hidden = group.id !== id;
+        if (select) select.value = id;
+        updateCurrentLinks(links, id);
+      }
+
+      if (groups[0]) selectGroup(groups[0].id);
+      connectSelectionLinks(links, selectGroup);
+      if (picker && select) {
+        select.addEventListener('change', () => selectGroup(select.value));
+        picker.hidden = false;
+      }
+    }
+
+    if (views[0]) selectView(views[0].id);
+    connectSelectionLinks(viewLinks, selectView);
+  }
+</script>
 
 <style>
   .knowledge {
@@ -15,5 +202,88 @@
 
   .introduction {
     color: var(--color-text-muted);
+  }
+
+  .explorer {
+    --knowledge-border: color-mix(in srgb, var(--color-text) 24%, var(--color-surface));
+    --knowledge-hover: color-mix(in srgb, var(--color-text) 12%, var(--color-surface));
+
+    display: grid;
+    gap: 2rem;
+    margin-block-start: 2rem;
+  }
+
+  .view-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .view-navigation a {
+    display: block;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.45rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .view-navigation a:hover {
+    background: var(--knowledge-hover);
+  }
+
+  .view-navigation a[aria-current='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .view-label {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .view-layout,
+  .view-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .view-layout {
+    grid-template-columns: minmax(12.5rem, 16.25rem) minmax(0, 1fr);
+  }
+
+  .view-content {
+    overflow-anchor: none;
+  }
+
+  .group-count {
+    margin-block-start: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 1050px) {
+    .view-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .view-navigation ul {
+      gap: 0.4rem;
+    }
+
+    .view-navigation a {
+      padding: 0.5rem;
+      font-size: 0.8rem;
+    }
   }
 </style>
