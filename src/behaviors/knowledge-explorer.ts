@@ -28,6 +28,18 @@ function countItems(count: number): string {
   return `${count} ${count === 1 ? 'elemento' : 'elementos'}`;
 }
 
+function renderTechnologyRelations(panel: HTMLElement, context: string) {
+  for (const section of panel.querySelectorAll<HTMLElement>('[data-technology-relations]')) {
+    let hasVisibleRelations = false;
+    for (const relation of section.querySelectorAll<HTMLElement>('[data-relation-id]')) {
+      const contexts = relation.dataset.relationContexts?.split(' ') ?? [];
+      relation.hidden = Boolean(context) && !contexts.includes(context);
+      if (!relation.hidden) hasVisibleRelations = true;
+    }
+    section.hidden = !hasVisibleRelations;
+  }
+}
+
 function focusTechnologyElement(element: HTMLElement) {
   element.focus({ preventScroll: true });
   const { top, bottom } = element.getBoundingClientRect();
@@ -40,6 +52,24 @@ function focusTechnologyElement(element: HTMLElement) {
 
 export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   keepOpenedDetailsVisible(explorer);
+  const contextSelect = explorer.querySelector<HTMLSelectElement>('[data-context-select]');
+  const contextOptions = Array.from(contextSelect?.options ?? [], ({ value }) => value).filter(Boolean);
+  const capabilityCards = Array.from(explorer.querySelectorAll<HTMLElement>('[data-capability-card]'), (card) => {
+    const technologyList = card.querySelector<HTMLElement>('[data-capability-technologies]');
+    return {
+      count: card.querySelector<HTMLElement>('[data-application-count]'),
+      technologyList,
+      technologyTags: technologyList?.querySelectorAll<HTMLElement>('[data-technology-id]') ?? [],
+      applications: Array.from(card.querySelectorAll<HTMLElement>('[data-application-context]'), (element) => ({
+        element,
+        context: element.dataset.applicationContext,
+        technologyIds: Array.from(
+          element.querySelectorAll<HTMLElement>('[data-technology-id]'),
+          ({ dataset }) => dataset.technologyId,
+        ).filter((id) => id !== undefined),
+      })),
+    };
+  });
   const viewCounts = Array.from(explorer.querySelectorAll<HTMLElement>('[data-view-count]'));
   const views = Array.from(explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]'), (element) => {
     const links = element.querySelectorAll<HTMLAnchorElement>('[data-group-link]');
@@ -50,10 +80,19 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       return {
         element: group,
         label: group.dataset.knowledgeGroup,
-        items: Array.from(group.querySelectorAll<HTMLElement>('[data-search-text]'), (element) => ({
-          element,
-          tokens: tokenizeSearchText(element.dataset.searchText ?? ''),
-        })),
+        items: Array.from(group.querySelectorAll<HTMLElement>('[data-search-text]'), (element) => {
+          const contextualTokens = new Map<string, string[]>();
+          for (const context of contextOptions) {
+            const relatedTerms = element.getAttribute(`data-search-context-${context}`);
+            if (relatedTerms === null) continue;
+            contextualTokens.set(context, tokenizeSearchText(`${element.dataset.ownSearchText ?? ''} ${relatedTerms}`));
+          }
+          return {
+            element,
+            tokens: tokenizeSearchText(element.dataset.searchText ?? ''),
+            contextualTokens,
+          };
+        }),
         count: group.querySelector<HTMLElement>('[data-group-count]'),
         link,
         linkCount: link?.querySelector<HTMLElement>('[data-navigation-count]'),
@@ -72,7 +111,10 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       summary: element.querySelector<HTMLElement>('[data-search-summary]'),
       navigation: element.querySelector<HTMLElement>('[data-view-group-navigation]'),
       emptyState: element.querySelector<HTMLElement>('[data-search-empty]'),
-      emptyQuery: element.querySelector<HTMLElement>('[data-search-empty-query]'),
+      emptyMessage: element.querySelector<HTMLElement>('[data-search-empty-message]'),
+      emptyHint: element.querySelector<HTMLElement>('[data-search-empty-hint]'),
+      clearButton: element.querySelector<HTMLButtonElement>('[data-search-clear]'),
+      resetButton: element.querySelector<HTMLButtonElement>('[data-search-reset]'),
     };
   });
   const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
@@ -84,10 +126,40 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   let activeView = views[0];
   let activeDetail: { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement } | undefined;
   let query = prepareSearchQuery(input?.value ?? '');
+  let renderedCapabilityContext = '';
+
+  function renderCapabilityContents(context: string) {
+    if (context === renderedCapabilityContext) return;
+    renderedCapabilityContext = context;
+
+    for (const card of capabilityCards) {
+      const technologyIds = new Set<string>();
+      let applicationCount = 0;
+      for (const application of card.applications) {
+        const isVisible = !context || application.context === context;
+        application.element.hidden = !isVisible;
+        if (!isVisible) continue;
+
+        applicationCount++;
+        for (const id of application.technologyIds) technologyIds.add(id);
+      }
+
+      if (card.count) {
+        card.count.textContent = `${applicationCount} ${applicationCount === 1 ? 'aplicación' : 'aplicaciones'}`;
+      }
+      if (card.technologyList) card.technologyList.hidden = technologyIds.size === 0;
+      for (const tag of card.technologyTags) tag.hidden = !technologyIds.has(tag.dataset.technologyId ?? '');
+    }
+  }
 
   function render() {
     if (!activeView) return;
+    const context = contextSelect?.value ?? '';
+    const contextLabel = context ? contextSelect?.selectedOptions[0]?.label : undefined;
+    const isFiltered = query !== undefined || Boolean(context);
+    renderCapabilityContents(context);
     updateCurrentLinks(viewLinks, activeView.element.id);
+    if (activeDetail) renderTechnologyRelations(activeDetail.panel, context);
     for (const panel of panels) panel.hidden = panel !== activeDetail?.panel;
     for (const grid of grids) grid.hidden = Boolean(activeDetail && grid.parentElement === activeDetail.group);
 
@@ -100,7 +172,8 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       for (const group of groups) {
         let count = 0;
         for (const item of group.items) {
-          const matches = matchesSearchQuery(item.tokens, query);
+          const tokens = context ? item.contextualTokens.get(context) : item.tokens;
+          const matches = tokens !== undefined && matchesSearchQuery(tokens, query);
           if (isActive) item.element.hidden = !matches;
           if (matches) count++;
         }
@@ -108,7 +181,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
         if (!isActive) continue;
 
         const hasDetail = group.element === activeDetail?.group;
-        group.element.hidden = activeDetail ? !hasDetail : query ? count === 0 : group.element.id !== selectedGroup;
+        group.element.hidden = activeDetail ? !hasDetail : isFiltered ? count === 0 : group.element.id !== selectedGroup;
         if (group.count) group.count.textContent = countItems(count);
         if (group.link?.parentElement) group.link.parentElement.hidden = count === 0;
         if (group.linkCount) group.linkCount.textContent = String(count);
@@ -122,20 +195,36 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       if (view.count) view.count.textContent = String(total);
       if (!isActive) continue;
 
-      updateCurrentLinks(links, query ? undefined : selectedGroup);
+      updateCurrentLinks(links, isFiltered ? undefined : selectedGroup);
       if (select) {
-        select.value = query ? '' : selectedGroup ?? '';
+        select.value = isFiltered ? '' : selectedGroup ?? '';
         select.disabled = total === 0;
       }
 
-      const hasNoResults = query !== undefined && total === 0;
+      const hasNoResults = isFiltered && total === 0;
       if (view.navigation) view.navigation.hidden = hasNoResults;
       if (view.emptyState) view.emptyState.hidden = !hasNoResults;
-      if (hasNoResults && view.emptyQuery) view.emptyQuery.textContent = input?.value ?? '';
+      if (hasNoResults) {
+        if (view.emptyMessage) {
+          const entityLabel = view.emptyMessage.dataset.searchEmptyMessage;
+          const searchRestriction = query ? ` que coincidan con «${input?.value ?? ''}»` : '';
+          const contextRestriction = contextLabel ? ` en el contexto «${contextLabel}»` : '';
+          view.emptyMessage.textContent = `No hay ${entityLabel}${searchRestriction}${contextRestriction}.`;
+        }
+        if (view.emptyHint) {
+          view.emptyHint.textContent = context
+            ? 'Prueba con otro contexto.'
+            : 'Prueba con otra palabra, tecnología o sigla.';
+        }
+      }
+      if (view.clearButton) view.clearButton.hidden = !query;
+      if (view.resetButton) view.resetButton.hidden = !context;
 
-      const message = query ? `Resultados de búsqueda · ${countItems(total)}` : '';
+      const resultLabel = query ? 'Resultados de búsqueda' : 'Resultados';
+      const resultScope = contextLabel ? ` en «${contextLabel}»` : '';
+      const message = isFiltered ? `${resultLabel}${resultScope} · ${countItems(total)}` : '';
       if (summary) {
-        summary.hidden = !query || Boolean(activeDetail);
+        summary.hidden = !isFiltered || Boolean(activeDetail);
         summary.textContent = message;
       }
       if (status && status.textContent !== message) status.textContent = message;
@@ -160,6 +249,11 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     updateSearch('');
   }
 
+  function clearSearchAndFocus() {
+    clearSearch();
+    input?.focus({ preventScroll: true });
+  }
+
   function returnToTechnologies() {
     const trigger = clearTechnologyDetail();
     render();
@@ -176,9 +270,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
 
   for (const view of views) {
     function selectGroup(id: string) {
-      if (view !== activeView || (view.selectedGroup === id && !query)) return;
+      if (view !== activeView || (view.selectedGroup === id && !query && !contextSelect?.value)) return;
       view.selectedGroup = id;
       clearSearch();
+      if (contextSelect?.value) {
+        const group = view.groups.find(({ element }) => element.id === id);
+        group?.element.scrollIntoView({ block: 'start', behavior: 'auto' });
+      }
     }
 
     const { links, picker, select } = view;
@@ -187,6 +285,11 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       select.addEventListener('change', () => selectGroup(select.value));
       picker.hidden = false;
     }
+    view.clearButton?.addEventListener('click', clearSearchAndFocus);
+    view.resetButton?.addEventListener('click', () => {
+      if (contextSelect) contextSelect.value = '';
+      clearSearchAndFocus();
+    });
   }
 
   explorer.addEventListener('click', (event) => {
@@ -229,12 +332,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
 
   if (search && input) {
     input.addEventListener('input', () => updateSearch(input.value));
-    for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-search-clear]')) {
-      button.addEventListener('click', () => {
-        clearSearch();
-        input.focus({ preventScroll: true });
-      });
-    }
     search.hidden = false;
+  }
+  if (contextSelect) {
+    contextSelect.addEventListener('change', () => {
+      clearTechnologyDetail();
+      render();
+    });
+    contextSelect.hidden = false;
   }
 }

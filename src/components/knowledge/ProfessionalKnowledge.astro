@@ -3,6 +3,10 @@ import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Search from '@lucide/astro/icons/search';
 import SearchX from '@lucide/astro/icons/search-x';
 import type { ComponentProps } from 'astro/types';
+import {
+  CapabilityApplicationContextSchema,
+  type CapabilityApplicationContext,
+} from '../../contracts/capability/capability-application.ts';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
 import CapabilityCard from './CapabilityCard.astro';
@@ -10,12 +14,37 @@ import KnowledgeNavigation from './KnowledgeNavigation.astro';
 import TechnologyCard from './TechnologyCard.astro';
 import TechnologyDetail from './TechnologyDetail.astro';
 
+interface SearchProjection {
+  searchTerms: readonly string[];
+  ownSearchTerms: readonly string[];
+  contexts: ReadonlyMap<CapabilityApplicationContext, { relatedSearchTerms: readonly string[] }>;
+}
+
 interface Props {
-  capabilities: readonly (ComponentProps<typeof CapabilityCard> & { searchTerms: readonly string[] })[];
-  technologies: readonly (ComponentProps<typeof TechnologyDetail> & { searchTerms: readonly string[] })[];
+  capabilities: readonly (ComponentProps<typeof CapabilityCard> & SearchProjection)[];
+  technologies: readonly (ComponentProps<typeof TechnologyDetail> & SearchProjection)[];
 }
 
 const { capabilities, technologies } = Astro.props;
+
+const contextLabels = {
+  'professional-recent': 'Profesional reciente',
+  'professional-historical': 'Profesional histórico',
+  academic: 'Académico',
+  experimental: 'Experimental',
+  planned: 'Planificado',
+} satisfies Record<CapabilityApplicationContext, string>;
+
+const availableContexts = CapabilityApplicationContextSchema.options.filter((context) =>
+  capabilities.some(({ contexts }) => contexts.has(context)),
+);
+
+function contextualSearchAttributes(contexts: SearchProjection['contexts']) {
+  return Object.fromEntries([...contexts].map(([context, { relatedSearchTerms }]) => [
+    `data-search-context-${context}`,
+    relatedSearchTerms.join(' '),
+  ]));
+}
 
 const domainLabels = {
   architecture: 'Arquitectura',
@@ -125,6 +154,12 @@ const views = [
           <Search size={18} aria-hidden="true" />
           <input type="search" aria-label="Buscar conocimiento" placeholder="Buscar conocimiento" />
         </label>
+        {availableContexts.length > 0 && (
+          <select class="context-select" aria-label="Contexto" data-context-select hidden>
+            <option value="">Todos los contextos</option>
+            {availableContexts.map((context) => <option value={context}>{contextLabels[context]}</option>)}
+          </select>
+        )}
       </div>
       <div class="search-status" role="status" data-search-status></div>
       {views.map(({ id, label, navigationLabel, groups }) => (
@@ -140,12 +175,18 @@ const views = [
                   <SearchX size={28} aria-hidden="true" />
                 </div>
                 <h3>No encontramos coincidencias.</h3>
-                <p>No hay {label.toLowerCase()} que coincidan con «<span data-search-empty-query></span>».</p>
-                <p class="search-empty-hint">Prueba con otra palabra, tecnología o sigla.</p>
-                <button class="search-clear" type="button" data-search-clear>
-                  <RotateCcw size={18} aria-hidden="true" />
-                  Limpiar búsqueda
-                </button>
+                <p data-search-empty-message={label.toLowerCase()}></p>
+                <p class="search-empty-hint" data-search-empty-hint></p>
+                <div class="search-empty-actions">
+                  <button class="search-clear" type="button" data-search-clear hidden>
+                    <RotateCcw size={18} aria-hidden="true" />
+                    Limpiar búsqueda
+                  </button>
+                  <button class="search-clear" type="button" data-search-reset hidden>
+                    <RotateCcw size={18} aria-hidden="true" />
+                    Restablecer filtros
+                  </button>
+                </div>
               </div>
               {groups.map((group) => (
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group={group.label}>
@@ -157,13 +198,21 @@ const views = [
                     hidden={id === 'tecnologias'}
                     data-technology-grid={id === 'tecnologias' ? '' : undefined}
                   >
-                    {group.members.map(({ searchTerms, ...member }) => (
-                      <li data-search-text={[...searchTerms, group.label].join(' ')}>
+                    {group.members.map(({ searchTerms, ownSearchTerms, contexts, ...member }) => (
+                      <li
+                        data-search-text={[...searchTerms, group.label].join(' ')}
+                        data-own-search-text={contexts.size > 0 ? [...ownSearchTerms, group.label].join(' ') : undefined}
+                        {...contextualSearchAttributes(contexts)}
+                      >
                         {'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member.technology} />}
                       </li>
                     ))}
                   </ul>
-                  {group.members.map(({ searchTerms, ...member }) => 'technology' in member && <TechnologyDetail {...member} />)}
+                  {group.members.map((member) => {
+                    if (!('technology' in member)) return;
+                    const { searchTerms, ownSearchTerms, ...detail } = member;
+                    return <TechnologyDetail {...detail} />;
+                  })}
                 </section>
               ))}
             </div>
@@ -233,15 +282,24 @@ const views = [
     pointer-events: none;
   }
 
-  .search input {
-    inline-size: 100%;
-    padding: 0.55rem 0.8rem 0.55rem 2.35rem;
+  .search input,
+  .context-select {
+    padding: 0.55rem 0.8rem;
     border: 1px solid var(--knowledge-border);
     border-radius: 0.45rem;
     background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
     font-size: 1rem;
+  }
+
+  .search input {
+    inline-size: 100%;
+    padding-inline-start: 2.35rem;
+  }
+
+  .context-select {
+    max-inline-size: 100%;
   }
 
   .search input::placeholder {
@@ -347,7 +405,7 @@ const views = [
     max-inline-size: var(--text-measure);
   }
 
-  .search-empty [data-search-empty-query] {
+  .search-empty [data-search-empty-message] {
     white-space: pre-wrap;
   }
 
@@ -355,7 +413,14 @@ const views = [
     color: var(--color-text-muted);
   }
 
-  .search-clear {
+  .search-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-small);
+  }
+
+  .search-clear:not([hidden]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;

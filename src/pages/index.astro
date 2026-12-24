@@ -4,6 +4,10 @@ import Hero from '../components/portfolio/Hero.astro';
 import ProfessionalDiagram from '../components/portfolio/ProfessionalDiagram.astro';
 import ProfessionalHighlights from '../components/portfolio/ProfessionalHighlights.astro';
 import ProfessionalTrajectory from '../components/trajectory/ProfessionalTrajectory.astro';
+import {
+  CapabilityApplicationContextSchema,
+  type CapabilityApplicationContext,
+} from '../contracts/capability/capability-application.ts';
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getExperienceDurationMonths, getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
@@ -62,12 +66,38 @@ const knowledgeCapabilities = selection.capabilities.map(({ id, name, descriptio
     technologies.map(({ id }) => id),
   ));
   const technologies = selection.technologies.filter(({ id }) => relatedTechnologyIds.has(id));
+  const ownSearchTerms = getOwnSearchTerms({ id, name }, capabilityKeywords);
   const searchTerms = [...new Set([
-    ...getOwnSearchTerms({ id, name }, capabilityKeywords),
+    ...ownSearchTerms,
     ...technologies.flatMap((technology) => getOwnSearchTerms(technology, technologyKeywords)),
   ])];
 
-  return { id, name, description, domain, technologies, applications, searchTerms };
+  const contexts = new Map<CapabilityApplicationContext, {
+    applicationIndexes: number[];
+    technologyIds: string[];
+    relatedSearchTerms: string[];
+  }>();
+  for (const context of CapabilityApplicationContextSchema.options) {
+    const applicationIndexes: number[] = [];
+    const contextTechnologyIds = new Set<string>();
+    for (const [index, application] of applications.entries()) {
+      if (application.context !== context) continue;
+      applicationIndexes.push(index);
+      for (const { id } of application.technologies) contextTechnologyIds.add(id);
+    }
+    if (applicationIndexes.length === 0) continue;
+
+    const contextTechnologies = technologies.filter(({ id }) => contextTechnologyIds.has(id));
+    contexts.set(context, {
+      applicationIndexes,
+      technologyIds: contextTechnologies.map(({ id }) => id),
+      relatedSearchTerms: [...new Set(
+        contextTechnologies.flatMap((technology) => getOwnSearchTerms(technology, technologyKeywords)),
+      )],
+    });
+  }
+
+  return { id, name, description, domain, technologies, applications, searchTerms, ownSearchTerms, contexts };
 });
 
 function selectTechnologyRelations<Entity extends { id: string; technologyIds?: readonly string[] }>(
@@ -89,36 +119,76 @@ const knowledgeTechnologies = selection.technologies.map(({ id, name, category }
   const relatedCapabilities = knowledgeCapabilities.filter(({ id: capabilityId, technologies }) =>
     capabilityIds.has(capabilityId) && technologies.some((technology) => technology.id === id),
   );
-  const visibleApplications = relatedCapabilities.flatMap(({ applications }) =>
-    applications.filter(({ technologies }) => technologies.some((technology) => technology.id === id)),
+  const visibleApplications = relatedCapabilities.flatMap(({ id: capabilityId, applications }) =>
+    applications.flatMap((application, applicationIndex) =>
+      application.technologies.some((technology) => technology.id === id)
+        ? [{ capabilityId, applicationIndex, application }]
+        : [],
+    ),
   );
+  const ownSearchTerms = getOwnSearchTerms({ id, name }, technologyKeywords);
   const searchTerms = [...new Set([
-    ...getOwnSearchTerms({ id, name }, technologyKeywords),
-    ...relatedCapabilities.flatMap((capability) => getOwnSearchTerms(capability, capabilityKeywords)),
+    ...ownSearchTerms,
+    ...relatedCapabilities.flatMap(({ ownSearchTerms }) => ownSearchTerms),
   ])];
+  const projects = selectTechnologyRelations(
+    id,
+    selection.projects,
+    getRelatedProjectsByTechnology(data, id),
+    visibleApplications.map(({ application }) => application.project),
+  ).map(({ id, name }) => ({ id, name }));
+  const experiences = selectTechnologyRelations(
+    id,
+    selection.experiences,
+    getRelatedExperiencesByTechnology(data, id),
+    visibleApplications.map(({ application }) => application.experience),
+  ).map(({ id, company, position }) => ({ id, company, position }));
+  const education = selectTechnologyRelations(
+    id,
+    selection.education,
+    getRelatedEducationByTechnology(data, id),
+    visibleApplications.map(({ application }) => application.education),
+  ).map(({ id, program, institution }) => ({ id, program, institution }));
+
+  const contexts = new Map<CapabilityApplicationContext, {
+    applicationReferences: { capabilityId: string; applicationIndex: number }[];
+    capabilityIds: string[];
+    projectIds: string[];
+    experienceIds: string[];
+    educationIds: string[];
+    relatedSearchTerms: string[];
+  }>();
+  for (const context of CapabilityApplicationContextSchema.options) {
+    const contextApplications = visibleApplications.filter(({ application }) => application.context === context);
+    if (contextApplications.length === 0) continue;
+
+    const contextCapabilityIds = new Set(contextApplications.map(({ capabilityId }) => capabilityId));
+    const contextProjectIds = new Set(contextApplications.map(({ application }) => application.project?.id));
+    const contextExperienceIds = new Set(contextApplications.map(({ application }) => application.experience?.id));
+    const contextEducationIds = new Set(contextApplications.map(({ application }) => application.education?.id));
+    const contextCapabilities = relatedCapabilities.filter(({ id }) => contextCapabilityIds.has(id));
+    contexts.set(context, {
+      applicationReferences: contextApplications.map(({ capabilityId, applicationIndex }) => ({
+        capabilityId,
+        applicationIndex,
+      })),
+      capabilityIds: contextCapabilities.map(({ id }) => id),
+      projectIds: projects.filter(({ id }) => contextProjectIds.has(id)).map(({ id }) => id),
+      experienceIds: experiences.filter(({ id }) => contextExperienceIds.has(id)).map(({ id }) => id),
+      educationIds: education.filter(({ id }) => contextEducationIds.has(id)).map(({ id }) => id),
+      relatedSearchTerms: [...new Set(contextCapabilities.flatMap(({ ownSearchTerms }) => ownSearchTerms))],
+    });
+  }
 
   return {
     technology: { id, name, category },
     searchTerms,
+    ownSearchTerms,
+    contexts,
     capabilities: relatedCapabilities.map(({ id, name }) => ({ id, name })),
-    projects: selectTechnologyRelations(
-      id,
-      selection.projects,
-      getRelatedProjectsByTechnology(data, id),
-      visibleApplications.map(({ project }) => project),
-    ).map(({ id, name }) => ({ id, name })),
-    experiences: selectTechnologyRelations(
-      id,
-      selection.experiences,
-      getRelatedExperiencesByTechnology(data, id),
-      visibleApplications.map(({ experience }) => experience),
-    ).map(({ id, company, position }) => ({ id, company, position })),
-    education: selectTechnologyRelations(
-      id,
-      selection.education,
-      getRelatedEducationByTechnology(data, id),
-      visibleApplications.map(({ education }) => education),
-    ).map(({ id, program, institution }) => ({ id, program, institution })),
+    projects,
+    experiences,
+    education,
   };
 });
 

@@ -1,5 +1,6 @@
 ---
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import type { CapabilityApplicationContext } from '../../contracts/capability/capability-application.ts';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Education } from '../../contracts/education/education.ts';
 import type { Experience } from '../../contracts/experience/experience.ts';
@@ -7,17 +8,32 @@ import type { Project } from '../../contracts/project/project.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
 import TechnologyLogo from './TechnologyLogo.astro';
 
+interface ContextualRelations {
+  capabilityIds: readonly string[];
+  projectIds: readonly string[];
+  experienceIds: readonly string[];
+  educationIds: readonly string[];
+}
+
 interface Props {
   technology: Pick<Technology, 'id' | 'name' | 'category'>;
   capabilities: readonly Pick<Capability, 'id' | 'name'>[];
   projects: readonly Pick<Project, 'id' | 'name'>[];
   experiences: readonly Pick<Experience, 'id' | 'company' | 'position'>[];
   education: readonly Pick<Education, 'id' | 'program' | 'institution'>[];
+  contexts: ReadonlyMap<CapabilityApplicationContext, ContextualRelations>;
 }
 
-const { technology, capabilities, projects, experiences, education } = Astro.props;
+const { technology, capabilities, projects, experiences, education, contexts } = Astro.props;
 const { id, name, category } = technology;
 const detailId = `technology-detail-${id}`;
+
+function relationContexts(id: string, dimension: keyof ContextualRelations): string | undefined {
+  return [...contexts]
+    .filter(([, relations]) => relations[dimension].includes(id))
+    .map(([context]) => context)
+    .join(' ') || undefined;
+}
 ---
 
 <article id={detailId} class="technology-detail" data-technology-detail={id} aria-labelledby={`${detailId}-title`}>
@@ -30,37 +46,45 @@ const detailId = `technology-detail-${id}`;
     </button>
   </header>
   {capabilities.length > 0 && (
-    <div class="relations">
+    <div class="relations" data-technology-relations>
       <h5>Capacidades relacionadas</h5>
       <ul role="list">
-        {capabilities.map(({ id, name }) => <li data-relation-id={id}>{name}</li>)}
+        {capabilities.map(({ id, name }) => (
+          <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>{name}</li>
+        ))}
       </ul>
     </div>
   )}
   {projects.length > 0 && (
-    <div class="relations">
+    <div class="relations" data-technology-relations>
       <h5>Proyectos</h5>
       <ul role="list">
-        {projects.map(({ id, name }) => <li data-relation-id={id}>{name}</li>)}
+        {projects.map(({ id, name }) => (
+          <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'projectIds')}>{name}</li>
+        ))}
       </ul>
     </div>
   )}
   {experiences.length > 0 && (
-    <div class="relations">
+    <div class="relations" data-technology-relations>
       <h5>Experiencias</h5>
       <ul role="list">
         {experiences.map(({ id, company, position }) => (
-          <li class="affiliation" data-relation-id={id}><strong>{company}</strong><small>{position}</small></li>
+          <li class="affiliation" data-relation-id={id} data-relation-contexts={relationContexts(id, 'experienceIds')}>
+            <strong>{company}</strong><small>{position}</small>
+          </li>
         ))}
       </ul>
     </div>
   )}
   {education.length > 0 && (
-    <div class="relations">
+    <div class="relations" data-technology-relations>
       <h5>Formación</h5>
       <ul role="list">
         {education.map(({ id, program, institution }) => (
-          <li class="affiliation" data-relation-id={id}><strong>{program}</strong><small>{institution}</small></li>
+          <li class="affiliation" data-relation-id={id} data-relation-contexts={relationContexts(id, 'educationIds')}>
+            <strong>{program}</strong><small>{institution}</small>
+          </li>
         ))}
       </ul>
     </div>
@@ -122,14 +146,14 @@ const detailId = `technology-detail-${id}`;
     list-style: none;
   }
 
-  .affiliation {
+  .affiliation:not([hidden]) {
     display: grid;
     gap: 0.15rem;
     padding-block: 0.65rem;
     line-height: 1.35;
   }
 
-  .affiliation + .affiliation {
+  .affiliation:not([hidden]) ~ .affiliation:not([hidden]) {
     border-block-start: 1px solid var(--knowledge-border);
   }
 

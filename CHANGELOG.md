@@ -40,6 +40,10 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de la fundación visual del portfolio mediante tokens semánticos, estilos globales y un layout base, con una identidad inspirada en Catppuccin Macchiato y temas claro y oscuro. Incluye un encabezado adaptable que permanece visible durante el desplazamiento, navegación por anclas y persistencia de la preferencia de tema. Incorpora un Hero profesional, un diagrama interactivo, indicadores basados en la información profesional e iconografía Lucide. La composición se adapta a móviles, tablets y escritorios, incluidos los viewports horizontales de poca altura.
 - Incorporación de la trayectoria profesional mediante una línea temporal interactiva, con períodos y duraciones calculados, identificación de experiencias vigentes, contribuciones profesionales y proyectos relacionados obtenidos de la información profesional.
 - Incorporación de la categoría de mensajería e integración al contrato de tecnologías.
+- Incorporación de un buscador de Conocimiento profesional basado en nombres, palabras clave editoriales y relaciones explícitas entre capacidades y tecnologías.
+- Incorporación de filtros combinados de búsqueda y contexto de aplicación, con actualización dinámica de resultados y contadores.
+- Filtrado contextual de aplicaciones, tecnologías y relaciones profesionales y académicas, conservando la navegación y el acceso a la información sin JavaScript.
+- Incorporación de estados sin resultados y acciones para limpiar búsquedas y restablecer filtros.
 
 ### Changed
 

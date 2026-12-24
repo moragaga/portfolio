@@ -15,16 +15,16 @@ const { id, name, description, domain, technologies, applications } = Astro.prop
 const applicationCount = applications.length;
 ---
 
-<details id={`capacidad-${id}`} name={`capacidades-${domain}`}>
+<details id={`capacidad-${id}`} name={`capacidades-${domain}`} data-capability-card>
   <summary>
     <strong>{name}</strong>
-    <small>{applicationCount} {applicationCount === 1 ? 'aplicación' : 'aplicaciones'}</small>
+    <small data-application-count>{applicationCount} {applicationCount === 1 ? 'aplicación' : 'aplicaciones'}</small>
     <ChevronDown class="chevron" size={20} aria-hidden="true" />
   </summary>
   <div class="body">
     <p>{description}</p>
     {technologies.length > 0 && (
-      <ul class="tags" aria-label="Tecnologías relacionadas" role="list">
+      <ul class="tags" aria-label="Tecnologías relacionadas" role="list" data-capability-technologies>
         {technologies.map(({ id, category, name }) => (
           <li data-technology-id={id}>
             <TechnologyLogo id={id} category={category} variant="compact" />
@@ -111,7 +111,7 @@ const applicationCount = applications.length;
     padding: 0.15rem 1.2rem 1.2rem;
   }
 
-  .tags {
+  .tags:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
@@ -120,7 +120,7 @@ const applicationCount = applications.length;
     list-style: none;
   }
 
-  .tags li {
+  .tags li:not([hidden]) {
     display: flex;
     align-items: center;
     gap: 0.4rem;

@@ -19,7 +19,7 @@ const contextLabels = {
 const { context, experience, project, education, description, technologies } = Astro.props;
 ---
 
-<li class="evidence">
+<li class="evidence" data-application-context={context}>
   <small>{contextLabels[context]}</small>
   {experience && (
     <div class="affiliation">
