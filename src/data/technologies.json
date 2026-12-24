@@ -267,7 +267,7 @@
   {
     "id": "azure-service-bus",
     "name": "Azure Service Bus",
-    "category": "cloud"
+    "category": "messaging"
   },
   {
     "id": "nodejs",

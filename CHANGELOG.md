@@ -39,6 +39,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de la integración del núcleo de información profesional con Astro, mediante la resolución editorial, el cálculo de experiencia acumulada y las consultas de relaciones profesionales durante la generación estática.
 - Incorporación de la fundación visual del portfolio mediante tokens semánticos, estilos globales y un layout base, con una identidad inspirada en Catppuccin Macchiato y temas claro y oscuro. Incluye un encabezado adaptable que permanece visible durante el desplazamiento, navegación por anclas y persistencia de la preferencia de tema. Incorpora un Hero profesional, un diagrama interactivo, indicadores basados en la información profesional e iconografía Lucide. La composición se adapta a móviles, tablets y escritorios, incluidos los viewports horizontales de poca altura.
 - Incorporación de la trayectoria profesional mediante una línea temporal interactiva, con períodos y duraciones calculados, identificación de experiencias vigentes, contribuciones profesionales y proyectos relacionados obtenidos de la información profesional.
+- Incorporación de la categoría de mensajería e integración al contrato de tecnologías.
 
 ### Changed
 
@@ -48,6 +49,8 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Compactación del interlineado de los valores de los indicadores profesionales y alineación de sus descripciones al pie de cada fila.
 - Separación del resumen profesional en un bloque propio y distribución de las contribuciones en una o dos columnas según el espacio disponible.
 - Presentación de los proyectos relacionados mediante etiquetas compactas que se ajustan al ancho disponible.
+- Consolidación del inventario profesional y académico, incluyendo herramientas de desarrollo, aplicaciones de capacidades y depuración editorial de conocimientos de incidencia limitada. El inventario reúne 110 tecnologías, 75 capacidades y 267 aplicaciones.
+- Reclasificación de Azure Service Bus como mensajería e integración, reservando Cloud para proveedores de plataformas.
 
 ### Fixed
 

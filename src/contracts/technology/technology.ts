@@ -10,6 +10,7 @@ export const TechnologyCategorySchema = z.enum([
   'data-format',
   'data-platform',
   'cloud',
+  'messaging',
   'runtime',
   'infrastructure',
   'tooling',
