@@ -1,10 +1,12 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
+import CapabilityCard from './CapabilityCard.astro';
 import KnowledgeNavigation from './KnowledgeNavigation.astro';
 
 interface Props {
-  capabilities: readonly Capability[];
+  capabilities: readonly ComponentProps<typeof CapabilityCard>[];
   technologies: readonly Technology[];
 }
 
@@ -118,8 +120,10 @@ const views = [
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
                   <p class="group-count">{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
-                  <ul>
-                    {group.members.map(({ name }) => <li>{name}</li>)}
+                  <ul class:list={[{ 'capability-cards': id === 'capacidades' }]} role={id === 'capacidades' ? 'list' : undefined}>
+                    {group.members.map((member) => (
+                      <li>{'applications' in member ? <CapabilityCard {...member} /> : member.name}</li>
+                    ))}
                   </ul>
                 </section>
               ))}
@@ -267,6 +271,14 @@ const views = [
     margin-block-start: 0.5rem;
     color: var(--color-text-muted);
     font-size: 0.875rem;
+  }
+
+  .capability-cards {
+    display: grid;
+    gap: 0.65rem;
+    margin-block-start: 0.65rem;
+    padding: 0;
+    list-style: none;
   }
 
   @media (max-width: 1050px) {

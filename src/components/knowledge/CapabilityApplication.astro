@@ -1,0 +1,98 @@
+---
+import type { CapabilityApplicationContext } from '../../contracts/capability/capability-application.ts';
+import type { Technology } from '../../contracts/technology/technology.ts';
+import type { ResolvedCapabilityApplication } from '../../domain/professional-queries.ts';
+
+interface Props extends Omit<ResolvedCapabilityApplication, 'capability' | 'technologies'> {
+  technologies: readonly Pick<Technology, 'id' | 'name'>[];
+}
+
+const contextLabels = {
+  'professional-recent': 'Profesional reciente',
+  'professional-historical': 'Profesional histórico',
+  academic: 'Académico',
+  experimental: 'Experimental',
+  planned: 'Planificado',
+} satisfies Record<CapabilityApplicationContext, string>;
+
+const { context, experience, project, education, description, technologies } = Astro.props;
+---
+
+<li class="evidence">
+  <small>{contextLabels[context]}</small>
+  {experience && (
+    <div class="affiliation">
+      <strong>{experience.company}</strong>
+      <small>{experience.position}</small>
+    </div>
+  )}
+  {project && <p class="project">{project.name}</p>}
+  {education && (
+    <div class="affiliation">
+      <strong>{education.institution}</strong>
+      <small>{education.program}</small>
+    </div>
+  )}
+  {description && <p class="description">{description}</p>}
+  {technologies.length > 0 && (
+    <ul class="tags" aria-label="Tecnologías relacionadas" role="list">
+      {technologies.map(({ id, name }) => <li data-technology-id={id}>{name}</li>)}
+    </ul>
+  )}
+</li>
+
+<style>
+  .evidence {
+    padding-block: 0.9rem;
+    border-block-start: 1px solid var(--knowledge-border);
+  }
+
+  small {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .affiliation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-block: 0.35rem;
+  }
+
+  .affiliation strong {
+    line-height: 1.35;
+  }
+
+  .affiliation + .affiliation {
+    border-block-start: 1px solid var(--knowledge-border);
+  }
+
+  .project {
+    max-inline-size: 100%;
+    margin-block: 0.35rem;
+    padding: 0.3rem 0.4rem;
+    color: var(--color-accent);
+    font-size: 1rem;
+  }
+
+  .description {
+    margin-block: 0.6rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block: 0.7rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    max-inline-size: 100%;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.45rem;
+    font-size: 0.85rem;
+  }
+</style>
