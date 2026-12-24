@@ -1278,13 +1278,12 @@
           "oracle-database",
           "mysql",
           "sql-server",
-          "sqlite",
           "php",
           "java",
           "mysql-workbench",
           "ssms"
         ],
-        "description": "Formación en acceso y persistencia relacional en aplicaciones web y móviles."
+        "description": "Formación en acceso y persistencia relacional en aplicaciones académicas."
       },
       {
         "context": "academic",
@@ -1336,15 +1335,6 @@
           "json"
         ],
         "description": "Utilización de persistencia documental para representar proyecciones operacionales de configuraciones, diferenciándolas de la información autoritativa almacenada externamente."
-      },
-      {
-        "context": "academic",
-        "educationId": "duoc-computer-engineering",
-        "technologyIds": [
-          "mongodb",
-          "java"
-        ],
-        "description": "Uso académico de MongoDB como mecanismo de persistencia en una aplicación móvil."
       },
       {
         "context": "academic",
@@ -3202,26 +3192,6 @@
           "mysql-workbench"
         ],
         "description": "Desarrollo académico de aplicaciones web mediante PHP con persistencia en MySQL."
-      }
-    ]
-  },
-  {
-    "id": "mobile-application-development",
-    "name": "Desarrollo de aplicaciones móviles",
-    "description": "Desarrollo de aplicaciones para dispositivos móviles e integración de interfaces y mecanismos de persistencia.",
-    "domain": "frontend",
-    "applications": [
-      {
-        "context": "academic",
-        "educationId": "duoc-computer-engineering",
-        "technologyIds": [
-          "java",
-          "android",
-          "android-studio",
-          "sqlite",
-          "mongodb"
-        ],
-        "description": "Desarrollo académico de una aplicación Android con interfaz web y persistencia mediante SQLite y MongoDB para funcionamiento con y sin conexión."
       }
     ]
   },

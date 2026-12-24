@@ -485,16 +485,6 @@
     "category": "language"
   },
   {
-    "id": "android",
-    "name": "Android",
-    "category": "infrastructure"
-  },
-  {
-    "id": "android-studio",
-    "name": "Android Studio",
-    "category": "tooling"
-  },
-  {
     "id": "visual-studio",
     "name": "Visual Studio",
     "category": "tooling"
