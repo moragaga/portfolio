@@ -168,7 +168,11 @@
       "domain-lifecycle-modeling",
       "job-execution-coordination",
       "state-consistency-reconciliation",
-      "dependency-modeling-resolution"
+      "dependency-modeling-resolution",
+      "php-web-development",
+      "machine-learning-fundamentals",
+      "continuous-integration-delivery",
+      "container-orchestration"
     ],
     "technologyIds": [
       "python",
@@ -266,7 +270,21 @@
       "azure-key-vault",
       "owasp-zap",
       "ssh",
-      "microsoft-entra-id"
+      "microsoft-entra-id",
+      "plsql",
+      "visual-studio",
+      "netbeans",
+      "django",
+      "mysql-workbench",
+      "ssms",
+      "pycharm",
+      "mongodb-compass",
+      "kubernetes",
+      "jenkins",
+      "vscode",
+      "webstorm",
+      "datagrip",
+      "dbeaver"
     ],
     "projectIds": [
       "atlanticus",
