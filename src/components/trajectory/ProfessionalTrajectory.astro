@@ -25,6 +25,13 @@ const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current'
   )}
 </section>
 
+<script>
+  import { keepOpenedDetailsVisible } from '../../utils/details-scroll.ts';
+
+  const timeline = document.querySelector<HTMLElement>('#trayectoria .timeline');
+  if (timeline) keepOpenedDetailsVisible(timeline);
+</script>
+
 <style>
   .trajectory {
     padding-block-start: var(--space-section);
@@ -44,5 +51,9 @@ const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current'
     margin-block-start: clamp(var(--space-medium), 3vw, 2rem);
     padding-inline-start: var(--space-medium);
     list-style: none;
+  }
+
+  .timeline :global(details[name] > summary) {
+    scroll-margin-block-start: var(--space-small);
   }
 </style>

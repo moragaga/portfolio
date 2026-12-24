@@ -136,6 +136,8 @@ const views = [
 </section>
 
 <script>
+  import { keepOpenedDetailsVisible } from '../../utils/details-scroll.ts';
+
   function connectSelectionLinks(
     links: NodeListOf<HTMLAnchorElement>,
     select: (id: string) => void,
@@ -160,6 +162,7 @@ const views = [
   }
 
   for (const explorer of document.querySelectorAll<HTMLElement>('[data-knowledge-explorer]')) {
+    keepOpenedDetailsVisible(explorer);
     const views = explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]');
     const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
     let activeView: string | undefined;
@@ -279,6 +282,10 @@ const views = [
     margin-block-start: 0.65rem;
     padding: 0;
     list-style: none;
+  }
+
+  .capability-cards :global(details[name] > summary) {
+    scroll-margin-block-start: var(--space-small);
   }
 
   @media (max-width: 1050px) {
