@@ -321,9 +321,10 @@
         "context": "academic",
         "educationId": "puc-python-diploma",
         "technologyIds": [
-          "python"
+          "python",
+          "pycharm"
         ],
-        "description": "Formación especializada en desarrollo de software mediante Python."
+        "description": "Formación especializada en desarrollo de software mediante Python y PyCharm."
       },
       {
         "context": "professional-recent",
@@ -438,6 +439,16 @@
           "csharp"
         ],
         "description": "Desarrollo parcial de un prototipo independiente orientado a explorar mecanismos de tokenización financiera."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "csharp",
+          "dotnet-framework",
+          "visual-studio"
+        ],
+        "description": "Formación en desarrollo de software mediante C# y .NET Framework utilizando Visual Studio."
       }
     ]
   },
@@ -492,6 +503,16 @@
           "javascript"
         ],
         "description": "Continuidad del desarrollo y evolución de funcionalidades interactivas para aplicaciones de visualización operacional."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "javascript",
+          "nodejs",
+          "express"
+        ],
+        "description": "Desarrollo académico de aplicaciones mediante JavaScript, Node.js y Express."
       }
     ]
   },
@@ -561,6 +582,31 @@
           "sql-server"
         ],
         "description": "Definición de mecanismos de selección y adquisición de información relacional requerida por procesos industriales."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "sql",
+          "plsql",
+          "tsql",
+          "oracle-database",
+          "sql-server",
+          "ssms"
+        ],
+        "description": "Formación en programación de bases de datos relacionales mediante SQL, PL/SQL y T-SQL."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "sql",
+          "mysql",
+          "python",
+          "pandas",
+          "mysql-workbench"
+        ],
+        "description": "Formación en consultas relacionales y tratamiento de información mediante Python y MySQL."
       }
     ]
   },
@@ -598,6 +644,26 @@
           "nestjs"
         ],
         "description": "Organización de servicios y componentes backend mediante clases y mecanismos de composición proporcionados por NestJS."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "java",
+          "csharp",
+          "netbeans",
+          "visual-studio"
+        ],
+        "description": "Formación en programación orientada a objetos mediante Java y C#."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python",
+          "pycharm"
+        ],
+        "description": "Formación en programación orientada a objetos mediante Python."
       }
     ]
   },
@@ -618,6 +684,16 @@
           "nestjs"
         ],
         "description": "Migración y adaptación de servicios REST e integración de servicios externos dentro de una plataforma institucional existente."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python",
+          "django",
+          "json"
+        ],
+        "description": "Formación en integración de servicios web y consumo de API mediante Python."
       }
     ]
   },
@@ -808,6 +884,16 @@
           "dash"
         ],
         "description": "Continuidad del desarrollo y evolución de componentes backend para adquisición, procesamiento y presentación de información operacional."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python",
+          "django",
+          "pycharm"
+        ],
+        "description": "Formación en desarrollo de aplicaciones web mediante Python y Django."
       }
     ]
   },
@@ -1179,6 +1265,31 @@
           "sqlite"
         ],
         "description": "Diseño e implementación de catálogo persistente mediante SQLite, con historial de inventarios, relaciones de dependencias, publicaciones versionadas y composiciones seleccionadas."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "oracle-database",
+          "mysql",
+          "sql-server",
+          "sqlite",
+          "php",
+          "java",
+          "mysql-workbench",
+          "ssms"
+        ],
+        "description": "Formación en acceso y persistencia relacional en aplicaciones web y móviles."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python",
+          "mysql",
+          "mysql-workbench"
+        ],
+        "description": "Formación en acceso y persistencia de información relacional mediante Python y MySQL."
       }
     ]
   },
@@ -1219,6 +1330,26 @@
           "json"
         ],
         "description": "Utilización de persistencia documental para representar proyecciones operacionales de configuraciones, diferenciándolas de la información autoritativa almacenada externamente."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "mongodb",
+          "java"
+        ],
+        "description": "Uso académico de MongoDB como mecanismo de persistencia en una aplicación móvil."
+      },
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python",
+          "mongodb",
+          "json",
+          "mongodb-compass"
+        ],
+        "description": "Formación en acceso y persistencia de información documental mediante Python y MongoDB."
       }
     ]
   },
@@ -1295,6 +1426,15 @@
           "parquet"
         ],
         "description": "Diseño de mecanismos configurables de extracción, normalización, transformación y materialización de información operacional heterogénea, separando las responsabilidades de adquisición, procesamiento y persistencia."
+      },
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "sql-server",
+          "ssis"
+        ],
+        "description": "Construcción académica de procesos de extracción, transformación y carga mediante SQL Server Integration Services."
       }
     ]
   },
@@ -1908,6 +2048,15 @@
           "gunicorn"
         ],
         "description": "Construcción, configuración y evolución de entornos de ejecución mediante contenedores para aplicaciones operacionales Python, considerando dependencias, mecanismos de arranque, validación funcional y condiciones de ejecución."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "docker",
+          "nodejs"
+        ],
+        "description": "Construcción y ejecución de contenedores para aplicaciones Node.js."
       }
     ]
   },
@@ -1973,7 +2122,12 @@
       {
         "context": "academic",
         "educationId": "uchile-devops-fundamentals",
-        "description": "Formación en fundamentos de DevOps y prácticas relacionadas con la integración entre desarrollo y operaciones."
+        "technologyIds": [
+          "docker",
+          "kubernetes",
+          "jenkins"
+        ],
+        "description": "Formación en integración entre desarrollo y operaciones mediante contenedores, orquestación y automatización."
       },
       {
         "context": "professional-recent",
@@ -2342,6 +2496,14 @@
           "azure-devops"
         ],
         "description": "Gestión de cambios y ramas de desarrollo, incluyendo mecanismos de trabajo paralelo mediante Git Worktrees cuando resulta necesario."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "git"
+        ],
+        "description": "Uso de Git en el flujo académico de desarrollo y entrega de software."
       }
     ]
   },
@@ -2834,6 +2996,16 @@
           "gunicorn"
         ],
         "description": "Diseño e implementación de workflows diferenciados para la construcción y distribución de soluciones backend y web, incorporando paquetes versionados, dependencias bloqueadas, manifiestos, recursos de ejecución, preservación selectiva de configuraciones y mecanismos de reconstrucción y actualización de distribuciones."
+      },
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "nodejs",
+          "docker",
+          "jenkins"
+        ],
+        "description": "Formación práctica en construcción y preparación de entregas de aplicaciones."
       }
     ]
   },
@@ -3004,6 +3176,95 @@
           "json"
         ],
         "description": "Evolución directa de los fundamentos de composición y configuración de interfaces operacionales durante la continuidad del ecosistema ADA."
+      }
+    ]
+  },
+  {
+    "id": "php-web-development",
+    "name": "Desarrollo de aplicaciones web con PHP",
+    "description": "Desarrollo de aplicaciones web mediante PHP e integración con mecanismos de persistencia.",
+    "domain": "backend",
+    "applications": [
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "php",
+          "mysql",
+          "mysql-workbench"
+        ],
+        "description": "Desarrollo académico de aplicaciones web mediante PHP con persistencia en MySQL."
+      }
+    ]
+  },
+  {
+    "id": "mobile-application-development",
+    "name": "Desarrollo de aplicaciones móviles",
+    "description": "Desarrollo de aplicaciones para dispositivos móviles e integración de interfaces y mecanismos de persistencia.",
+    "domain": "frontend",
+    "applications": [
+      {
+        "context": "academic",
+        "educationId": "duoc-computer-engineering",
+        "technologyIds": [
+          "java",
+          "android",
+          "android-studio",
+          "sqlite",
+          "mongodb"
+        ],
+        "description": "Desarrollo académico de una aplicación Android con interfaz web y persistencia mediante SQLite y MongoDB para funcionamiento con y sin conexión."
+      }
+    ]
+  },
+  {
+    "id": "machine-learning-fundamentals",
+    "name": "Fundamentos de aprendizaje automático",
+    "description": "Fundamentos de preparación de datos y técnicas de aprendizaje automático.",
+    "domain": "data-engineering",
+    "applications": [
+      {
+        "context": "academic",
+        "educationId": "puc-python-diploma",
+        "technologyIds": [
+          "python"
+        ],
+        "description": "Formación en fundamentos de aprendizaje automático, incluyendo preprocesamiento, regresión, clasificación, redes neuronales y aprendizaje no supervisado."
+      }
+    ]
+  },
+  {
+    "id": "continuous-integration-delivery",
+    "name": "Integración y entrega continua",
+    "description": "Automatización de flujos de integración, construcción y preparación de entregas de software.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "git",
+          "jenkins",
+          "docker"
+        ],
+        "description": "Aplicación académica de un flujo de integración y entrega continua mediante Git, Jenkins y Docker."
+      }
+    ]
+  },
+  {
+    "id": "container-orchestration",
+    "name": "Orquestación de contenedores",
+    "description": "Configuración y gestión de aplicaciones ejecutadas mediante plataformas de orquestación de contenedores.",
+    "domain": "devops",
+    "applications": [
+      {
+        "context": "academic",
+        "educationId": "uchile-devops-fundamentals",
+        "technologyIds": [
+          "docker",
+          "kubernetes"
+        ],
+        "description": "Formación práctica en ejecución y orquestación de aplicaciones mediante Docker y Kubernetes."
       }
     ]
   }

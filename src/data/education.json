@@ -6,7 +6,28 @@
     "type": "degree",
     "status": "completed",
     "startDate": "2016-03",
-    "endDate": "2019-12"
+    "endDate": "2019-12",
+    "technologyIds": [
+      "java",
+      "csharp",
+      "php",
+      "sql",
+      "plsql",
+      "tsql",
+      "oracle-database",
+      "mysql",
+      "sql-server",
+      "sqlite",
+      "mongodb",
+      "dotnet-framework",
+      "android",
+      "visual-studio",
+      "android-studio",
+      "netbeans",
+      "mysql-workbench",
+      "ssms",
+      "ssis"
+    ]
   },
   {
     "id": "puc-python-diploma",
@@ -17,7 +38,17 @@
     "startDate": "2021-11",
     "endDate": "2022-09",
     "technologyIds": [
-      "python"
+      "python",
+      "django",
+      "mongodb",
+      "mysql",
+      "pycharm",
+      "mongodb-compass",
+      "mysql-workbench",
+      "sql",
+      "pandas",
+      "csv",
+      "json"
     ]
   },
   {
@@ -62,6 +93,15 @@
     "type": "course",
     "status": "completed",
     "startDate": "2025-10",
-    "endDate": "2025-11"
+    "endDate": "2025-11",
+    "technologyIds": [
+      "javascript",
+      "nodejs",
+      "express",
+      "docker",
+      "kubernetes",
+      "jenkins",
+      "git"
+    ]
   }
 ]

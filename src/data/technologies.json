@@ -478,5 +478,65 @@
     "id": "microsoft-entra-id",
     "name": "Microsoft Entra ID",
     "category": "security"
+  },
+  {
+    "id": "plsql",
+    "name": "PL/SQL",
+    "category": "language"
+  },
+  {
+    "id": "android",
+    "name": "Android",
+    "category": "infrastructure"
+  },
+  {
+    "id": "android-studio",
+    "name": "Android Studio",
+    "category": "tooling"
+  },
+  {
+    "id": "visual-studio",
+    "name": "Visual Studio",
+    "category": "tooling"
+  },
+  {
+    "id": "netbeans",
+    "name": "Apache NetBeans",
+    "category": "tooling"
+  },
+  {
+    "id": "django",
+    "name": "Django",
+    "category": "framework"
+  },
+  {
+    "id": "mysql-workbench",
+    "name": "MySQL Workbench",
+    "category": "tooling"
+  },
+  {
+    "id": "ssms",
+    "name": "SQL Server Management Studio",
+    "category": "tooling"
+  },
+  {
+    "id": "pycharm",
+    "name": "PyCharm",
+    "category": "tooling"
+  },
+  {
+    "id": "mongodb-compass",
+    "name": "MongoDB Compass",
+    "category": "tooling"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "category": "infrastructure"
+  },
+  {
+    "id": "jenkins",
+    "name": "Jenkins",
+    "category": "tooling"
   }
 ]
