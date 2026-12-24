@@ -419,7 +419,8 @@
         "technologyIds": [
           "csharp",
           "dotnet-framework",
-          "aspnet-mvc"
+          "aspnet-mvc",
+          "visual-studio"
         ],
         "description": "Desarrollo y modernización de funcionalidades de aplicaciones web mediante C# y .NET Framework."
       },
@@ -529,7 +530,9 @@
         "technologyIds": [
           "typescript",
           "nestjs",
-          "angular"
+          "angular",
+          "vscode",
+          "webstorm"
         ],
         "description": "Desarrollo y adaptación de componentes backend y frontend mediante TypeScript durante la modernización de una plataforma institucional."
       },
@@ -557,7 +560,8 @@
         "technologyIds": [
           "sql",
           "tsql",
-          "sql-server"
+          "sql-server",
+          "ssms"
         ],
         "description": "Traslado de lógica de procesamiento desde planillas hacia consultas y procedimientos almacenados."
       },
@@ -681,7 +685,8 @@
           "typescript",
           "nodejs",
           "express",
-          "nestjs"
+          "nestjs",
+          "postman"
         ],
         "description": "Migración y adaptación de servicios REST e integración de servicios externos dentro de una plataforma institucional existente."
       },
@@ -1306,7 +1311,8 @@
         "technologyIds": [
           "typescript",
           "mongodb",
-          "mongoose"
+          "mongoose",
+          "mongodb-compass"
         ],
         "description": "Integración de mecanismos de persistencia documental mediante MongoDB y Mongoose dentro de servicios backend institucionales."
       },
@@ -2191,7 +2197,8 @@
         "technologyIds": [
           "typescript",
           "nestjs",
-          "angular"
+          "angular",
+          "postman"
         ],
         "description": "Validación funcional de servicios backend y componentes de interfaz durante la adaptación de una plataforma institucional."
       },
@@ -2295,7 +2302,8 @@
         "technologyIds": [
           "csharp",
           "dotnet-framework",
-          "aspnet-mvc"
+          "aspnet-mvc",
+          "visual-studio"
         ],
         "description": "Investigación de comportamientos y problemas funcionales mediante inspección del código y análisis de reglas de negocio existentes."
       },

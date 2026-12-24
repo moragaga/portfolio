@@ -538,5 +538,25 @@
     "id": "jenkins",
     "name": "Jenkins",
     "category": "tooling"
+  },
+  {
+    "id": "vscode",
+    "name": "Visual Studio Code",
+    "category": "tooling"
+  },
+  {
+    "id": "webstorm",
+    "name": "WebStorm",
+    "category": "tooling"
+  },
+  {
+    "id": "datagrip",
+    "name": "DataGrip",
+    "category": "tooling"
+  },
+  {
+    "id": "dbeaver",
+    "name": "DBeaver",
+    "category": "tooling"
   }
 ]
