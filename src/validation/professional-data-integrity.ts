@@ -64,6 +64,12 @@ export function validateProfessionalDataIntegrity(data: ProfessionalData): Integ
     ids?.forEach((id, index) => checkReference(id, target, [...path, index]));
   }
 
+  for (const collection of ['capabilities', 'technologies'] as const) {
+    for (const id of Object.keys(data.searchKeywords[collection])) {
+      checkReference(id, collection, ['searchKeywords', collection, id]);
+    }
+  }
+
   data.experiences.forEach((experience, index) => {
     checkReferenceList(experience.technologyIds, 'technologies', ['experiences', index, 'technologyIds']);
   });

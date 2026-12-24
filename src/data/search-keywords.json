@@ -1,0 +1,841 @@
+{
+  "capabilities": {
+    "modular-software-design": [
+      "Modular architecture",
+      "arquitectura modular",
+      "separation of concerns",
+      "composición",
+      "reutilización",
+      "desacoplamiento"
+    ],
+    "configurable-processing": [
+      "Configuration-driven design",
+      "diseño declarativo",
+      "parametrización",
+      "extensibilidad"
+    ],
+    "configuration-versioning": [
+      "Configuration management",
+      "configuration versioning",
+      "snapshots",
+      "control de cambios"
+    ],
+    "architecture-tradeoffs": [
+      "Architecture trade-offs",
+      "architectural decisions",
+      "decisiones arquitectónicas"
+    ],
+    "software-evolution": [
+      "Software modernization",
+      "refactorización",
+      "evolución arquitectónica"
+    ],
+    "typed-python-development": [
+      "Type hints",
+      "type annotations",
+      "tipado estático",
+      "Python typing"
+    ],
+    "concurrent-processing": [
+      "Concurrency",
+      "parallelism",
+      "concurrencia",
+      "paralelización",
+      "sincronización"
+    ],
+    "dotnet-development": [
+      "DotNet development"
+    ],
+    "typescript-development": [
+      "Type safety",
+      "static typing"
+    ],
+    "relational-programming": [
+      "Stored procedures",
+      "procedimientos almacenados",
+      "SQL queries",
+      "consultas SQL"
+    ],
+    "object-oriented-programming": [
+      "POO",
+      "OOP",
+      "Object-Oriented Programming",
+      "encapsulación",
+      "composición"
+    ],
+    "rest-service-development": [
+      "REST API",
+      "RESTful",
+      "HTTP services",
+      "web services"
+    ],
+    "backend-contract-validation": [
+      "API contracts",
+      "schema validation",
+      "data contracts",
+      "contract validation"
+    ],
+    "dotnet-web-development": [
+      "server-side development",
+      "lógica de negocio"
+    ],
+    "python-web-backend": [
+      "server-side development"
+    ],
+    "component-based-ui": [
+      "Component-based UI",
+      "component composition",
+      "componentes reutilizables"
+    ],
+    "reactive-state-management": [
+      "State management",
+      "reactive programming",
+      "programación reactiva"
+    ],
+    "operational-dashboards": [
+      "Dashboards",
+      "KPI",
+      "indicadores",
+      "data visualization",
+      "visualización de datos"
+    ],
+    "responsive-web-development": [
+      "Responsive design",
+      "diseño responsivo"
+    ],
+    "selective-ui-updates": [
+      "Selective updates",
+      "partial updates",
+      "actualización parcial"
+    ],
+    "relational-persistence": [
+      "Relational databases",
+      "RDBMS",
+      "data persistence",
+      "persistencia de datos"
+    ],
+    "document-persistence": [
+      "Document database",
+      "document storage",
+      "document persistence"
+    ],
+    "object-storage": [
+      "Object storage",
+      "file storage"
+    ],
+    "etl-development": [
+      "Extract Transform Load",
+      "data pipelines",
+      "integración de datos"
+    ],
+    "industrial-data-acquisition": [
+      "Industrial data",
+      "data acquisition",
+      "datos operacionales"
+    ],
+    "data-modeling-normalization": [
+      "Data modeling",
+      "data normalization",
+      "schema compatibility",
+      "esquemas de datos"
+    ],
+    "data-quality-integrity": [
+      "Data quality",
+      "data integrity",
+      "deduplicación",
+      "data validation"
+    ],
+    "columnar-data-processing": [
+      "Columnar processing",
+      "columnar storage",
+      "particionamiento",
+      "materialización de datos"
+    ],
+    "operational-time-processing": [
+      "Temporal modeling",
+      "time zones",
+      "zonas horarias",
+      "operational calendar",
+      "turnos operacionales"
+    ],
+    "data-reprocessing": [
+      "Incremental processing",
+      "idempotency",
+      "reprocessing",
+      "reprocesamiento",
+      "data recovery"
+    ],
+    "data-availability-freshness": [
+      "Data freshness",
+      "data availability",
+      "data coverage",
+      "vigencia de datos"
+    ],
+    "data-processing-optimization": [
+      "Data processing optimization",
+      "query optimization",
+      "optimización de consultas"
+    ],
+    "heterogeneous-system-integration": [
+      "System integration",
+      "integración de aplicaciones",
+      "interoperabilidad"
+    ],
+    "message-file-integration": [
+      "Message processing",
+      "asynchronous messaging",
+      "mensajería asíncrona",
+      "batch processing",
+      "procesamiento por lotes"
+    ],
+    "process-automation": [
+      "Process automation",
+      "task automation",
+      "workflow automation"
+    ],
+    "reproducible-development-environments": [
+      "Reproducible environments",
+      "development environments",
+      "reproducibilidad"
+    ],
+    "container-builds": [
+      "Containerization",
+      "contenerización",
+      "container images",
+      "imágenes de contenedores"
+    ],
+    "package-management": [
+      "Package management",
+      "dependency management",
+      "software packaging"
+    ],
+    "corporate-platform-integration": [
+      "Deployment integration",
+      "corporate deployment"
+    ],
+    "automated-testing": [
+      "Automated testing",
+      "unit testing",
+      "integration testing",
+      "pruebas unitarias",
+      "mocking"
+    ],
+    "integration-validation": [
+      "Functional testing",
+      "integration testing",
+      "validación de contratos"
+    ],
+    "code-quality": [
+      "Code quality",
+      "coding standards",
+      "maintainability",
+      "static analysis",
+      "análisis estático"
+    ],
+    "local-security-quality-review": [
+      "Security testing",
+      "static analysis",
+      "análisis de seguridad"
+    ],
+    "application-debugging": [
+      "Debugging",
+      "troubleshooting",
+      "diagnóstico de errores"
+    ],
+    "performance-diagnosis": [
+      "Performance analysis",
+      "performance troubleshooting",
+      "resource consumption"
+    ],
+    "application-observability": [
+      "Observability",
+      "observabilidad",
+      "logging",
+      "structured logging",
+      "event logging"
+    ],
+    "source-control": [
+      "Version control",
+      "source control",
+      "VCS",
+      "branching"
+    ],
+    "collaborative-review": [
+      "Code review",
+      "pull requests",
+      "collaborative development"
+    ],
+    "connectivity-diagnostics": [
+      "Network troubleshooting",
+      "DNS",
+      "HTTP",
+      "certificados"
+    ],
+    "messaging-transport-diagnostics": [
+      "AMQP",
+      "WebSocket",
+      "transport protocols",
+      "messaging protocols"
+    ],
+    "application-access-security": [
+      "Authentication",
+      "authorization",
+      "JWT",
+      "access control",
+      "control de acceso"
+    ],
+    "secure-data-access": [
+      "Secrets management",
+      "credential management",
+      "gestión de credenciales"
+    ],
+    "sensitive-data-protection": [
+      "Pseudonymization",
+      "seudonimización",
+      "tokenization",
+      "tokenización",
+      "data protection"
+    ],
+    "hands-on-technical-leadership": [
+      "Tech Lead",
+      "Technical Lead",
+      "hands-on leadership",
+      "technical leadership"
+    ],
+    "technical-decision-making": [
+      "Technical decision-making",
+      "technology assessment",
+      "evaluación tecnológica"
+    ],
+    "technical-debt-management": [
+      "Technical debt",
+      "maintainability",
+      "refactorización"
+    ],
+    "technical-mentoring": [
+      "Mentoring",
+      "knowledge transfer",
+      "technical coaching"
+    ],
+    "technical-coordination": [
+      "Technical coordination",
+      "engineering coordination",
+      "technical guidance"
+    ],
+    "technology-adoption": [
+      "Technology adoption",
+      "developer enablement",
+      "onboarding técnico"
+    ],
+    "collaborative-design": [
+      "AI-assisted design",
+      "AI-assisted engineering",
+      "inteligencia artificial",
+      "AI"
+    ],
+    "agent-task-coordination": [
+      "AI agents",
+      "coding agents",
+      "agent coordination",
+      "delegación de tareas",
+      "inteligencia artificial",
+      "AI"
+    ],
+    "context-management": [
+      "Context management",
+      "knowledge management",
+      "inteligencia artificial",
+      "IA",
+      "AI"
+    ],
+    "human-validation": [
+      "Human-in-the-loop",
+      "HITL",
+      "human oversight",
+      "supervisión humana",
+      "inteligencia artificial",
+      "AI"
+    ],
+    "cross-platform-engineering-automation": [
+      "Cross-platform automation",
+      "build automation",
+      "portabilidad"
+    ],
+    "software-build-distribution": [
+      "Build engineering",
+      "release engineering",
+      "artefactos de software",
+      "reproducible builds"
+    ],
+    "domain-lifecycle-modeling": [
+      "Domain modeling",
+      "lifecycle management",
+      "transiciones de estado"
+    ],
+    "job-execution-coordination": [
+      "Job coordination",
+      "distributed coordination",
+      "leases",
+      "fencing",
+      "exclusión mutua",
+      "cooperative shutdown"
+    ],
+    "state-consistency-reconciliation": [
+      "State reconciliation",
+      "state consistency",
+      "recuperación de estado",
+      "detección de conflictos"
+    ],
+    "dependency-modeling-resolution": [
+      "Dependency resolution",
+      "dependency management",
+      "propagación de cambios"
+    ],
+    "configuration-driven-ui": [
+      "Configuration-driven UI",
+      "declarative UI",
+      "interfaces declarativas",
+      "composición dinámica"
+    ],
+    "machine-learning-fundamentals": [
+      "Machine Learning",
+      "ML",
+      "regresión",
+      "clasificación",
+      "redes neuronales",
+      "aprendizaje no supervisado"
+    ],
+    "continuous-integration-delivery": [
+      "CI",
+      "CD",
+      "CI/CD",
+      "continuous integration",
+      "continuous delivery"
+    ],
+    "container-orchestration": [
+      "Container orchestration"
+    ]
+  },
+  "technologies": {
+    "csharp": [
+      "CSharp",
+      "C Sharp"
+    ],
+    "typescript": [
+      "TS"
+    ],
+    "javascript": [
+      "JS",
+      "ECMAScript"
+    ],
+    "sql": [
+      "Structured Query Language",
+      "lenguaje de consultas"
+    ],
+    "tsql": [
+      "TSQL",
+      "Transact-SQL"
+    ],
+    "html": [
+      "HyperText Markup Language"
+    ],
+    "css": [
+      "Cascading Style Sheets",
+      "hojas de estilo"
+    ],
+    "markdown": [
+      "MD"
+    ],
+    "flask": [
+      "Microframework"
+    ],
+    "dash": [
+      "Plotly Dash",
+      "dashboards"
+    ],
+    "nestjs": [
+      "Nest.js"
+    ],
+    "express": [
+      "Express.js",
+      "ExpressJS"
+    ],
+    "dotnet-framework": [
+      "DotNet Framework",
+      "DotNet"
+    ],
+    "aspnet-mvc": [
+      "ASPNET MVC",
+      "ASP NET MVC",
+      "Model View Controller"
+    ],
+    "entity-framework": [
+      "EF",
+      "ORM",
+      "Object Relational Mapping"
+    ],
+    "razor": [
+      "Razor View Engine"
+    ],
+    "plotly": [
+      "Visualización de datos",
+      "data visualization"
+    ],
+    "selenium": [
+      "Automatización web",
+      "browser automation"
+    ],
+    "pandas": [
+      "DataFrame"
+    ],
+    "numpy": [
+      "Numerical Python",
+      "cálculo numérico"
+    ],
+    "pyarrow": [
+      "Apache Arrow"
+    ],
+    "pyspark": [
+      "Spark Python"
+    ],
+    "sqlalchemy": [
+      "ORM",
+      "Object Relational Mapping"
+    ],
+    "pyodbc": [
+      "ODBC",
+      "Open Database Connectivity"
+    ],
+    "mongoose": [
+      "ODM",
+      "Object Document Mapping"
+    ],
+    "rxjs": [
+      "Reactive Extensions",
+      "programación reactiva"
+    ],
+    "angular-material": [
+      "Material Design"
+    ],
+    "sql-server": [
+      "MSSQL",
+      "RDBMS"
+    ],
+    "cosmos-db": [
+      "NoSQL"
+    ],
+    "sqlite": [
+      "SQLite3",
+      "base de datos embebida"
+    ],
+    "oracle-database": [
+      "Oracle DB",
+      "RDBMS"
+    ],
+    "mysql": [
+      "RDBMS"
+    ],
+    "microsoft-access": [
+      "MS Access"
+    ],
+    "mongodb": [
+      "Mongo",
+      "NoSQL",
+      "base de datos documental"
+    ],
+    "azure-blob-storage": [
+      "Object Storage",
+      "almacenamiento de objetos"
+    ],
+    "azure-data-lake": [
+      "ADLS"
+    ],
+    "parquet": [
+      "Formato columnar",
+      "columnar storage"
+    ],
+    "csv": [
+      "Comma Separated Values",
+      "valores separados por comas"
+    ],
+    "json": [
+      "JavaScript Object Notation"
+    ],
+    "xml": [
+      "Extensible Markup Language"
+    ],
+    "yaml": [
+      "YML"
+    ],
+    "toml": [
+      "Tom's Obvious Minimal Language"
+    ],
+    "apache-spark": [
+      "Procesamiento distribuido",
+      "distributed computing"
+    ],
+    "databricks": [
+      "Lakehouse"
+    ],
+    "delta-lake": [
+      "Lakehouse",
+      "ACID"
+    ],
+    "ssis": [
+      "SSIS",
+      "ETL"
+    ],
+    "power-bi": [
+      "PowerBI",
+      "Business Intelligence",
+      "BI"
+    ],
+    "azure": [
+      "Cloud computing"
+    ],
+    "azure-service-bus": [
+      "Message broker",
+      "message queue",
+      "colas de mensajes",
+      "mensajería asíncrona"
+    ],
+    "nodejs": [
+      "NodeJS",
+      "JavaScript runtime"
+    ],
+    "gunicorn": [
+      "WSGI",
+      "WSGI server"
+    ],
+    "docker": [
+      "Contenedores",
+      "containers",
+      "containerization"
+    ],
+    "linux": [
+      "GNU/Linux"
+    ],
+    "linux-cgroups": [
+      "Resource limits",
+      "límites de recursos",
+      "control de recursos"
+    ],
+    "debian": [
+      "Distribución Linux",
+      "Linux distribution"
+    ],
+    "fedora": [
+      "Distribución Linux",
+      "Linux distribution"
+    ],
+    "wsl2": [
+      "WSL2",
+      "Windows Subsystem for Linux"
+    ],
+    "macos": [
+      "Mac OS",
+      "OSX",
+      "OS X"
+    ],
+    "git": [
+      "VCS",
+      "version control",
+      "control de versiones"
+    ],
+    "github": [
+      "Git hosting"
+    ],
+    "azure-devops": [
+      "ADO",
+      "Azure Pipelines"
+    ],
+    "uv": [
+      "Python package manager",
+      "gestión de dependencias Python"
+    ],
+    "setuptools": [
+      "Python packaging",
+      "empaquetado Python"
+    ],
+    "pip": [
+      "Python package installer"
+    ],
+    "npm": [
+      "Node package manager"
+    ],
+    "ruff": [
+      "Linter",
+      "linting",
+      "formatter"
+    ],
+    "bruno": [
+      "API client",
+      "API testing"
+    ],
+    "postman": [
+      "API client",
+      "API testing"
+    ],
+    "windows-cmd": [
+      "Command Prompt",
+      "cmd.exe",
+      "símbolo del sistema"
+    ],
+    "sh": [
+      "Shell scripting",
+      "POSIX scripting"
+    ],
+    "bash": [
+      "Bourne Again Shell",
+      "shell scripting"
+    ],
+    "zsh": [
+      "Z Shell",
+      "shell scripting"
+    ],
+    "powershell": [
+      "PowerShell scripting"
+    ],
+    "docker-compose": [
+      "Multi-container",
+      "aplicaciones multicontenedor"
+    ],
+    "microsoft-excel": [
+      "MS Excel",
+      "hojas de cálculo",
+      "spreadsheets"
+    ],
+    "microsoft-intune": [
+      "MDM",
+      "Mobile Device Management"
+    ],
+    "pi-web-api": [
+      "PI System",
+      "AVEVA PI"
+    ],
+    "openapi": [
+      "OAS",
+      "API specification",
+      "contratos API"
+    ],
+    "swagger": [
+      "API documentation",
+      "documentación API"
+    ],
+    "chatgpt": [
+      "IA",
+      "AI",
+      "inteligencia artificial",
+      "IA generativa",
+      "generative AI",
+      "LLM"
+    ],
+    "codex": [
+      "IA",
+      "AI",
+      "inteligencia artificial",
+      "coding agent",
+      "agente de programación"
+    ],
+    "claude": [
+      "IA",
+      "AI",
+      "inteligencia artificial",
+      "IA generativa",
+      "generative AI",
+      "LLM"
+    ],
+    "gitlab": [
+      "Git hosting"
+    ],
+    "sharepoint": [
+      "Gestión documental",
+      "document management"
+    ],
+    "pytest": [
+      "Unit testing",
+      "pruebas unitarias",
+      "Python testing"
+    ],
+    "sonarqube": [
+      "Static analysis",
+      "análisis estático",
+      "code quality",
+      "calidad de código"
+    ],
+    "azure-key-vault": [
+      "Secrets management",
+      "gestión de secretos"
+    ],
+    "owasp-zap": [
+      "Zed Attack Proxy",
+      "DAST",
+      "dynamic application security testing"
+    ],
+    "ssh": [
+      "Secure Shell",
+      "acceso remoto seguro"
+    ],
+    "microsoft-entra-id": [
+      "Azure AD",
+      "Azure Active Directory",
+      "IAM",
+      "Identity and Access Management"
+    ],
+    "plsql": [
+      "PLSQL",
+      "Procedural SQL"
+    ],
+    "visual-studio": [
+      "IDE",
+      "VS"
+    ],
+    "netbeans": [
+      "IDE"
+    ],
+    "mysql-workbench": [
+      "Database administration",
+      "database modeling"
+    ],
+    "ssms": [
+      "SSMS"
+    ],
+    "pycharm": [
+      "IDE",
+      "Python IDE"
+    ],
+    "mongodb-compass": [
+      "MongoDB GUI"
+    ],
+    "kubernetes": [
+      "K8s",
+      "container orchestration",
+      "orquestación de contenedores"
+    ],
+    "jenkins": [
+      "CI",
+      "CD",
+      "CI/CD",
+      "continuous integration",
+      "continuous delivery"
+    ],
+    "vscode": [
+      "VS Code",
+      "VSCode",
+      "code editor",
+      "editor de código"
+    ],
+    "webstorm": [
+      "IDE",
+      "JavaScript IDE"
+    ],
+    "datagrip": [
+      "Database IDE",
+      "SQL IDE"
+    ],
+    "dbeaver": [
+      "Database client",
+      "cliente de bases de datos"
+    ]
+  }
+}

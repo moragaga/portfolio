@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CapabilitySchema } from './capability/capability.ts';
 import { EditorialSelectionSchema } from './editorial/editorial-selection.ts';
+import { SearchKeywordsSchema } from './editorial/search-keywords.ts';
 import { EducationSchema } from './education/education.ts';
 import { ExperienceSchema } from './experience/experience.ts';
 import { ProfileSchema } from './profile/profile.ts';
@@ -15,6 +16,7 @@ export const ProfessionalDataSchema = z.strictObject({
   technologies: z.array(TechnologySchema),
   education: z.array(EducationSchema),
   editorialSelections: z.array(EditorialSelectionSchema),
+  searchKeywords: SearchKeywordsSchema,
 });
 
 export type ProfessionalData = z.infer<typeof ProfessionalDataSchema>;

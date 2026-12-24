@@ -6,6 +6,7 @@ import education from '../data/education.json' with { type: 'json' };
 import experiences from '../data/experiences.json' with { type: 'json' };
 import profile from '../data/profile.json' with { type: 'json' };
 import projects from '../data/projects.json' with { type: 'json' };
+import searchKeywords from '../data/search-keywords.json' with { type: 'json' };
 import technologies from '../data/technologies.json' with { type: 'json' };
 import { validateProfessionalDataIntegrity } from '../validation/professional-data-integrity.ts';
 
@@ -25,6 +26,7 @@ function loadProfessionalData(): ProfessionalData {
     technologies,
     education,
     editorialSelections,
+    searchKeywords,
   });
 
   if (!result.success) {
