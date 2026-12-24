@@ -40,6 +40,7 @@ function focusTechnologyElement(element: HTMLElement) {
 
 export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   keepOpenedDetailsVisible(explorer);
+  const viewCounts = Array.from(explorer.querySelectorAll<HTMLElement>('[data-view-count]'));
   const views = Array.from(explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]'), (element) => {
     const links = element.querySelectorAll<HTMLAnchorElement>('[data-group-link]');
     const picker = element.querySelector<HTMLElement>('[data-group-picker]');
@@ -63,11 +64,15 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     return {
       element,
       groups,
+      count: viewCounts.find(({ dataset }) => dataset.viewCount === element.id),
       links,
       picker,
       select,
       selectedGroup: groups[0]?.element.id,
       summary: element.querySelector<HTMLElement>('[data-search-summary]'),
+      navigation: element.querySelector<HTMLElement>('[data-view-group-navigation]'),
+      emptyState: element.querySelector<HTMLElement>('[data-search-empty]'),
+      emptyQuery: element.querySelector<HTMLElement>('[data-search-empty-query]'),
     };
   });
   const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
@@ -82,46 +87,59 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
 
   function render() {
     if (!activeView) return;
-    for (const view of views) view.element.hidden = view !== activeView;
     updateCurrentLinks(viewLinks, activeView.element.id);
     for (const panel of panels) panel.hidden = panel !== activeDetail?.panel;
     for (const grid of grids) grid.hidden = Boolean(activeDetail && grid.parentElement === activeDetail.group);
 
-    const { groups, links, select, selectedGroup, summary } = activeView;
-    let total = 0;
-    for (const group of groups) {
-      let count = 0;
-      for (const item of group.items) {
-        const matches = matchesSearchQuery(item.tokens, query);
-        item.element.hidden = !matches;
-        if (matches) count++;
+    for (const view of views) {
+      const isActive = view === activeView;
+      view.element.hidden = !isActive;
+
+      const { groups, links, select, selectedGroup, summary } = view;
+      let total = 0;
+      for (const group of groups) {
+        let count = 0;
+        for (const item of group.items) {
+          const matches = matchesSearchQuery(item.tokens, query);
+          if (isActive) item.element.hidden = !matches;
+          if (matches) count++;
+        }
+        total += count;
+        if (!isActive) continue;
+
+        const hasDetail = group.element === activeDetail?.group;
+        group.element.hidden = activeDetail ? !hasDetail : query ? count === 0 : group.element.id !== selectedGroup;
+        if (group.count) group.count.textContent = countItems(count);
+        if (group.link?.parentElement) group.link.parentElement.hidden = count === 0;
+        if (group.linkCount) group.linkCount.textContent = String(count);
+        if (group.option) {
+          group.option.hidden = count === 0;
+          group.option.disabled = count === 0;
+          group.option.textContent = `${group.label} · ${count}`;
+        }
       }
-      total += count;
 
-      const hasDetail = group.element === activeDetail?.group;
-      group.element.hidden = activeDetail ? !hasDetail : query ? count === 0 : group.element.id !== selectedGroup;
-      if (group.count) group.count.textContent = countItems(count);
-      if (group.link?.parentElement) group.link.parentElement.hidden = count === 0;
-      if (group.linkCount) group.linkCount.textContent = String(count);
-      if (group.option) {
-        group.option.hidden = count === 0;
-        group.option.disabled = count === 0;
-        group.option.textContent = `${group.label} · ${count}`;
+      if (view.count) view.count.textContent = String(total);
+      if (!isActive) continue;
+
+      updateCurrentLinks(links, query ? undefined : selectedGroup);
+      if (select) {
+        select.value = query ? '' : selectedGroup ?? '';
+        select.disabled = total === 0;
       }
-    }
 
-    updateCurrentLinks(links, query ? undefined : selectedGroup);
-    if (select) {
-      select.value = query ? '' : selectedGroup ?? '';
-      select.disabled = total === 0;
-    }
+      const hasNoResults = query !== undefined && total === 0;
+      if (view.navigation) view.navigation.hidden = hasNoResults;
+      if (view.emptyState) view.emptyState.hidden = !hasNoResults;
+      if (hasNoResults && view.emptyQuery) view.emptyQuery.textContent = input?.value ?? '';
 
-    const message = !query ? '' : total === 0 ? 'No se encontraron resultados.' : `Resultados de búsqueda · ${countItems(total)}`;
-    if (summary) {
-      summary.hidden = !query || Boolean(activeDetail);
-      summary.textContent = message;
+      const message = query ? `Resultados de búsqueda · ${countItems(total)}` : '';
+      if (summary) {
+        summary.hidden = !query || Boolean(activeDetail);
+        summary.textContent = message;
+      }
+      if (status && status.textContent !== message) status.textContent = message;
     }
-    if (status && status.textContent !== message) status.textContent = message;
   }
 
   function clearTechnologyDetail() {
@@ -129,6 +147,17 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     activeDetail = undefined;
     trigger?.setAttribute('aria-expanded', 'false');
     return trigger;
+  }
+
+  function updateSearch(value: string) {
+    clearTechnologyDetail();
+    query = prepareSearchQuery(value);
+    render();
+  }
+
+  function clearSearch() {
+    if (input) input.value = '';
+    updateSearch('');
   }
 
   function returnToTechnologies() {
@@ -148,11 +177,8 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   for (const view of views) {
     function selectGroup(id: string) {
       if (view !== activeView || (view.selectedGroup === id && !query)) return;
-      clearTechnologyDetail();
       view.selectedGroup = id;
-      query = undefined;
-      if (input) input.value = '';
-      render();
+      clearSearch();
     }
 
     const { links, picker, select } = view;
@@ -202,11 +228,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   render();
 
   if (search && input) {
-    input.addEventListener('input', () => {
-      clearTechnologyDetail();
-      query = prepareSearchQuery(input.value);
-      render();
-    });
+    input.addEventListener('input', () => updateSearch(input.value));
+    for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-search-clear]')) {
+      button.addEventListener('click', () => {
+        clearSearch();
+        input.focus({ preventScroll: true });
+      });
+    }
     search.hidden = false;
   }
 }

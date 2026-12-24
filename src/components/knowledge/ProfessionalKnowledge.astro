@@ -1,5 +1,7 @@
 ---
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Search from '@lucide/astro/icons/search';
+import SearchX from '@lucide/astro/icons/search-x';
 import type { ComponentProps } from 'astro/types';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
@@ -108,12 +110,16 @@ const views = [
           <nav class="view-navigation" aria-label="Vistas de Conocimiento">
             <ul role="list">
               {views.map(({ id, label, count }) => (
-                <li><a href={`#${id}`} data-view-link>{label} · {count}</a></li>
+                <li>
+                  <a href={`#${id}`} data-view-link>{label} · <span class="view-count" data-view-count={id}>{count}</span></a>
+                </li>
               ))}
             </ul>
           </nav>
         ) : (
-          views.map(({ label, count }) => <p class="view-label">{label} · {count}</p>)
+          views.map(({ id, label, count }) => (
+            <p class="view-label">{label} · <span class="view-count" data-view-count={id}>{count}</span></p>
+          ))
         )}
         <label class="search" hidden data-knowledge-search>
           <Search size={18} aria-hidden="true" />
@@ -124,9 +130,23 @@ const views = [
       {views.map(({ id, label, navigationLabel, groups }) => (
         <section id={id} aria-label={label} tabindex="-1" data-knowledge-view>
           <div class="view-layout">
-            <KnowledgeNavigation groups={groups} label={navigationLabel} />
+            <div class="view-group-navigation" data-view-group-navigation>
+              <KnowledgeNavigation groups={groups} label={navigationLabel} />
+            </div>
             <div class="view-content">
               <p class="search-summary" data-search-summary hidden></p>
+              <div class="search-empty" data-search-empty hidden>
+                <div class="search-empty-icon">
+                  <SearchX size={28} aria-hidden="true" />
+                </div>
+                <h3>No encontramos coincidencias.</h3>
+                <p>No hay {label.toLowerCase()} que coincidan con «<span data-search-empty-query></span>».</p>
+                <p class="search-empty-hint">Prueba con otra palabra, tecnología o sigla.</p>
+                <button class="search-clear" type="button" data-search-clear>
+                  <RotateCcw size={18} aria-hidden="true" />
+                  Limpiar búsqueda
+                </button>
+              </div>
               {groups.map((group) => (
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group={group.label}>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
@@ -266,6 +286,12 @@ const views = [
     color: var(--color-text-muted);
   }
 
+  .view-count {
+    display: inline-block;
+    min-inline-size: 3ch;
+    font-variant-numeric: tabular-nums;
+  }
+
   .view-layout,
   .view-content {
     display: grid;
@@ -280,6 +306,72 @@ const views = [
 
   .view-content {
     overflow-anchor: none;
+  }
+
+  .view-group-navigation[hidden] + .view-content {
+    grid-column: 1 / -1;
+  }
+
+  .search-empty:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-small);
+    padding: clamp(var(--space-medium), 5vw, var(--space-section));
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.65rem;
+    background: var(--color-surface);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .search-empty-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.75rem;
+    aspect-ratio: 1;
+    border-radius: 0.65rem;
+    background: var(--knowledge-hover);
+    color: var(--color-accent);
+  }
+
+  .search-empty h3,
+  .search-empty p {
+    margin: 0;
+  }
+
+  .search-empty h3 {
+    font-size: var(--font-size-subheading);
+  }
+
+  .search-empty p {
+    max-inline-size: var(--text-measure);
+  }
+
+  .search-empty [data-search-empty-query] {
+    white-space: pre-wrap;
+  }
+
+  .search-empty-hint {
+    color: var(--color-text-muted);
+  }
+
+  .search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    margin-block-start: var(--space-small);
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.45rem;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font: inherit;
+  }
+
+  .search-clear:hover {
+    background: var(--knowledge-hover);
   }
 
   .group-count {
