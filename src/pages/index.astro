@@ -40,6 +40,12 @@ const knowledgeProjectIds = new Set(selection.projects.map(({ id }) => id));
 const knowledgeExperienceIds = new Set(selection.experiences.map(({ id }) => id));
 const knowledgeEducationIds = new Set(selection.education.map(({ id }) => id));
 const knowledgeTechnologyIds = new Set(selection.technologies.map(({ id }) => id));
+const capabilityKeywords = new Map(Object.entries(data.searchKeywords.capabilities));
+const technologyKeywords = new Map(Object.entries(data.searchKeywords.technologies));
+
+function getOwnSearchTerms({ id, name }: { id: string; name: string }, keywords: ReadonlyMap<string, readonly string[]>): string[] {
+  return [name, ...(keywords.get(id) ?? [])];
+}
 
 const knowledgeCapabilities = selection.capabilities.map(({ id, name, description, domain }) => {
   const applications = getCapabilityApplications(data, { capabilityId: id })
@@ -56,8 +62,12 @@ const knowledgeCapabilities = selection.capabilities.map(({ id, name, descriptio
     technologies.map(({ id }) => id),
   ));
   const technologies = selection.technologies.filter(({ id }) => relatedTechnologyIds.has(id));
+  const searchTerms = [...new Set([
+    ...getOwnSearchTerms({ id, name }, capabilityKeywords),
+    ...technologies.flatMap((technology) => getOwnSearchTerms(technology, technologyKeywords)),
+  ])];
 
-  return { id, name, description, domain, technologies, applications };
+  return { id, name, description, domain, technologies, applications, searchTerms };
 });
 
 function selectTechnologyRelations<Entity extends { id: string; technologyIds?: readonly string[] }>(
@@ -82,9 +92,14 @@ const knowledgeTechnologies = selection.technologies.map(({ id, name, category }
   const visibleApplications = relatedCapabilities.flatMap(({ applications }) =>
     applications.filter(({ technologies }) => technologies.some((technology) => technology.id === id)),
   );
+  const searchTerms = [...new Set([
+    ...getOwnSearchTerms({ id, name }, technologyKeywords),
+    ...relatedCapabilities.flatMap((capability) => getOwnSearchTerms(capability, capabilityKeywords)),
+  ])];
 
   return {
     technology: { id, name, category },
+    searchTerms,
     capabilities: relatedCapabilities.map(({ id, name }) => ({ id, name })),
     projects: selectTechnologyRelations(
       id,

@@ -1,4 +1,5 @@
 import { keepOpenedDetailsVisible } from './details-scroll.ts';
+import { matchesSearchQuery, prepareSearchQuery, tokenizeSearchText } from './knowledge-search.ts';
 
 function connectSelectionLinks(
   links: NodeListOf<HTMLAnchorElement>,
@@ -21,10 +22,6 @@ function updateCurrentLinks(links: NodeListOf<HTMLAnchorElement>, id?: string) {
       link.removeAttribute('aria-current');
     }
   }
-}
-
-function normalizeSearch(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 }
 
 function countItems(count: number): string {
@@ -54,7 +51,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
         label: group.dataset.knowledgeGroup,
         items: Array.from(group.querySelectorAll<HTMLElement>('[data-search-text]'), (element) => ({
           element,
-          text: normalizeSearch(element.dataset.searchText ?? ''),
+          tokens: tokenizeSearchText(element.dataset.searchText ?? ''),
         })),
         count: group.querySelector<HTMLElement>('[data-group-count]'),
         link,
@@ -81,7 +78,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   const grids = explorer.querySelectorAll<HTMLElement>('[data-technology-grid]');
   let activeView = views[0];
   let activeDetail: { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement } | undefined;
-  let query = normalizeSearch(input?.value ?? '');
+  let query = prepareSearchQuery(input?.value ?? '');
 
   function render() {
     if (!activeView) return;
@@ -95,7 +92,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     for (const group of groups) {
       let count = 0;
       for (const item of group.items) {
-        const matches = item.text.includes(query);
+        const matches = matchesSearchQuery(item.tokens, query);
         item.element.hidden = !matches;
         if (matches) count++;
       }
@@ -119,7 +116,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       select.disabled = total === 0;
     }
 
-    const message = query && (total === 0 ? 'No se encontraron resultados.' : `Resultados de búsqueda · ${countItems(total)}`);
+    const message = !query ? '' : total === 0 ? 'No se encontraron resultados.' : `Resultados de búsqueda · ${countItems(total)}`;
     if (summary) {
       summary.hidden = !query || Boolean(activeDetail);
       summary.textContent = message;
@@ -153,7 +150,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       if (view !== activeView || (view.selectedGroup === id && !query)) return;
       clearTechnologyDetail();
       view.selectedGroup = id;
-      query = '';
+      query = undefined;
       if (input) input.value = '';
       render();
     }
@@ -207,7 +204,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   if (search && input) {
     input.addEventListener('input', () => {
       clearTechnologyDetail();
-      query = normalizeSearch(input.value);
+      query = prepareSearchQuery(input.value);
       render();
     });
     search.hidden = false;

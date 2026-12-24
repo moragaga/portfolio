@@ -9,8 +9,8 @@ import TechnologyCard from './TechnologyCard.astro';
 import TechnologyDetail from './TechnologyDetail.astro';
 
 interface Props {
-  capabilities: readonly ComponentProps<typeof CapabilityCard>[];
-  technologies: readonly ComponentProps<typeof TechnologyDetail>[];
+  capabilities: readonly (ComponentProps<typeof CapabilityCard> & { searchTerms: readonly string[] })[];
+  technologies: readonly (ComponentProps<typeof TechnologyDetail> & { searchTerms: readonly string[] })[];
 }
 
 const { capabilities, technologies } = Astro.props;
@@ -137,17 +137,13 @@ const views = [
                     hidden={id === 'tecnologias'}
                     data-technology-grid={id === 'tecnologias' ? '' : undefined}
                   >
-                    {group.members.map((member) => 'applications' in member ? (
-                      <li data-search-text={`${member.name} ${member.description} ${group.label}`}>
-                        <CapabilityCard {...member} />
-                      </li>
-                    ) : (
-                      <li data-search-text={`${member.technology.name} ${group.label}`}>
-                        <TechnologyCard technology={member.technology} />
+                    {group.members.map(({ searchTerms, ...member }) => (
+                      <li data-search-text={[...searchTerms, group.label].join(' ')}>
+                        {'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member.technology} />}
                       </li>
                     ))}
                   </ul>
-                  {group.members.map((member) => 'technology' in member && <TechnologyDetail {...member} />)}
+                  {group.members.map(({ searchTerms, ...member }) => 'technology' in member && <TechnologyDetail {...member} />)}
                 </section>
               ))}
             </div>
@@ -168,6 +164,8 @@ const views = [
 
 <style>
   .knowledge {
+    min-block-size: calc(100vh - var(--site-header-height, 4.5rem));
+    min-block-size: calc(100dvh - var(--site-header-height, 4.5rem));
     padding-block-start: var(--space-section);
   }
 
