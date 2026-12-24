@@ -9,10 +9,17 @@ interface Props {
 const { technology: { id, category, name } } = Astro.props;
 ---
 
-<div class="technology-card">
+<button
+  id={`technology-card-${id}`}
+  class="technology-card"
+  type="button"
+  aria-controls={`technology-detail-${id}`}
+  aria-expanded="false"
+  data-technology-trigger
+>
   <TechnologyLogo id={id} category={category} />
   <span>{name}</span>
-</div>
+</button>
 
 <style>
   .technology-card {
@@ -26,9 +33,22 @@ const { technology: { id, category, name } } = Astro.props;
     border: 1px solid var(--knowledge-border);
     border-radius: 0.65rem;
     background: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.3;
     overflow-wrap: anywhere;
+    scroll-margin-block-start: var(--space-small);
+    text-align: start;
+  }
+
+  .technology-card:hover {
+    border-color: var(--color-text-muted);
+    background: var(--knowledge-hover);
+  }
+
+  .technology-card:focus-visible {
+    border-color: var(--color-focus);
   }
 </style>

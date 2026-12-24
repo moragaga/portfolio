@@ -1,0 +1,146 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import type { Capability } from '../../contracts/capability/capability.ts';
+import type { Education } from '../../contracts/education/education.ts';
+import type { Experience } from '../../contracts/experience/experience.ts';
+import type { Project } from '../../contracts/project/project.ts';
+import type { Technology } from '../../contracts/technology/technology.ts';
+import TechnologyLogo from './TechnologyLogo.astro';
+
+interface Props {
+  technology: Pick<Technology, 'id' | 'name' | 'category'>;
+  capabilities: readonly Pick<Capability, 'id' | 'name'>[];
+  projects: readonly Pick<Project, 'id' | 'name'>[];
+  experiences: readonly Pick<Experience, 'id' | 'company' | 'position'>[];
+  education: readonly Pick<Education, 'id' | 'program' | 'institution'>[];
+}
+
+const { technology, capabilities, projects, experiences, education } = Astro.props;
+const { id, name, category } = technology;
+const detailId = `technology-detail-${id}`;
+---
+
+<article id={detailId} class="technology-detail" data-technology-detail={id} aria-labelledby={`${detailId}-title`}>
+  <header>
+    <TechnologyLogo id={id} category={category} />
+    <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
+    <button class="return" type="button" data-technology-return hidden>
+      <ArrowLeft size={16} aria-hidden="true" />
+      Volver a tecnologías
+    </button>
+  </header>
+  {capabilities.length > 0 && (
+    <div class="relations">
+      <h5>Capacidades relacionadas</h5>
+      <ul role="list">
+        {capabilities.map(({ id, name }) => <li data-relation-id={id}>{name}</li>)}
+      </ul>
+    </div>
+  )}
+  {projects.length > 0 && (
+    <div class="relations">
+      <h5>Proyectos</h5>
+      <ul role="list">
+        {projects.map(({ id, name }) => <li data-relation-id={id}>{name}</li>)}
+      </ul>
+    </div>
+  )}
+  {experiences.length > 0 && (
+    <div class="relations">
+      <h5>Experiencias</h5>
+      <ul role="list">
+        {experiences.map(({ id, company, position }) => (
+          <li class="affiliation" data-relation-id={id}><strong>{company}</strong><small>{position}</small></li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {education.length > 0 && (
+    <div class="relations">
+      <h5>Formación</h5>
+      <ul role="list">
+        {education.map(({ id, program, institution }) => (
+          <li class="affiliation" data-relation-id={id}><strong>{program}</strong><small>{institution}</small></li>
+        ))}
+      </ul>
+    </div>
+  )}
+</article>
+
+<style>
+  .technology-detail {
+    margin-block-start: 0.6rem;
+    padding: var(--space-medium);
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.65rem;
+    background: var(--color-surface);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  h4 {
+    min-inline-size: 0;
+    font-size: var(--font-size-subheading);
+    line-height: 1.25;
+    scroll-margin-block-start: var(--space-small);
+  }
+
+  .return:not([hidden]) {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-self: start;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding: 0.3rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    text-align: start;
+  }
+
+  .return:hover {
+    border-color: var(--knowledge-border);
+    background: var(--knowledge-hover);
+  }
+
+  .relations {
+    margin-block-start: var(--space-medium);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .affiliation {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 0.65rem;
+    line-height: 1.35;
+  }
+
+  .affiliation + .affiliation {
+    border-block-start: 1px solid var(--knowledge-border);
+  }
+
+  small {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 480px) {
+    .technology-detail {
+      padding: 0.85rem;
+    }
+  }
+</style>

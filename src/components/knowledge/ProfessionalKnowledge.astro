@@ -5,10 +5,11 @@ import type { Technology } from '../../contracts/technology/technology.ts';
 import CapabilityCard from './CapabilityCard.astro';
 import KnowledgeNavigation from './KnowledgeNavigation.astro';
 import TechnologyCard from './TechnologyCard.astro';
+import TechnologyDetail from './TechnologyDetail.astro';
 
 interface Props {
   capabilities: readonly ComponentProps<typeof CapabilityCard>[];
-  technologies: readonly Technology[];
+  technologies: readonly ComponentProps<typeof TechnologyDetail>[];
 }
 
 const { capabilities, technologies } = Astro.props;
@@ -89,7 +90,7 @@ const views = [
     label: 'Tecnologías',
     navigationLabel: 'Categorías',
     count: technologies.length,
-    groups: groupItems(technologies, ({ category }) => category, categoryLabels, 'tecnologias'),
+    groups: groupItems(technologies, ({ technology }) => technology.category, categoryLabels, 'tecnologias'),
   },
 ].filter(({ count }) => count > 0);
 ---
@@ -121,11 +122,17 @@ const views = [
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
                   <p class="group-count">{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
-                  <ul class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'} role="list">
+                  <ul
+                    class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'}
+                    role="list"
+                    hidden={id === 'tecnologias'}
+                    data-technology-grid={id === 'tecnologias' ? '' : undefined}
+                  >
                     {group.members.map((member) => (
-                      <li>{'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member} />}</li>
+                      <li>{'applications' in member ? <CapabilityCard {...member} /> : <TechnologyCard technology={member.technology} />}</li>
                     ))}
                   </ul>
+                  {group.members.map((member) => 'technology' in member && <TechnologyDetail {...member} />)}
                 </section>
               ))}
             </div>
@@ -162,14 +169,36 @@ const views = [
     }
   }
 
+  function focusTechnologyElement(element: HTMLElement) {
+    element.focus({ preventScroll: true });
+    const { top, bottom } = element.getBoundingClientRect();
+    const root = document.documentElement;
+    const visibleTop = Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+    if (top < visibleTop || bottom > root.clientHeight) {
+      element.scrollIntoView({ block: top < visibleTop ? 'start' : 'nearest', inline: 'nearest', behavior: 'auto' });
+    }
+  }
+
   for (const explorer of document.querySelectorAll<HTMLElement>('[data-knowledge-explorer]')) {
     keepOpenedDetailsVisible(explorer);
     const views = explorer.querySelectorAll<HTMLElement>('[data-knowledge-view]');
     const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
     let activeView: string | undefined;
+    let activeDetail: { panel: HTMLElement; grid: HTMLElement; trigger: HTMLButtonElement } | undefined;
+
+    function closeTechnologyDetail(restoreFocus = false) {
+      if (!activeDetail) return;
+      const { panel, grid, trigger } = activeDetail;
+      activeDetail = undefined;
+      panel.hidden = true;
+      grid.hidden = false;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) focusTechnologyElement(trigger);
+    }
 
     function selectView(id: string) {
       if (id === activeView) return;
+      closeTechnologyDetail();
       activeView = id;
       for (const view of views) view.hidden = view.id !== id;
       updateCurrentLinks(viewLinks, id);
@@ -184,6 +213,7 @@ const views = [
 
       function selectGroup(id: string) {
         if (id === activeGroup) return;
+        if (view.id === 'tecnologias') closeTechnologyDetail();
         activeGroup = id;
         for (const group of groups) group.hidden = group.id !== id;
         if (select) select.value = id;
@@ -197,6 +227,45 @@ const views = [
         picker.hidden = false;
       }
     }
+
+    explorer.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || event.target.closest('[data-knowledge-explorer]') !== explorer) return;
+
+      const trigger = event.target.closest<HTMLButtonElement>('button[data-technology-trigger]');
+      if (trigger && !activeDetail) {
+        const grid = trigger.closest<HTMLElement>('[data-technology-grid]');
+        const group = grid?.closest<HTMLElement>('[data-knowledge-group]');
+        const detailId = trigger.getAttribute('aria-controls');
+        const panel = detailId && group?.querySelector<HTMLElement>(`#${CSS.escape(detailId)}[data-technology-detail]`);
+        const heading = panel && panel.querySelector<HTMLElement>('h4');
+        if (!grid || !panel || !heading) return;
+
+        activeDetail = { panel, grid, trigger };
+        trigger.setAttribute('aria-expanded', 'true');
+        grid.hidden = true;
+        panel.hidden = false;
+        focusTechnologyElement(heading);
+      } else if (
+        activeDetail?.panel.contains(event.target) && event.target.closest('button[data-technology-return]')
+      ) {
+        closeTechnologyDetail(true);
+      }
+    });
+
+    explorer.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' && !event.defaultPrevented &&
+        event.target instanceof Node && activeDetail?.panel.contains(event.target)
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeTechnologyDetail(true);
+      }
+    });
+
+    for (const panel of explorer.querySelectorAll<HTMLElement>('[data-technology-detail]')) panel.hidden = true;
+    for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-technology-return]')) button.hidden = false;
+    for (const grid of explorer.querySelectorAll<HTMLElement>('[data-technology-grid]')) grid.hidden = false;
 
     if (views[0]) selectView(views[0].id);
     connectSelectionLinks(viewLinks, selectView);
@@ -294,13 +363,16 @@ const views = [
     --technology-column-min: 145px;
     --technology-column-limit: calc((100% - 5 * var(--technology-grid-gap)) / 6);
 
-    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--technology-column-min), var(--technology-column-limit))), 1fr));
     grid-auto-rows: 1fr;
     gap: var(--technology-grid-gap);
     margin-block: 1rem 0;
     padding: 0;
     list-style: none;
+  }
+
+  .technology-cards:not([hidden]) {
+    display: grid;
   }
 
   .technology-cards > li {

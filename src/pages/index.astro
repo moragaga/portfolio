@@ -7,7 +7,14 @@ import ProfessionalTrajectory from '../components/trajectory/ProfessionalTraject
 import { YearMonthSchema } from '../contracts/temporal/partial-date.ts';
 import { resolveEditorialSelection } from '../domain/editorial-selection.ts';
 import { getExperienceDurationMonths, getProfessionalExperienceMonths } from '../domain/professional-calculations.ts';
-import { getCapabilityApplications, getProjectsByExperience } from '../domain/professional-queries.ts';
+import {
+  getCapabilitiesByTechnology,
+  getCapabilityApplications,
+  getProjectsByExperience,
+  getRelatedEducationByTechnology,
+  getRelatedExperiencesByTechnology,
+  getRelatedProjectsByTechnology,
+} from '../domain/professional-queries.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProfessionalData } from '../services/professional-data-service.ts';
 
@@ -51,6 +58,53 @@ const knowledgeCapabilities = selection.capabilities.map(({ id, name, descriptio
   const technologies = selection.technologies.filter(({ id }) => relatedTechnologyIds.has(id));
 
   return { id, name, description, domain, technologies, applications };
+});
+
+function selectTechnologyRelations<Entity extends { id: string; technologyIds?: readonly string[] }>(
+  technologyId: string,
+  editorialEntities: readonly Entity[],
+  relatedEntities: readonly Entity[],
+  applicationEntities: readonly (Entity | undefined)[],
+): Entity[] {
+  const relatedIds = new Set(relatedEntities.map(({ id }) => id));
+  const applicationIds = new Set(applicationEntities.map((entity) => entity?.id));
+
+  return editorialEntities.filter(({ id, technologyIds }) =>
+    relatedIds.has(id) && (technologyIds?.includes(technologyId) || applicationIds.has(id)),
+  );
+}
+
+const knowledgeTechnologies = selection.technologies.map(({ id, name, category }) => {
+  const capabilityIds = new Set(getCapabilitiesByTechnology(data, id).map(({ id }) => id));
+  const relatedCapabilities = knowledgeCapabilities.filter(({ id: capabilityId, technologies }) =>
+    capabilityIds.has(capabilityId) && technologies.some((technology) => technology.id === id),
+  );
+  const visibleApplications = relatedCapabilities.flatMap(({ applications }) =>
+    applications.filter(({ technologies }) => technologies.some((technology) => technology.id === id)),
+  );
+
+  return {
+    technology: { id, name, category },
+    capabilities: relatedCapabilities.map(({ id, name }) => ({ id, name })),
+    projects: selectTechnologyRelations(
+      id,
+      selection.projects,
+      getRelatedProjectsByTechnology(data, id),
+      visibleApplications.map(({ project }) => project),
+    ).map(({ id, name }) => ({ id, name })),
+    experiences: selectTechnologyRelations(
+      id,
+      selection.experiences,
+      getRelatedExperiencesByTechnology(data, id),
+      visibleApplications.map(({ experience }) => experience),
+    ).map(({ id, company, position }) => ({ id, company, position })),
+    education: selectTechnologyRelations(
+      id,
+      selection.education,
+      getRelatedEducationByTechnology(data, id),
+      visibleApplications.map(({ education }) => education),
+    ).map(({ id, program, institution }) => ({ id, program, institution })),
+  };
 });
 
 const trajectoryEntries = selection.experiences.map((experience) => {
@@ -111,6 +165,6 @@ const highlights = [
     <ProfessionalTrajectory totalExperienceMonths={totalMonths} entries={trajectoryEntries} />
   )}
   {showKnowledge && (
-    <ProfessionalKnowledge capabilities={knowledgeCapabilities} technologies={selection.technologies} />
+    <ProfessionalKnowledge capabilities={knowledgeCapabilities} technologies={knowledgeTechnologies} />
   )}
 </BaseLayout>
