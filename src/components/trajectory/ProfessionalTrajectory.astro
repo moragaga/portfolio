@@ -26,7 +26,7 @@ const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current'
 </section>
 
 <script>
-  import { keepOpenedDetailsVisible } from '../../utils/details-scroll.ts';
+  import { keepOpenedDetailsVisible } from '../../behaviors/details-scroll.ts';
 
   const timeline = document.querySelector<HTMLElement>('#trayectoria .timeline');
   if (timeline) keepOpenedDetailsVisible(timeline);
