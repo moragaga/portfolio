@@ -1,0 +1,19 @@
+<section id="conocimiento" class="container knowledge" aria-labelledby="knowledge-title" tabindex="-1">
+  <header>
+    <h2 id="knowledge-title">Conocimiento profesional</h2>
+    <p class="introduction">Capacidades de ingeniería y tecnologías aplicadas en contextos reales.</p>
+  </header>
+  <div class="explorer">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .knowledge {
+    padding-block-start: var(--space-section);
+  }
+
+  .introduction {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -5,7 +5,14 @@
 }
 
 html {
+  scroll-behavior: smooth;
   scroll-padding-block-start: var(--site-header-height, 4.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -16,6 +23,10 @@ body {
   font-size: var(--font-size-body);
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+#main-content {
+  padding-block-end: var(--space-section);
 }
 
 h1,
