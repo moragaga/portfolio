@@ -39,8 +39,10 @@ const { context, experience, project, education, description, technologies } = A
     <ul class="tags" aria-label="Tecnologías relacionadas" role="list">
       {technologies.map(({ id, category, name }) => (
         <li data-technology-id={id}>
-          <TechnologyLogo id={id} category={category} variant="compact" />
-          <span>{name}</span>
+          <a href={`#technology-detail-${id}`} data-technology-link>
+            <TechnologyLogo id={id} category={category} variant="compact" />
+            <span>{name}</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -95,13 +97,18 @@ const { context, experience, project, education, description, technologies } = A
   }
 
   .tags li {
+    max-inline-size: 100%;
+  }
+
+  .tags a {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    max-inline-size: 100%;
     padding: 0.4rem 0.8rem;
     border: 1px solid var(--knowledge-border);
     border-radius: 0.45rem;
     font-size: 0.85rem;
+    color: inherit;
+    text-decoration: none;
   }
 </style>

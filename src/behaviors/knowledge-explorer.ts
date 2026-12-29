@@ -40,7 +40,7 @@ function renderTechnologyRelations(panel: HTMLElement, context: string) {
   }
 }
 
-function focusTechnologyElement(element: HTMLElement) {
+function focusExplorerElement(element: HTMLElement) {
   element.focus({ preventScroll: true });
   const { top, bottom } = element.getBoundingClientRect();
   const root = document.documentElement;
@@ -117,14 +117,29 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       resetButton: element.querySelector<HTMLButtonElement>('[data-search-reset]'),
     };
   });
+  const capabilityView = views.find(({ element }) => element.id === 'capacidades');
+  const technologyView = views.find(({ element }) => element.id === 'tecnologias');
+  const capabilityReturn = capabilityView?.element.querySelector<HTMLButtonElement>('[data-capability-return]');
   const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
   const search = explorer.querySelector<HTMLElement>('[data-knowledge-search]');
   const input = search?.querySelector('input');
   const status = explorer.querySelector<HTMLElement>('[data-search-status]');
   const panels = explorer.querySelectorAll<HTMLElement>('[data-technology-detail]');
   const grids = explorer.querySelectorAll<HTMLElement>('[data-technology-grid]');
+  type TechnologyDetail = { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement };
+  type NavigationOrigin = {
+    view: (typeof views)[number];
+    searchText: string;
+    context: string;
+    selectedGroup: string | undefined;
+    capability: HTMLDetailsElement | null;
+    detail: TechnologyDetail | undefined;
+    link: HTMLAnchorElement;
+    destinationCapability?: HTMLDetailsElement;
+  };
   let activeView = views[0];
-  let activeDetail: { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement } | undefined;
+  let activeDetail: TechnologyDetail | undefined;
+  let returnOrigin: NavigationOrigin | undefined;
   let query = prepareSearchQuery(input?.value ?? '');
   let renderedCapabilityContext = '';
 
@@ -160,6 +175,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     renderCapabilityContents(context);
     updateCurrentLinks(viewLinks, activeView.element.id);
     if (activeDetail) renderTechnologyRelations(activeDetail.panel, context);
+    const origin = getValidNavigationOrigin();
+    if (capabilityReturn) capabilityReturn.hidden = !getCapabilityReturnTarget(origin);
+    const technologyReturnLabel = activeDetail?.panel.querySelector<HTMLElement>('[data-technology-return-label]');
+    if (technologyReturnLabel) {
+      const label = origin && origin.view === capabilityView ? 'Volver a capacidad' : 'Volver a tecnologías';
+      if (technologyReturnLabel.textContent !== label) technologyReturnLabel.textContent = label;
+    }
     for (const panel of panels) panel.hidden = panel !== activeDetail?.panel;
     for (const grid of grids) grid.hidden = Boolean(activeDetail && grid.parentElement === activeDetail.group);
 
@@ -238,31 +260,160 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     return trigger;
   }
 
+  function activateTechnologyDetail(detail: TechnologyDetail) {
+    activeDetail = detail;
+    detail.trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  function clearSearchQuery() {
+    if (input) input.value = '';
+    query = undefined;
+  }
+
+  function captureNavigationOrigin(link: HTMLAnchorElement, destinationCapability?: HTMLDetailsElement) {
+    if (!activeView) return;
+    returnOrigin = {
+      view: activeView,
+      searchText: input?.value ?? '',
+      context: contextSelect?.value ?? '',
+      selectedGroup: activeView.selectedGroup,
+      capability: link.closest<HTMLDetailsElement>('details[data-capability-card][open]'),
+      detail: activeDetail,
+      link,
+      destinationCapability,
+    };
+  }
+
+  function getValidNavigationOrigin(): NavigationOrigin | undefined {
+    const origin = returnOrigin;
+    if (!origin || !explorer.contains(origin.view.element)) return;
+    const { view, capability, detail } = origin;
+    if (capability && !view.element.contains(capability)) return;
+    if (detail && (!view.element.contains(detail.panel) || !detail.group.contains(detail.trigger))) return;
+    return origin;
+  }
+
+  function getCapabilityReturnTarget(origin: NavigationOrigin | undefined) {
+    if (!capabilityView || activeView !== capabilityView || !origin?.detail || origin.view !== technologyView) return;
+    const target = origin.destinationCapability;
+    if (target && capabilityView.element.contains(target)) return target;
+  }
+
+  function restoreNavigationOrigin(): boolean {
+    const origin = getValidNavigationOrigin();
+    returnOrigin = undefined;
+    if (!origin) return false;
+    const { view, capability, detail, link } = origin;
+
+    clearTechnologyDetail();
+    activeView = view;
+    view.selectedGroup = origin.selectedGroup;
+    if (contextSelect) contextSelect.value = origin.context;
+    if (input) input.value = origin.searchText;
+    query = prepareSearchQuery(origin.searchText);
+    if (capability && !capability.open) capability.open = true;
+    if (detail) activateTechnologyDetail(detail);
+    render();
+
+    const fallback = capability?.querySelector<HTMLElement>(':scope > summary') ??
+      detail?.panel.querySelector<HTMLElement>('h4');
+    for (const target of [link.hasAttribute('href') ? link : null, fallback]) {
+      if (target && view.element.contains(target) && !target.closest('[hidden], [inert]') &&
+        target.getClientRects().length && getComputedStyle(target).visibility === 'visible') {
+        focusExplorerElement(target);
+        break;
+      }
+    }
+    return true;
+  }
+
+  function openTechnologyDetail(detailId: string, navigation?: { event: MouseEvent; link: HTMLAnchorElement }) {
+    if (!technologyView || !detailId) return;
+    const selectorId = CSS.escape(detailId);
+    const panel = technologyView.element.querySelector<HTMLElement>(`#${selectorId}[data-technology-detail]`);
+    const groupElement = panel?.closest<HTMLElement>('[data-knowledge-group]');
+    const group = technologyView.groups.find(({ element }) => element === groupElement);
+    const trigger = group?.element.querySelector<HTMLButtonElement>(
+      `[data-technology-grid] button[data-technology-trigger][aria-controls="${selectorId}"]`,
+    );
+    const heading = panel?.querySelector<HTMLElement>('h4');
+    if (!panel || !group || !trigger || !heading) return;
+
+    const item = group.items.find(({ element }) => element === trigger.parentElement);
+    const context = contextSelect?.value;
+    if (!item || (context && !item.contextualTokens.has(context))) return;
+
+    if (navigation) {
+      captureNavigationOrigin(navigation.link);
+      navigation.event.preventDefault();
+      clearTechnologyDetail();
+      clearSearchQuery();
+      activeView = technologyView;
+      technologyView.selectedGroup = group.element.id;
+    } else {
+      returnOrigin = undefined;
+    }
+
+    activateTechnologyDetail({ panel, group: group.element, trigger });
+    render();
+    focusExplorerElement(heading);
+  }
+
+  function openCapability(cardId: string, navigationEvent: MouseEvent, link: HTMLAnchorElement) {
+    if (!capabilityView || !cardId) return;
+    const details = capabilityView.element.querySelector<HTMLDetailsElement>(
+      `details#${CSS.escape(cardId)}[data-capability-card]`,
+    );
+    const summary = details?.querySelector<HTMLElement>(':scope > summary');
+    const groupElement = details?.closest<HTMLElement>('[data-knowledge-group]');
+    const group = capabilityView.groups.find(({ element }) => element === groupElement);
+    if (!details || !summary || !group) return;
+
+    const item = group.items.find(({ element }) => element === details.parentElement);
+    const context = contextSelect?.value;
+    if (!item || (context && !item.contextualTokens.has(context))) return;
+
+    captureNavigationOrigin(link, details);
+    navigationEvent.preventDefault();
+    clearSearchQuery();
+    clearTechnologyDetail();
+    activeView = capabilityView;
+    capabilityView.selectedGroup = group.element.id;
+    if (!details.open) details.open = true;
+    render();
+    focusExplorerElement(summary);
+  }
+
   function updateSearch(value: string) {
+    returnOrigin = undefined;
     clearTechnologyDetail();
     query = prepareSearchQuery(value);
     render();
   }
 
   function clearSearch() {
-    if (input) input.value = '';
-    updateSearch('');
+    clearTechnologyDetail();
+    clearSearchQuery();
+    render();
   }
 
   function clearSearchAndFocus() {
+    returnOrigin = undefined;
     clearSearch();
     input?.focus({ preventScroll: true });
   }
 
-  function returnToTechnologies() {
+  function returnFromTechnologyDetail() {
+    if (restoreNavigationOrigin()) return;
     const trigger = clearTechnologyDetail();
     render();
-    if (trigger) focusTechnologyElement(trigger);
+    if (trigger) focusExplorerElement(trigger);
   }
 
   function selectView(id: string) {
     const view = views.find(({ element }) => element.id === id);
     if (!view || view === activeView) return;
+    returnOrigin = undefined;
     clearTechnologyDetail();
     activeView = view;
     render();
@@ -271,11 +422,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   for (const view of views) {
     function selectGroup(id: string) {
       if (view !== activeView || (view.selectedGroup === id && !query && !contextSelect?.value)) return;
+      const group = view.groups.find(({ element }) => element.id === id);
+      if (!group) return;
+      if (view.selectedGroup !== id || input?.value || activeDetail) returnOrigin = undefined;
       view.selectedGroup = id;
       clearSearch();
       if (contextSelect?.value) {
-        const group = view.groups.find(({ element }) => element.id === id);
-        group?.element.scrollIntoView({ block: 'start', behavior: 'auto' });
+        group.element.scrollIntoView({ block: 'start', behavior: 'auto' });
       }
     }
 
@@ -295,37 +448,56 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   explorer.addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || event.target.closest('[data-knowledge-explorer]') !== explorer) return;
 
+    const link = event.target.closest<HTMLAnchorElement>('a[data-technology-link], a[data-capability-link]');
+    if (link) {
+      if (
+        event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        (link.target && link.target.toLowerCase() !== '_self') || link.hasAttribute('download')
+      ) return;
+      const href = link.getAttribute('href');
+      if (!href?.startsWith('#')) return;
+      const destinationId = href.slice(1);
+      if (link.hasAttribute('data-capability-link')) {
+        openCapability(destinationId, event, link);
+      } else {
+        openTechnologyDetail(destinationId, { event, link });
+      }
+      return;
+    }
+
     const trigger = event.target.closest<HTMLButtonElement>('button[data-technology-trigger]');
     if (trigger && !activeDetail) {
-      const grid = trigger.closest<HTMLElement>('[data-technology-grid]');
-      const group = grid?.closest<HTMLElement>('[data-knowledge-group]');
-      const detailId = trigger.getAttribute('aria-controls');
-      const panel = detailId && group?.querySelector<HTMLElement>(`#${CSS.escape(detailId)}[data-technology-detail]`);
-      const heading = panel && panel.querySelector<HTMLElement>('h4');
-      if (!grid || !group || !panel || !heading) return;
-
-      activeDetail = { panel, group, trigger };
-      trigger.setAttribute('aria-expanded', 'true');
-      render();
-      focusTechnologyElement(heading);
+      openTechnologyDetail(trigger.getAttribute('aria-controls') ?? '');
     } else if (
       activeDetail?.panel.contains(event.target) && event.target.closest('button[data-technology-return]')
     ) {
-      returnToTechnologies();
+      returnFromTechnologyDetail();
     }
   });
 
   explorer.addEventListener('keydown', (event) => {
-    if (
-      event.key === 'Escape' && !event.defaultPrevented &&
-      event.target instanceof Node && activeDetail?.panel.contains(event.target)
-    ) {
+    const target = event.target;
+    if (event.key !== 'Escape' || event.defaultPrevented || !(target instanceof Element) ||
+      target.closest('[data-knowledge-explorer]') !== explorer) return;
+
+    if (activeDetail?.panel.contains(target)) {
       event.preventDefault();
       event.stopPropagation();
-      returnToTechnologies();
+      returnFromTechnologyDetail();
+      return;
+    }
+
+    const destination = getCapabilityReturnTarget(getValidNavigationOrigin());
+    if (destination && (destination.contains(target) || capabilityReturn?.contains(target))) {
+      event.preventDefault();
+      event.stopPropagation();
+      restoreNavigationOrigin();
     }
   });
 
+  capabilityReturn?.addEventListener('click', () => {
+    if (getCapabilityReturnTarget(getValidNavigationOrigin())) restoreNavigationOrigin();
+  });
   for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-technology-return]')) button.hidden = false;
   connectSelectionLinks(viewLinks, selectView);
   render();
@@ -336,6 +508,8 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   }
   if (contextSelect) {
     contextSelect.addEventListener('change', () => {
+      if (contextSelect.value === renderedCapabilityContext) return;
+      returnOrigin = undefined;
       clearTechnologyDetail();
       render();
     });

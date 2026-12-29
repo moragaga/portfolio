@@ -44,6 +44,8 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de filtros combinados de búsqueda y contexto de aplicación, con actualización dinámica de resultados y contadores.
 - Filtrado contextual de aplicaciones, tecnologías y relaciones profesionales y académicas, conservando la navegación y el acceso a la información sin JavaScript.
 - Incorporación de estados sin resultados y acciones para limpiar búsquedas y restablecer filtros.
+- Navegación bidireccional entre capacidades y tecnologías mediante sus relaciones profesionales.
+- Retorno al origen de la navegación cruzada con recuperación de filtros, entidad activa y foco.
 
 ### Changed
 

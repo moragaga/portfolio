@@ -1,4 +1,5 @@
 ---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Search from '@lucide/astro/icons/search';
 import SearchX from '@lucide/astro/icons/search-x';
@@ -188,6 +189,12 @@ const views = [
                   </button>
                 </div>
               </div>
+              {id === 'capacidades' && (
+                <button type="button" data-capability-return hidden>
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  Volver a tecnología
+                </button>
+              )}
               {groups.map((group) => (
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group={group.label}>
                   <h3 id={`${group.id}-title`}>{group.label}</h3>
@@ -317,6 +324,29 @@ const views = [
   .search-summary {
     margin-block-start: 0;
     color: var(--color-text-muted);
+  }
+
+  [data-capability-return]:not([hidden]),
+  .explorer :global([data-technology-return]:not([hidden])) {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-self: start;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding: 0.3rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    text-align: start;
+  }
+
+  [data-capability-return]:hover,
+  .explorer :global([data-technology-return]:hover) {
+    border-color: var(--knowledge-border);
+    background: var(--knowledge-hover);
   }
 
   .view-navigation a {

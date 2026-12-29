@@ -40,9 +40,9 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
   <header>
     <TechnologyLogo id={id} category={category} />
     <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
-    <button class="return" type="button" data-technology-return hidden>
+    <button type="button" data-technology-return hidden>
       <ArrowLeft size={16} aria-hidden="true" />
-      Volver a tecnologías
+      <span data-technology-return-label>Volver a tecnologías</span>
     </button>
   </header>
   {capabilities.length > 0 && (
@@ -50,7 +50,9 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
       <h5>Capacidades relacionadas</h5>
       <ul role="list">
         {capabilities.map(({ id, name }) => (
-          <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>{name}</li>
+          <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>
+            <a href={`#capacidad-${id}`} data-capability-link>{name}</a>
+          </li>
         ))}
       </ul>
     </div>
@@ -114,27 +116,6 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
     scroll-margin-block-start: var(--space-small);
   }
 
-  .return:not([hidden]) {
-    display: inline-flex;
-    grid-column: 1 / -1;
-    align-items: center;
-    justify-self: start;
-    gap: 0.4rem;
-    min-block-size: 2.75rem;
-    padding: 0.3rem 0.4rem;
-    border: 1px solid transparent;
-    border-radius: 0.45rem;
-    background: transparent;
-    color: var(--color-accent);
-    font: inherit;
-    text-align: start;
-  }
-
-  .return:hover {
-    border-color: var(--knowledge-border);
-    background: var(--knowledge-hover);
-  }
-
   .relations {
     margin-block-start: var(--space-medium);
   }
@@ -144,6 +125,11 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
     gap: 0.4rem;
     padding: 0;
     list-style: none;
+  }
+
+  a[data-capability-link] {
+    color: inherit;
+    text-decoration: none;
   }
 
   .affiliation:not([hidden]) {
