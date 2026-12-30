@@ -46,6 +46,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Incorporación de estados sin resultados y acciones para limpiar búsquedas y restablecer filtros.
 - Navegación bidireccional entre capacidades y tecnologías mediante sus relaciones profesionales.
 - Retorno al origen de la navegación cruzada con recuperación de filtros, entidad activa y foco.
+- Catálogo de presentación e iconografía semántica para los dominios de capacidades y las categorías tecnológicas.
 
 ### Changed
 
@@ -57,10 +58,14 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Presentación de los proyectos relacionados mediante etiquetas compactas que se ajustan al ancho disponible.
 - Consolidación del inventario profesional y académico, incluyendo herramientas de desarrollo, aplicaciones de capacidades y depuración editorial de conocimientos de incidencia limitada. El inventario reúne 110 tecnologías, 75 capacidades y 267 aplicaciones.
 - Reclasificación de Azure Service Bus como mensajería e integración, reservando Cloud para proveedores de plataformas.
+- Refinamiento de la presentación responsive del explorador de Conocimiento profesional, con selectores nativos uniformes y estados interactivos para etiquetas, enlaces y controles de retorno.
+- Mejora de la jerarquía visual del detalle tecnológico mediante divisores entre secciones visibles y una cuadrícula compacta de capacidades relacionadas.
 
 ### Fixed
 
 - Corrección del fondo al pasar el cursor sobre los encabezados de experiencias para respetar las esquinas y mantener visible el borde en los estados abierto y cerrado.
+- Corrección del desplazamiento al seleccionar dominios y categorías cuyo encabezado queda fuera del área visible.
+- Corrección de la alineación y adaptación responsive de los controles de retorno de la navegación cruzada.
 
 ### Security
 

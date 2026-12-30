@@ -176,7 +176,12 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     updateCurrentLinks(viewLinks, activeView.element.id);
     if (activeDetail) renderTechnologyRelations(activeDetail.panel, context);
     const origin = getValidNavigationOrigin();
-    if (capabilityReturn) capabilityReturn.hidden = !getCapabilityReturnTarget(origin);
+    if (capabilityReturn) {
+      const header = getCapabilityReturnTarget(origin)?.closest('[data-knowledge-group]')
+        ?.querySelector(':scope > [data-return-header]');
+      if (header && capabilityReturn.parentElement !== header) header.append(capabilityReturn);
+      capabilityReturn.hidden = !header;
+    }
     const technologyReturnLabel = activeDetail?.panel.querySelector<HTMLElement>('[data-technology-return-label]');
     if (technologyReturnLabel) {
       const label = origin && origin.view === capabilityView ? 'Volver a capacidad' : 'Volver a tecnologías';
@@ -423,12 +428,19 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     function selectGroup(id: string) {
       if (view !== activeView || (view.selectedGroup === id && !query && !contextSelect?.value)) return;
       const group = view.groups.find(({ element }) => element.id === id);
-      if (!group) return;
-      if (view.selectedGroup !== id || input?.value || activeDetail) returnOrigin = undefined;
+      if (!group || (view.selectedGroup === id && !input?.value && !activeDetail)) return;
+      returnOrigin = undefined;
       view.selectedGroup = id;
       clearSearch();
-      if (contextSelect?.value) {
-        group.element.scrollIntoView({ block: 'start', behavior: 'auto' });
+
+      if (group.element.hidden || !group.items.some(({ element }) => !element.hidden)) return;
+      const heading = group.element.querySelector<HTMLElement>(':scope > [data-return-header] > h3');
+      if (!heading) return;
+      const { top, bottom, height } = heading.getBoundingClientRect();
+      const root = document.documentElement;
+      const visibleTop = Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+      if (height > 0 && (top < visibleTop || bottom > root.clientHeight)) {
+        group.element.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'auto' });
       }
     }
 

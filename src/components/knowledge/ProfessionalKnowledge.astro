@@ -1,5 +1,6 @@
 ---
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Search from '@lucide/astro/icons/search';
 import SearchX from '@lucide/astro/icons/search-x';
@@ -8,8 +9,11 @@ import {
   CapabilityApplicationContextSchema,
   type CapabilityApplicationContext,
 } from '../../contracts/capability/capability-application.ts';
-import type { Capability } from '../../contracts/capability/capability.ts';
-import type { Technology } from '../../contracts/technology/technology.ts';
+import {
+  capabilityDomains,
+  technologyCategories,
+  type KnowledgePresentation,
+} from '../../presentation/knowledge-presentation.ts';
 import CapabilityCard from './CapabilityCard.astro';
 import KnowledgeNavigation from './KnowledgeNavigation.astro';
 import TechnologyCard from './TechnologyCard.astro';
@@ -23,10 +27,11 @@ interface SearchProjection {
 
 interface Props {
   capabilities: readonly (ComponentProps<typeof CapabilityCard> & SearchProjection)[];
-  technologies: readonly (ComponentProps<typeof TechnologyDetail> & SearchProjection)[];
+  technologies: readonly (Omit<ComponentProps<typeof TechnologyDetail>, 'capabilityDomains'> & SearchProjection)[];
 }
 
 const { capabilities, technologies } = Astro.props;
+const domainsByCapability = new Map(capabilities.map(({ id, domain }) => [id, domain]));
 
 const contextLabels = {
   'professional-recent': 'Profesional reciente',
@@ -47,45 +52,10 @@ function contextualSearchAttributes(contexts: SearchProjection['contexts']) {
   ]));
 }
 
-const domainLabels = {
-  architecture: 'Arquitectura',
-  languages: 'Lenguajes',
-  backend: 'Backend',
-  frontend: 'Frontend',
-  persistence: 'Persistencia',
-  'data-engineering': 'Ingeniería de datos',
-  integration: 'Integración',
-  devops: 'DevOps',
-  quality: 'Calidad',
-  diagnostics: 'Diagnóstico',
-  'version-control': 'Control de versiones',
-  networking: 'Redes',
-  security: 'Seguridad',
-  'technical-leadership': 'Liderazgo técnico',
-  'ai-assisted-engineering': 'Ingeniería asistida por IA',
-} satisfies Record<Capability['domain'], string>;
-
-const categoryLabels = {
-  language: 'Lenguajes',
-  framework: 'Frameworks',
-  library: 'Librerías',
-  database: 'Bases de datos',
-  storage: 'Almacenamiento',
-  'data-format': 'Formatos de datos',
-  'data-platform': 'Plataformas de datos',
-  cloud: 'Computación en la nube',
-  messaging: 'Mensajería e integración',
-  runtime: 'Entornos de ejecución',
-  infrastructure: 'Infraestructura',
-  tooling: 'Herramientas',
-  testing: 'Pruebas',
-  security: 'Seguridad',
-} satisfies Record<Technology['category'], string>;
-
 function groupItems<Item, GroupId extends string>(
   items: readonly Item[],
   getGroupId: (item: Item) => GroupId,
-  labels: Record<GroupId, string>,
+  presentation: Record<GroupId, KnowledgePresentation>,
   viewId: string,
 ) {
   const groups = new Map<GroupId, Item[]>();
@@ -99,12 +69,12 @@ function groupItems<Item, GroupId extends string>(
     }
   }
 
-  const order = Object.keys(labels);
+  const order = Object.keys(presentation);
   return [...groups]
     .sort(([first], [second]) => order.indexOf(first) - order.indexOf(second))
     .map(([id, members]) => ({
       id: `${viewId}-${id}`,
-      label: labels[id],
+      ...presentation[id],
       count: members.length,
       members,
     }));
@@ -116,14 +86,14 @@ const views = [
     label: 'Capacidades',
     navigationLabel: 'Dominios',
     count: capabilities.length,
-    groups: groupItems(capabilities, ({ domain }) => domain, domainLabels, 'capacidades'),
+    groups: groupItems(capabilities, ({ domain }) => domain, capabilityDomains, 'capacidades'),
   },
   {
     id: 'tecnologias',
     label: 'Tecnologías',
     navigationLabel: 'Categorías',
     count: technologies.length,
-    groups: groupItems(technologies, ({ technology }) => technology.category, categoryLabels, 'tecnologias'),
+    groups: groupItems(technologies, ({ technology }) => technology.category, technologyCategories, 'tecnologias'),
   },
 ].filter(({ count }) => count > 0);
 ---
@@ -156,10 +126,13 @@ const views = [
           <input type="search" aria-label="Buscar conocimiento" placeholder="Buscar conocimiento" />
         </label>
         {availableContexts.length > 0 && (
-          <select class="context-select" aria-label="Contexto" data-context-select hidden>
-            <option value="">Todos los contextos</option>
-            {availableContexts.map((context) => <option value={context}>{contextLabels[context]}</option>)}
-          </select>
+          <div class="knowledge-picker context-picker">
+            <select aria-label="Contexto" data-context-select hidden>
+              <option value="">Todos los contextos</option>
+              {availableContexts.map((context) => <option value={context}>{contextLabels[context]}</option>)}
+            </select>
+            <ChevronDown class="picker-icon" aria-hidden="true" />
+          </div>
         )}
       </div>
       <div class="search-status" role="status" data-search-status></div>
@@ -190,14 +163,19 @@ const views = [
                 </div>
               </div>
               {id === 'capacidades' && (
-                <button type="button" data-capability-return hidden>
+                <button type="button" aria-labelledby="capability-return-label" data-capability-return hidden>
                   <ArrowLeft size={16} aria-hidden="true" />
-                  Volver a tecnología
+                  <span id="capability-return-label" class="return-label">Volver a tecnología</span>
                 </button>
               )}
               {groups.map((group) => (
                 <section id={group.id} aria-labelledby={`${group.id}-title`} tabindex="-1" data-knowledge-group={group.label}>
-                  <h3 id={`${group.id}-title`}>{group.label}</h3>
+                  <header data-return-header>
+                    <h3 id={`${group.id}-title`} class="group-heading">
+                      <group.Icon size={20} aria-hidden="true" />
+                      <span>{group.label}</span>
+                    </h3>
+                  </header>
                   <p class="group-count" data-group-count>{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
                   <ul
                     class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'}
@@ -218,7 +196,7 @@ const views = [
                   {group.members.map((member) => {
                     if (!('technology' in member)) return;
                     const { searchTerms, ownSearchTerms, ...detail } = member;
-                    return <TechnologyDetail {...detail} />;
+                    return <TechnologyDetail {...detail} capabilityDomains={domainsByCapability} />;
                   })}
                 </section>
               ))}
@@ -290,7 +268,7 @@ const views = [
   }
 
   .search input,
-  .context-select {
+  .explorer :global(.knowledge-picker > select) {
     padding: 0.55rem 0.8rem;
     border: 1px solid var(--knowledge-border);
     border-radius: 0.45rem;
@@ -305,8 +283,41 @@ const views = [
     padding-inline-start: 2.35rem;
   }
 
-  .context-select {
+  .explorer :global(.knowledge-picker) {
+    position: relative;
+  }
+
+  .explorer :global(.knowledge-picker > select) {
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding-inline-end: 2.2rem;
+    text-overflow: ellipsis;
+  }
+
+  .explorer :global(.knowledge-picker > select:hover) {
+    background: var(--knowledge-hover);
+  }
+
+  .explorer :global(.knowledge-picker > .picker-icon) {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.7rem;
+    inline-size: 1rem;
+    block-size: 1rem;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .context-picker {
+    inline-size: max-content;
     max-inline-size: 100%;
+  }
+
+  .context-picker:has(> select[hidden]) {
+    display: none;
   }
 
   .search input::placeholder {
@@ -326,27 +337,62 @@ const views = [
     color: var(--color-text-muted);
   }
 
+  .explorer :global([data-return-header]) {
+    container: knowledge-return / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .explorer :global([data-return-header]:has(> button:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.8rem;
+  }
+
   [data-capability-return]:not([hidden]),
   .explorer :global([data-technology-return]:not([hidden])) {
     display: inline-flex;
-    grid-column: 1 / -1;
     align-items: center;
-    justify-self: start;
+    justify-content: center;
+    justify-self: end;
     gap: 0.4rem;
     min-block-size: 2.75rem;
-    padding: 0.3rem 0.4rem;
-    border: 1px solid transparent;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--knowledge-border);
     border-radius: 0.45rem;
     background: transparent;
     color: var(--color-accent);
     font: inherit;
+    font-size: 0.875rem;
     text-align: start;
+  }
+
+  .explorer :global([data-return-header] > button > svg) {
+    flex: none;
+  }
+
+  @container knowledge-return (max-width: 30rem) {
+    .explorer :global([data-return-header] > button:not([hidden])) {
+      inline-size: 44px;
+      min-block-size: 44px;
+      padding: 0;
+    }
+
+    .explorer :global(.return-label) {
+      display: none;
+    }
   }
 
   [data-capability-return]:hover,
   .explorer :global([data-technology-return]:hover) {
-    border-color: var(--knowledge-border);
-    background: var(--knowledge-hover);
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  [data-capability-return]:active,
+  .explorer :global([data-technology-return]:active) {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
   }
 
   .view-navigation a {
@@ -469,6 +515,13 @@ const views = [
     background: var(--knowledge-hover);
   }
 
+  .group-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .group-count {
     margin-block-start: 0.5rem;
     color: var(--color-text-muted);
@@ -510,7 +563,8 @@ const views = [
   }
 
   @media (max-width: 1050px) {
-    .search {
+    .search,
+    .context-picker {
       flex-basis: 100%;
     }
 

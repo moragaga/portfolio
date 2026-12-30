@@ -1,9 +1,10 @@
 ---
 import ChevronDown from '@lucide/astro/icons/chevron-down';
+import type { KnowledgePresentation } from '../../presentation/knowledge-presentation.ts';
 
 interface Props {
   label: string;
-  groups: readonly { id: string; label: string; count: number }[];
+  groups: readonly (KnowledgePresentation & { id: string; count: number })[];
 }
 
 const { label, groups } = Astro.props;
@@ -12,16 +13,17 @@ const { label, groups } = Astro.props;
 <nav aria-label={label}>
   <p>{label}</p>
   <ul role="list">
-    {groups.map(({ id, label, count }) => (
+    {groups.map(({ id, label, count, Icon }) => (
       <li>
         <a href={`#${id}`} data-group-link>
+          <Icon size={18} aria-hidden="true" />
           <span>{label}</span>
           <span class="count" data-navigation-count>{count}</span>
         </a>
       </li>
     ))}
   </ul>
-  <div class="group-picker" hidden data-group-picker>
+  <div class="knowledge-picker group-picker" hidden data-group-picker>
     <select aria-label={label}>
       <option value="" disabled hidden>Seleccionar grupo</option>
       {groups.map(({ id, label, count }) => <option value={id}>{label} · {count}</option>)}
@@ -47,7 +49,7 @@ const { label, groups } = Astro.props;
 
   a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.5rem;
     min-block-size: 2.75rem;
@@ -55,8 +57,7 @@ const { label, groups } = Astro.props;
     text-decoration: none;
   }
 
-  a,
-  select {
+  a {
     border: 1px solid var(--knowledge-border);
     border-radius: 0.45rem;
     background: var(--color-surface);
@@ -65,8 +66,7 @@ const { label, groups } = Astro.props;
     font-size: 1rem;
   }
 
-  a:hover,
-  select:hover {
+  a:hover {
     background: var(--knowledge-hover);
   }
 
@@ -81,28 +81,7 @@ const { label, groups } = Astro.props;
 
   .group-picker {
     display: none;
-    position: relative;
     margin-block-start: 0.3rem;
-  }
-
-  select {
-    appearance: none;
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 2.75rem;
-    padding: 0.55rem 2.2rem 0.55rem 0.8rem;
-    text-overflow: ellipsis;
-  }
-
-  .group-picker > :global(.picker-icon) {
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-end: 0.7rem;
-    inline-size: 1rem;
-    block-size: 1rem;
-    transform: translateY(-50%);
-    color: var(--color-text-muted);
-    pointer-events: none;
   }
 
   @media (max-width: 1050px) {

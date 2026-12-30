@@ -1,11 +1,13 @@
 ---
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
 import type { CapabilityApplicationContext } from '../../contracts/capability/capability-application.ts';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Education } from '../../contracts/education/education.ts';
 import type { Experience } from '../../contracts/experience/experience.ts';
 import type { Project } from '../../contracts/project/project.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
+import { capabilityDomains as domainPresentation } from '../../presentation/knowledge-presentation.ts';
 import TechnologyLogo from './TechnologyLogo.astro';
 
 interface ContextualRelations {
@@ -18,13 +20,14 @@ interface ContextualRelations {
 interface Props {
   technology: Pick<Technology, 'id' | 'name' | 'category'>;
   capabilities: readonly Pick<Capability, 'id' | 'name'>[];
+  capabilityDomains: ReadonlyMap<Capability['id'], Capability['domain']>;
   projects: readonly Pick<Project, 'id' | 'name'>[];
   experiences: readonly Pick<Experience, 'id' | 'company' | 'position'>[];
   education: readonly Pick<Education, 'id' | 'program' | 'institution'>[];
   contexts: ReadonlyMap<CapabilityApplicationContext, ContextualRelations>;
 }
 
-const { technology, capabilities, projects, experiences, education, contexts } = Astro.props;
+const { technology, capabilities, capabilityDomains, projects, experiences, education, contexts } = Astro.props;
 const { id, name, category } = technology;
 const detailId = `technology-detail-${id}`;
 
@@ -37,23 +40,34 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
 ---
 
 <article id={detailId} class="technology-detail" data-technology-detail={id} aria-labelledby={`${detailId}-title`}>
-  <header>
-    <TechnologyLogo id={id} category={category} />
-    <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
-    <button type="button" data-technology-return hidden>
+  <header data-return-header>
+    <div class="technology-heading">
+      <TechnologyLogo id={id} category={category} />
+      <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
+    </div>
+    <button type="button" aria-labelledby={`${detailId}-return-label`} data-technology-return hidden>
       <ArrowLeft size={16} aria-hidden="true" />
-      <span data-technology-return-label>Volver a tecnologías</span>
+      <span id={`${detailId}-return-label`} class="return-label" data-technology-return-label>Volver a tecnologías</span>
     </button>
   </header>
   {capabilities.length > 0 && (
     <div class="relations" data-technology-relations>
       <h5>Capacidades relacionadas</h5>
-      <ul role="list">
-        {capabilities.map(({ id, name }) => (
-          <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>
-            <a href={`#capacidad-${id}`} data-capability-link>{name}</a>
-          </li>
-        ))}
+      <ul class="related-capabilities" role="list">
+        {capabilities.map(({ id, name }) => {
+          const domain = capabilityDomains.get(id);
+          if (domain === undefined) throw new Error(`Missing domain for related capability "${id}" in "${detailId}"`);
+          const { Icon } = domainPresentation[domain];
+          return (
+            <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>
+              <a href={`#capacidad-${id}`} data-capability-link>
+                <Icon size={18} aria-hidden="true" />
+                <span>{name}</span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   )}
@@ -102,22 +116,30 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
     background: var(--color-surface);
   }
 
-  header {
+  .technology-heading {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 0.8rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   h4 {
+    justify-self: start;
     min-inline-size: 0;
+    max-inline-size: 100%;
+    border-radius: 0.2rem;
     font-size: var(--font-size-subheading);
     line-height: 1.25;
+    overflow-wrap: anywhere;
     scroll-margin-block-start: var(--space-small);
   }
 
-  .relations {
-    margin-block-start: var(--space-medium);
+  .relations:not([hidden]) {
+    margin-block-start: var(--space-small);
+    padding-block-start: var(--space-small);
+    border-block-start: 1px solid var(--knowledge-border);
   }
 
   ul {
@@ -127,9 +149,66 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
     list-style: none;
   }
 
+  .related-capabilities {
+    --related-capability-gap: 0.4rem;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(21rem, calc((100% - var(--related-capability-gap)) / 2))), 1fr));
+    gap: 0.25rem var(--related-capability-gap);
+  }
+
+  .related-capabilities > li:not([hidden]) {
+    display: grid;
+    min-inline-size: 0;
+  }
+
   a[data-capability-link] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 3rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.45rem;
     color: inherit;
+    overflow-wrap: anywhere;
     text-decoration: none;
+    transition: background-color 150ms, color 150ms;
+  }
+
+  a[data-capability-link] > :global(svg) {
+    color: var(--color-text-muted);
+    transition: color 150ms;
+  }
+
+  @media (hover: hover) {
+    a[data-capability-link]:hover {
+      background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+      color: var(--color-accent);
+    }
+
+    a[data-capability-link]:hover > :global(svg) {
+      color: inherit;
+    }
+  }
+
+  a[data-capability-link]:active {
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+    color: var(--color-accent);
+  }
+
+  a[data-capability-link]:active > :global(svg) {
+    color: inherit;
+  }
+
+  a[data-capability-link]:focus-visible {
+    outline-offset: -0.125rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a[data-capability-link],
+    a[data-capability-link] > :global(svg) {
+      transition: none;
+    }
   }
 
   .affiliation:not([hidden]) {
