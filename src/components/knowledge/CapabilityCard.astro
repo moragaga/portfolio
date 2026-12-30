@@ -1,5 +1,7 @@
 ---
+import Check from '@lucide/astro/icons/check';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Link from '@lucide/astro/icons/link';
 import type { ComponentProps } from 'astro/types';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Technology } from '../../contracts/technology/technology.ts';
@@ -15,7 +17,7 @@ const { id, name, description, domain, technologies, applications } = Astro.prop
 const applicationCount = applications.length;
 ---
 
-<details id={`capacidad-${id}`} name={`capacidades-${domain}`} data-capability-card>
+<details id={`capability-${id}`} name={`capabilities-${domain}`} data-capability-card>
   <summary>
     <strong>{name}</strong>
     <small data-application-count>{applicationCount} {applicationCount === 1 ? 'aplicación' : 'aplicaciones'}</small>
@@ -27,7 +29,7 @@ const applicationCount = applications.length;
       <ul class="tags" aria-label="Tecnologías relacionadas" role="list" data-capability-technologies>
         {technologies.map(({ id, category, name }) => (
           <li data-technology-id={id}>
-            <a href={`#technology-detail-${id}`} data-technology-link>
+            <a href={`#technology-${id}`} data-technology-link>
               <TechnologyLogo id={id} category={category} variant="compact" />
               <span>{name}</span>
             </a>
@@ -35,6 +37,15 @@ const applicationCount = applications.length;
         ))}
       </ul>
     )}
+    <button type="button" aria-label={`Copiar enlace de ${name}`} data-copy-link hidden>
+      <Link class="copy-link-icon" size={16} aria-hidden="true" />
+      <Check class="copy-check-icon" size={16} aria-hidden="true" />
+      <span class="copy-link-text" aria-hidden="true">
+        <span class="copy-link-idle">Copiar enlace</span>
+        <span class="copy-link-confirmed">Enlace copiado</span>
+      </span>
+    </button>
+    <p class="copy-link-error" data-copy-link-error lang="en" hidden></p>
     {applicationCount > 0 && (
       <ul class="applications" aria-label="Aplicaciones" role="list">
         {applications.map((application) => <CapabilityApplication {...application} />)}
@@ -122,6 +133,10 @@ const applicationCount = applications.length;
   .body {
     display: flow-root;
     padding: 0.15rem 1.2rem 1.2rem;
+  }
+
+  .body > [data-copy-link]:not([hidden]) {
+    margin-block-start: var(--space-small);
   }
 
   .tags:not([hidden]) {

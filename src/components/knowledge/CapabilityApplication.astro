@@ -39,7 +39,7 @@ const { context, experience, project, education, description, technologies } = A
     <ul class="tags" aria-label="Tecnologías relacionadas" role="list">
       {technologies.map(({ id, category, name }) => (
         <li data-technology-id={id}>
-          <a href={`#technology-detail-${id}`} data-technology-link>
+          <a href={`#technology-${id}`} data-technology-link>
             <TechnologyLogo id={id} category={category} variant="compact" />
             <span>{name}</span>
           </a>

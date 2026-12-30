@@ -11,7 +11,7 @@ const { totalExperienceMonths, entries } = Astro.props;
 const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current');
 ---
 
-<section id="trayectoria" class="container trajectory" aria-labelledby="trajectory-title" tabindex="-1">
+<section id="experience" class="container trajectory" aria-labelledby="trajectory-title" tabindex="-1">
   <header>
     <h2 id="trajectory-title">Trayectoria profesional</h2>
     <p>Experiencia laboral acumulada <strong>{formatDuration(totalExperienceMonths)}</strong></p>
@@ -28,7 +28,7 @@ const firstCurrentIndex = entries.findIndex(({ status }) => status === 'current'
 <script>
   import { keepOpenedDetailsVisible } from '../../behaviors/details-scroll.ts';
 
-  const timeline = document.querySelector<HTMLElement>('#trayectoria .timeline');
+  const timeline = document.querySelector<HTMLElement>('#experience .timeline');
   if (timeline) keepOpenedDetailsVisible(timeline);
 </script>
 

@@ -47,6 +47,8 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Navegación bidireccional entre capacidades y tecnologías mediante sus relaciones profesionales.
 - Retorno al origen de la navegación cruzada con recuperación de filtros, entidad activa y foco.
 - Catálogo de presentación e iconografía semántica para los dominios de capacidades y las categorías tecnológicas.
+- Apertura del explorador mediante enlaces directos a vistas, dominios, categorías, capacidades y detalles tecnológicos.
+- Controles adaptables para copiar enlaces directos a capacidades y tecnologías individuales, con confirmación temporal y accesible.
 
 ### Changed
 
@@ -60,12 +62,14 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Reclasificación de Azure Service Bus como mensajería e integración, reservando Cloud para proveedores de plataformas.
 - Refinamiento de la presentación responsive del explorador de Conocimiento profesional, con selectores nativos uniformes y estados interactivos para etiquetas, enlaces y controles de retorno.
 - Mejora de la jerarquía visual del detalle tecnológico mediante divisores entre secciones visibles y una cuadrícula compacta de capacidades relacionadas.
+- Normalización al inglés de los identificadores técnicos y fragmentos URL del portfolio, conservando la interfaz en español.
 
 ### Fixed
 
 - Corrección del fondo al pasar el cursor sobre los encabezados de experiencias para respetar las esquinas y mantener visible el borde en los estados abierto y cerrado.
 - Corrección del desplazamiento al seleccionar dominios y categorías cuyo encabezado queda fuera del área visible.
 - Corrección de la alineación y adaptación responsive de los controles de retorno de la navegación cruzada.
+- Localización del indicador de foco de los destinos documentales del explorador en sus encabezados representativos.
 
 ### Security
 
@@ -79,3 +83,5 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - La anomalía persiste después de una reinstalación mediante `npm ci`.
 - La carga de Sharp ha sido validada correctamente en macOS ARM64.
 - Pendiente determinar el origen de la anomalía y validar el procesamiento efectivo de imágenes.
+- La resolución y el posicionamiento al cambiar el fragmento de la URL dentro de un documento ya cargado aún presentan inconsistencias.
+- Los controles de copia están disponibles en capacidades y tecnologías individuales. La copia de enlaces de dominios y categorías está pendiente.

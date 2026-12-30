@@ -82,23 +82,23 @@ function groupItems<Item, GroupId extends string>(
 
 const views = [
   {
-    id: 'capacidades',
+    id: 'capabilities',
     label: 'Capacidades',
     navigationLabel: 'Dominios',
     count: capabilities.length,
-    groups: groupItems(capabilities, ({ domain }) => domain, capabilityDomains, 'capacidades'),
+    groups: groupItems(capabilities, ({ domain }) => domain, capabilityDomains, 'capabilities'),
   },
   {
-    id: 'tecnologias',
+    id: 'technologies',
     label: 'Tecnologías',
     navigationLabel: 'Categorías',
     count: technologies.length,
-    groups: groupItems(technologies, ({ technology }) => technology.category, technologyCategories, 'tecnologias'),
+    groups: groupItems(technologies, ({ technology }) => technology.category, technologyCategories, 'technologies'),
   },
 ].filter(({ count }) => count > 0);
 ---
 
-<section id="conocimiento" class="container knowledge" aria-labelledby="knowledge-title" tabindex="-1">
+<section id="knowledge" class="container knowledge" aria-labelledby="knowledge-title" tabindex="-1">
   <header>
     <h2 id="knowledge-title">Conocimiento profesional</h2>
     <p class="introduction">Capacidades de ingeniería y tecnologías aplicadas en contextos reales.</p>
@@ -136,6 +136,7 @@ const views = [
         )}
       </div>
       <div class="search-status" role="status" data-search-status></div>
+      <div class="copy-link-status" role="status" data-copy-link-status></div>
       {views.map(({ id, label, navigationLabel, groups }) => (
         <section id={id} aria-label={label} tabindex="-1" data-knowledge-view>
           <div class="view-layout">
@@ -162,7 +163,7 @@ const views = [
                   </button>
                 </div>
               </div>
-              {id === 'capacidades' && (
+              {id === 'capabilities' && (
                 <button type="button" aria-labelledby="capability-return-label" data-capability-return hidden>
                   <ArrowLeft size={16} aria-hidden="true" />
                   <span id="capability-return-label" class="return-label">Volver a tecnología</span>
@@ -178,10 +179,10 @@ const views = [
                   </header>
                   <p class="group-count" data-group-count>{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
                   <ul
-                    class={id === 'capacidades' ? 'capability-cards' : 'technology-cards'}
+                    class={id === 'capabilities' ? 'capability-cards' : 'technology-cards'}
                     role="list"
-                    hidden={id === 'tecnologias'}
-                    data-technology-grid={id === 'tecnologias' ? '' : undefined}
+                    hidden={id === 'technologies'}
+                    data-technology-grid={id === 'technologies' ? '' : undefined}
                   >
                     {group.members.map(({ searchTerms, ownSearchTerms, contexts, ...member }) => (
                       <li
@@ -324,7 +325,8 @@ const views = [
     color: var(--color-text-muted);
   }
 
-  .search-status {
+  .search-status,
+  .copy-link-status {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -335,6 +337,77 @@ const views = [
   .search-summary {
     margin-block-start: 0;
     color: var(--color-text-muted);
+  }
+
+  .explorer :global([data-copy-link]:not([hidden])) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background-color: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+
+  .explorer :global([data-copy-link]:hover) {
+    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  .explorer :global([data-copy-link]:active) {
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .explorer :global([data-copy-link]) {
+      transition: background-color 150ms;
+    }
+  }
+
+  .explorer :global([data-copy-link] > svg) {
+    flex: none;
+  }
+
+  .explorer :global(.copy-check-icon),
+  .explorer :global([data-copy-state='copied'] > .copy-link-icon) {
+    display: none;
+  }
+
+  .explorer :global([data-copy-state='copied'] > .copy-check-icon) {
+    display: block;
+  }
+
+  .explorer :global(.copy-link-text) {
+    display: grid;
+  }
+
+  .explorer :global(.copy-link-text > span) {
+    grid-area: 1 / 1;
+  }
+
+  .explorer :global(.copy-link-confirmed),
+  .explorer :global([data-copy-state='copied'] .copy-link-idle) {
+    visibility: hidden;
+  }
+
+  .explorer :global([data-copy-state='copied'] .copy-link-confirmed) {
+    visibility: visible;
+  }
+
+  .explorer :global(.copy-link-compact:not([hidden])) {
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+  }
+
+  .explorer :global(.copy-link-error) {
+    color: var(--color-text);
+    font-size: 0.875rem;
   }
 
   .explorer :global([data-return-header]) {
@@ -520,6 +593,27 @@ const views = [
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 0.5rem;
+  }
+
+  .knowledge > header > h2,
+  .group-heading {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    border-radius: 0.2rem;
+  }
+
+  .knowledge:focus-visible:has(> header > h2),
+  [data-knowledge-group]:focus-visible:has(> header > .group-heading),
+  [data-knowledge-view]:focus-visible:has(> .view-layout > .view-content > [data-knowledge-group]:not([hidden]) > header > .group-heading) {
+    outline: none;
+  }
+
+  .knowledge:focus-visible > header > h2,
+  [data-knowledge-group]:focus-visible > header > .group-heading,
+  [data-knowledge-view]:focus-visible > .view-layout > .view-content
+    > :nth-child(1 of [data-knowledge-group]:not([hidden])) > header > .group-heading {
+    outline: 0.125rem solid var(--color-focus);
+    outline-offset: 0.25rem;
   }
 
   .group-count {

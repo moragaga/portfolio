@@ -9,7 +9,7 @@ const { fullName, headline, introduction, trajectoryHref } = Astro.props;
 const hasVisual = Astro.slots.has('visual');
 ---
 
-<section id="perfil" class="hero" aria-labelledby="profile-title" tabindex="-1">
+<section id="profile" class="hero" aria-labelledby="profile-title" tabindex="-1">
   <div class:list={['container hero-layout', { 'has-visual': hasVisual }]}>
     <div class="hero-intro">
       <h1 id="profile-title">{fullName}</h1>

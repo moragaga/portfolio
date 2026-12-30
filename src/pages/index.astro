@@ -35,9 +35,9 @@ const showProjects = sections.includes('projects');
 const showKnowledge = sections.includes('capabilities') || sections.includes('technologies');
 const title = showProfile ? `${profile.fullName} | Portfolio` : 'Portfolio';
 const navigationLinks = [
-  ...(showProfile ? [{ href: '#perfil', label: 'Perfil' }] : []),
-  ...(showExperience ? [{ href: '#trayectoria', label: 'Trayectoria' }] : []),
-  ...(showKnowledge ? [{ href: '#conocimiento', label: 'Conocimiento' }] : []),
+  ...(showProfile ? [{ href: '#profile', label: 'Perfil' }] : []),
+  ...(showExperience ? [{ href: '#experience', label: 'Trayectoria' }] : []),
+  ...(showKnowledge ? [{ href: '#knowledge', label: 'Conocimiento' }] : []),
 ];
 
 const knowledgeProjectIds = new Set(selection.projects.map(({ id }) => id));
@@ -240,7 +240,7 @@ const highlights = [
       fullName={profile.fullName}
       headline={profile.headline}
       introduction={profile.introduction}
-      trajectoryHref={showExperience ? '#trayectoria' : undefined}
+      trajectoryHref={showExperience ? '#experience' : undefined}
     >
       <ProfessionalDiagram slot="visual" />
     </Hero>

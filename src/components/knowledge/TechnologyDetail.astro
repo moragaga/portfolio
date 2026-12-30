@@ -1,6 +1,8 @@
 ---
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Check from '@lucide/astro/icons/check';
 import ChevronRight from '@lucide/astro/icons/chevron-right';
+import Link from '@lucide/astro/icons/link';
 import type { CapabilityApplicationContext } from '../../contracts/capability/capability-application.ts';
 import type { Capability } from '../../contracts/capability/capability.ts';
 import type { Education } from '../../contracts/education/education.ts';
@@ -29,7 +31,7 @@ interface Props {
 
 const { technology, capabilities, capabilityDomains, projects, experiences, education, contexts } = Astro.props;
 const { id, name, category } = technology;
-const detailId = `technology-detail-${id}`;
+const detailId = `technology-${id}`;
 
 function relationContexts(id: string, dimension: keyof ContextualRelations): string | undefined {
   return [...contexts]
@@ -43,13 +45,21 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
   <header data-return-header>
     <div class="technology-heading">
       <TechnologyLogo id={id} category={category} />
-      <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
+      <div class="technology-title">
+        <h4 id={`${detailId}-title`} tabindex="-1">{name}</h4>
+        <button class="copy-link-compact" type="button" aria-label={`Copiar enlace de ${name}`} data-copy-link hidden>
+          <Link class="copy-link-icon" size={16} aria-hidden="true" />
+          <Check class="copy-check-icon" size={16} aria-hidden="true" />
+        </button>
+        <span class="copy-link-badge" aria-hidden="true">Copiado</span>
+      </div>
     </div>
     <button type="button" aria-labelledby={`${detailId}-return-label`} data-technology-return hidden>
       <ArrowLeft size={16} aria-hidden="true" />
       <span id={`${detailId}-return-label`} class="return-label" data-technology-return-label>Volver a tecnologías</span>
     </button>
   </header>
+  <p class="copy-link-error" data-copy-link-error lang="en" hidden></p>
   {capabilities.length > 0 && (
     <div class="relations" data-technology-relations>
       <h5>Capacidades relacionadas</h5>
@@ -60,7 +70,7 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
           const { Icon } = domainPresentation[domain];
           return (
             <li data-relation-id={id} data-relation-contexts={relationContexts(id, 'capabilityIds')}>
-              <a href={`#capacidad-${id}`} data-capability-link>
+              <a href={`#capability-${id}`} data-capability-link>
                 <Icon size={18} aria-hidden="true" />
                 <span>{name}</span>
                 <ChevronRight size={16} aria-hidden="true" />
@@ -123,6 +133,42 @@ function relationContexts(id: string, dimension: keyof ContextualRelations): str
     gap: 0.8rem;
     min-inline-size: 0;
     max-inline-size: 100%;
+  }
+
+  .technology-title {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, max-content);
+    align-items: center;
+    justify-self: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .technology-title:has(> [data-copy-link]:not([hidden])) {
+    grid-template-columns: minmax(0, max-content) auto;
+    column-gap: 8px;
+  }
+
+  .copy-link-badge {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    max-inline-size: 100%;
+    padding: 0.125rem 0.35rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  [data-copy-state='copied']:not([hidden]) + .copy-link-badge {
+    display: block;
   }
 
   h4 {

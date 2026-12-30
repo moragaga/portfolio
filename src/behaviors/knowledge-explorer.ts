@@ -1,3 +1,4 @@
+import { initializeCopyLinks } from './copy-link.ts';
 import { keepOpenedDetailsVisible } from './details-scroll.ts';
 import { matchesSearchQuery, prepareSearchQuery, tokenizeSearchText } from './knowledge-search.ts';
 
@@ -42,16 +43,21 @@ function renderTechnologyRelations(panel: HTMLElement, context: string) {
 
 function focusExplorerElement(element: HTMLElement) {
   element.focus({ preventScroll: true });
+  scrollExplorerElementIntoView(element);
+}
+
+function scrollExplorerElementIntoView(element: HTMLElement, startOnly = false) {
   const { top, bottom } = element.getBoundingClientRect();
   const root = document.documentElement;
   const visibleTop = Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
-  if (top < visibleTop || bottom > root.clientHeight) {
-    element.scrollIntoView({ block: top < visibleTop ? 'start' : 'nearest', inline: 'nearest', behavior: 'auto' });
+  if (top < visibleTop || (startOnly ? top >= root.clientHeight : bottom > root.clientHeight)) {
+    element.scrollIntoView({ block: startOnly || top < visibleTop ? 'start' : 'nearest', inline: 'nearest', behavior: 'auto' });
   }
 }
 
 export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   keepOpenedDetailsVisible(explorer);
+  initializeCopyLinks(explorer);
   const contextSelect = explorer.querySelector<HTMLSelectElement>('[data-context-select]');
   const contextOptions = Array.from(contextSelect?.options ?? [], ({ value }) => value).filter(Boolean);
   const capabilityCards = Array.from(explorer.querySelectorAll<HTMLElement>('[data-capability-card]'), (card) => {
@@ -117,8 +123,8 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       resetButton: element.querySelector<HTMLButtonElement>('[data-search-reset]'),
     };
   });
-  const capabilityView = views.find(({ element }) => element.id === 'capacidades');
-  const technologyView = views.find(({ element }) => element.id === 'tecnologias');
+  const capabilityView = views.find(({ element }) => element.id === 'capabilities');
+  const technologyView = views.find(({ element }) => element.id === 'technologies');
   const capabilityReturn = capabilityView?.element.querySelector<HTMLButtonElement>('[data-capability-return]');
   const viewLinks = explorer.querySelectorAll<HTMLAnchorElement>('[data-view-link]');
   const search = explorer.querySelector<HTMLElement>('[data-knowledge-search]');
@@ -127,6 +133,13 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   const panels = explorer.querySelectorAll<HTMLElement>('[data-technology-detail]');
   const grids = explorer.querySelectorAll<HTMLElement>('[data-technology-grid]');
   type TechnologyDetail = { panel: HTMLElement; group: HTMLElement; trigger: HTMLButtonElement };
+  type FragmentDestination = {
+    view: (typeof views)[number];
+    groupId?: string;
+    details?: HTMLDetailsElement;
+    detail?: TechnologyDetail;
+    element: HTMLElement;
+  };
   type NavigationOrigin = {
     view: (typeof views)[number];
     searchText: string;
@@ -332,7 +345,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     return true;
   }
 
-  function openTechnologyDetail(detailId: string, navigation?: { event: MouseEvent; link: HTMLAnchorElement }) {
+  function resolveTechnologyDetail(detailId: string, context: string) {
     if (!technologyView || !detailId) return;
     const selectorId = CSS.escape(detailId);
     const panel = technologyView.element.querySelector<HTMLElement>(`#${selectorId}[data-technology-detail]`);
@@ -345,26 +358,37 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     if (!panel || !group || !trigger || !heading) return;
 
     const item = group.items.find(({ element }) => element === trigger.parentElement);
-    const context = contextSelect?.value;
     if (!item || (context && !item.contextualTokens.has(context))) return;
+
+    return { view: technologyView, detail: { panel, group: group.element, trigger }, heading };
+  }
+
+  function activateViewGroup(view: (typeof views)[number], groupId: string) {
+    activeView = view;
+    view.selectedGroup = groupId;
+  }
+
+  function openTechnologyDetail(detailId: string, navigation?: { event: MouseEvent; link: HTMLAnchorElement }) {
+    const target = resolveTechnologyDetail(detailId, contextSelect?.value ?? '');
+    if (!target) return;
+    const { view, detail, heading } = target;
 
     if (navigation) {
       captureNavigationOrigin(navigation.link);
       navigation.event.preventDefault();
       clearTechnologyDetail();
       clearSearchQuery();
-      activeView = technologyView;
-      technologyView.selectedGroup = group.element.id;
+      activateViewGroup(view, detail.group.id);
     } else {
       returnOrigin = undefined;
     }
 
-    activateTechnologyDetail({ panel, group: group.element, trigger });
+    activateTechnologyDetail(detail);
     render();
     focusExplorerElement(heading);
   }
 
-  function openCapability(cardId: string, navigationEvent: MouseEvent, link: HTMLAnchorElement) {
+  function resolveCapability(cardId: string, context: string) {
     if (!capabilityView || !cardId) return;
     const details = capabilityView.element.querySelector<HTMLDetailsElement>(
       `details#${CSS.escape(cardId)}[data-capability-card]`,
@@ -375,18 +399,52 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     if (!details || !summary || !group) return;
 
     const item = group.items.find(({ element }) => element === details.parentElement);
-    const context = contextSelect?.value;
     if (!item || (context && !item.contextualTokens.has(context))) return;
+
+    return { view: capabilityView, groupId: group.element.id, details, summary };
+  }
+
+  function openCapability(cardId: string, navigationEvent: MouseEvent, link: HTMLAnchorElement) {
+    const target = resolveCapability(cardId, contextSelect?.value ?? '');
+    if (!target) return;
+    const { view, groupId, details, summary } = target;
 
     captureNavigationOrigin(link, details);
     navigationEvent.preventDefault();
     clearSearchQuery();
     clearTechnologyDetail();
-    activeView = capabilityView;
-    capabilityView.selectedGroup = group.element.id;
+    activateViewGroup(view, groupId);
     if (!details.open) details.open = true;
     render();
     focusExplorerElement(summary);
+  }
+
+  function resolveFragment(hash: string): FragmentDestination | undefined {
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    if (!id) return;
+
+    for (const view of views) {
+      if (view.element.id === id) return { view, element: view.element };
+      const group = view.groups.find(({ element }) => element.id === id);
+      if (group) return { view, groupId: id, element: group.element };
+    }
+
+    const capability = resolveCapability(id, '');
+    if (capability) {
+      const { view, groupId, details, summary } = capability;
+      return { view, groupId, details, element: summary };
+    }
+
+    const technology = resolveTechnologyDetail(id, '');
+    if (technology) {
+      const { view, detail, heading } = technology;
+      return { view, groupId: detail.group.id, detail, element: heading };
+    }
   }
 
   function updateSearch(value: string) {
@@ -430,7 +488,7 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
       const group = view.groups.find(({ element }) => element.id === id);
       if (!group || (view.selectedGroup === id && !input?.value && !activeDetail)) return;
       returnOrigin = undefined;
-      view.selectedGroup = id;
+      activateViewGroup(view, id);
       clearSearch();
 
       if (group.element.hidden || !group.items.some(({ element }) => !element.hidden)) return;
@@ -512,7 +570,6 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
   });
   for (const button of explorer.querySelectorAll<HTMLButtonElement>('[data-technology-return]')) button.hidden = false;
   connectSelectionLinks(viewLinks, selectView);
-  render();
 
   if (search && input) {
     input.addEventListener('input', () => updateSearch(input.value));
@@ -527,4 +584,34 @@ export function initializeKnowledgeExplorer(explorer: HTMLElement): void {
     });
     contextSelect.hidden = false;
   }
+
+  let fragmentScroll: number | undefined;
+  function applyFragment(): boolean {
+    const hash = window.location.hash;
+    const target = resolveFragment(hash);
+    if (!target) return false;
+
+    const { view, groupId, details, detail, element } = target;
+    returnOrigin = undefined;
+    clearTechnologyDetail();
+    clearSearchQuery();
+    if (contextSelect) contextSelect.value = '';
+    if (groupId === undefined) activeView = view;
+    else activateViewGroup(view, groupId);
+    if (details && !details.open) details.open = true;
+    if (detail) activateTechnologyDetail(detail);
+    render();
+
+    if (fragmentScroll !== undefined) cancelAnimationFrame(fragmentScroll);
+    fragmentScroll = requestAnimationFrame(() => {
+      fragmentScroll = undefined;
+      if (window.location.hash !== hash || !element.getClientRects().length) return;
+      const startOnly = element.matches('[data-knowledge-view], [data-knowledge-group]');
+      scrollExplorerElementIntoView(element, startOnly);
+    });
+    return true;
+  }
+
+  window.addEventListener('hashchange', applyFragment);
+  if (!applyFragment()) render();
 }
