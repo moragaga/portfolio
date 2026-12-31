@@ -27,13 +27,13 @@ Tecnologías establecidas:
 - Zod para definición y validación de contratos.
 - JSON como fuente inicial de información profesional.
 - Lucide mediante `@lucide/astro` para iconografía.
+- GitHub Actions para automatización de la compilación, validación y despliegue.
+- GitHub Pages para publicación del portfolio estático.
 
 Tecnologías previstas, pendientes de incorporación:
 
 - Vitest para pruebas automatizadas.
 - Playwright para validación de navegador y generación de documentos PDF.
-- GitHub Actions para automatización.
-- GitHub Pages para publicación.
 
 La incorporación de tecnologías previstas requiere aprobación dentro del incremento correspondiente.
 
@@ -302,10 +302,23 @@ La exclusión mediante `.gitignore` no sustituye una revisión de seguridad.
 
 ### 11.1. Ramas
 
-- Utilizar `main` como rama principal.
-- Mantener una estrategia de ramas simple durante la etapa inicial.
-- Crear ramas adicionales cuando exista una necesidad concreta de aislamiento.
+El proyecto utiliza una estrategia de ramas simple, separando el desarrollo de la publicación.
+
+- Utilizar `main` como rama principal, estable y destinada a publicación.
+- Utilizar `develop` como rama habitual de desarrollo, integración de incrementos y consolidación de checkpoints.
+- Mantener `main` como rama predeterminada del repositorio.
+- Realizar los cambios productivos y documentales en `develop`, salvo excepción expresamente autorizada.
+- Promover a `main` únicamente conjuntos de cambios previamente validados y aprobados para publicación.
+- Priorizar la integración mediante fast-forward, conservando un historial lineal.
+- Informar cualquier divergencia entre ramas antes de realizar operaciones de integración.
+- Crear ramas adicionales únicamente cuando exista una necesidad concreta de aislamiento.
 - No introducir estrategias complejas de ramificación sin justificación.
+
+El workflow de publicación automática se ejecutará exclusivamente desde `main`.
+
+La integración en `develop` no constituye autorización para promover los cambios a `main` ni para publicar el producto.
+
+Las operaciones sobre ramas estarán sujetas a las autorizaciones establecidas en la sección 11.4.
 
 ### 11.2. Commits
 
@@ -462,6 +475,7 @@ Cuando un agente reciba una solución previamente aprobada, deberá implementarl
 Los agentes deberán:
 
 - Leer estas instrucciones antes de realizar modificaciones.
+- Comprobar la rama activa antes de realizar modificaciones. Si no corresponde a `develop` o a la rama expresamente autorizada, detenerse e informar al responsable del proyecto sin cambiar de rama por iniciativa propia.
 - Leer únicamente los archivos necesarios para el alcance solicitado y evitar exploraciones repetidas o análisis generales del repositorio cuando el contexto sea suficiente.
 - Respetar las decisiones arquitectónicas vigentes.
 - Identificar supuestos y solicitar aclaraciones cuando sean necesarias.
