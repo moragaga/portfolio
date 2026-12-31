@@ -12,7 +12,7 @@ export function initializeCopyLinks(explorer: HTMLElement): void {
     if (event.defaultPrevented || !(event.target instanceof Element)) return;
     const button = event.target.closest<HTMLButtonElement>('button[data-copy-link]:not([hidden])');
     if (!button || button.closest('[data-knowledge-explorer]') !== explorer) return;
-    const destination = button.closest<HTMLElement>('[data-capability-card], [data-technology-detail]');
+    const destination = button.closest<HTMLElement>('[data-capability-card], [data-technology-detail], [data-knowledge-group]');
     if (!destination?.id) return;
 
     const previousTimeout = requests.get(button)?.timeout;

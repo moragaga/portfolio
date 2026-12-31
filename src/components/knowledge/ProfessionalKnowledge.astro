@@ -1,6 +1,8 @@
 ---
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Check from '@lucide/astro/icons/check';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Link from '@lucide/astro/icons/link';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Search from '@lucide/astro/icons/search';
 import SearchX from '@lucide/astro/icons/search-x';
@@ -176,8 +178,22 @@ const views = [
                       <group.Icon size={20} aria-hidden="true" />
                       <span>{group.label}</span>
                     </h3>
+                    <div class="group-copy-link">
+                      <button
+                        class="copy-link-compact"
+                        type="button"
+                        aria-label={`Copiar enlace ${id === 'capabilities' ? 'del dominio' : 'de la categoría'} ${group.label}`}
+                        data-copy-link
+                        hidden
+                      >
+                        <Link class="copy-link-icon" size={16} aria-hidden="true" />
+                        <Check class="copy-check-icon" size={16} aria-hidden="true" />
+                      </button>
+                      <span class="group-copy-badge" aria-hidden="true">Copiado</span>
+                    </div>
                   </header>
                   <p class="group-count" data-group-count>{group.count} {group.count === 1 ? 'elemento' : 'elementos'}</p>
+                  <p class="copy-link-error" data-copy-link-error lang="en" hidden></p>
                   <ul
                     class={id === 'capabilities' ? 'capability-cards' : 'technology-cards'}
                     role="list"
@@ -420,6 +436,50 @@ const views = [
   .explorer :global([data-return-header]:has(> button:not([hidden]))) {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 0.8rem;
+  }
+
+  [data-return-header]:has(> .group-copy-link > button:not([hidden])) {
+    grid-template-columns: minmax(0, max-content) 44px minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  [data-return-header]:has(> .group-copy-link > button:not([hidden])) > [data-capability-return] {
+    grid-column: 4;
+  }
+
+  .group-copy-link {
+    position: relative;
+  }
+
+  .group-copy-link:has(> button[hidden]),
+  .group-copy-badge {
+    display: none;
+  }
+
+  .group-copy-badge {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    padding: 0.125rem 0.35rem;
+    border: 1px solid var(--knowledge-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  .group-copy-badge,
+  .explorer :global(.copy-link-badge) {
+    inset-inline-end: 22px;
+    inline-size: max-content;
+    max-inline-size: none;
+    translate: 50% 0;
+  }
+
+  [data-copy-state='copied']:not([hidden]) + .group-copy-badge {
+    display: block;
   }
 
   [data-capability-return]:not([hidden]),

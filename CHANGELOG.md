@@ -48,7 +48,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Retorno al origen de la navegación cruzada con recuperación de filtros, entidad activa y foco.
 - Catálogo de presentación e iconografía semántica para los dominios de capacidades y las categorías tecnológicas.
 - Apertura del explorador mediante enlaces directos a vistas, dominios, categorías, capacidades y detalles tecnológicos.
-- Controles adaptables para copiar enlaces directos a capacidades y tecnologías individuales, con confirmación temporal y accesible.
+- Controles adaptables para copiar enlaces directos a dominios, categorías, capacidades y tecnologías, con confirmación temporal y accesible.
 
 ### Changed
 
@@ -70,6 +70,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Corrección del desplazamiento al seleccionar dominios y categorías cuyo encabezado queda fuera del área visible.
 - Corrección de la alineación y adaptación responsive de los controles de retorno de la navegación cruzada.
 - Localización del indicador de foco de los destinos documentales del explorador en sus encabezados representativos.
+- Corrección del ajuste de las confirmaciones compactas de copia para mostrar «Copiado» en una sola línea, centrado bajo el control.
 
 ### Security
 
@@ -84,4 +85,3 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - La carga de Sharp ha sido validada correctamente en macOS ARM64.
 - Pendiente determinar el origen de la anomalía y validar el procesamiento efectivo de imágenes.
 - La resolución y el posicionamiento al cambiar el fragmento de la URL dentro de un documento ya cargado aún presentan inconsistencias.
-- Los controles de copia están disponibles en capacidades y tecnologías individuales. La copia de enlaces de dominios y categorías está pendiente.
